@@ -412,7 +412,7 @@
         @keyframes hgFxLife { 0% { opacity: 0; } 8% { opacity: 1; } 72% { opacity: 1; } 100% { opacity: 0; } }
         @keyframes hgFxPop { 0% { transform: scale(0.2) rotate(-25deg); } 100% { transform: scale(1) rotate(0deg); } }
         @keyframes hgShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-8px); } 80% { transform: translateX(8px); } }
-        #game-halli-screen.shake { animation: hgShake 0.45s; }
+        #game-halli-screen.shake, #game-yut-screen.shake, #game-baseball-screen.shake { animation: hgShake 0.45s; }
         #btn-hg-ring { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; background-color: var(--danger-color); color: #fff; font-size: 22px; padding: 22px 16px; margin: 4px 0 8px; }
         #btn-hg-ring:disabled, #btn-hg-flip:disabled { opacity: 0.5; }
 
@@ -2345,6 +2345,8 @@
       st.logs = st.logs || [];
 
       const maxInn = st.maxInnings || 3;
+      const roles = getBaseballRoles(st); // 타자/투수 (이 투구 시작 시점 기준)
+      st.drink = null; // 이번 투구에서 한 모금 걸린 사람 (삼진: 타자 / 홈런·볼넷: 투수)
 
       const addRun = (n) => {
         if (n <= 0) return;
@@ -2391,7 +2393,8 @@
         else st.batterIdxB = (st.batterIdxB || 0) + 1;
       };
 
-      const recordOut = (msg) => {
+      const recordOut = (msg, drinkId = null) => {
+        if (drinkId) st.drink = { id: drinkId, why: 'k' };
         st.outs = (st.outs || 0) + 1;
         st.balls = 0;
         st.strikes = 0;
@@ -2429,6 +2432,7 @@
           st.balls = (st.balls || 0) + 1;
           if (st.balls >= 4) {
             const r = advance(1, true);
+            st.drink = { id: roles.pitcherId, why: 'bb' };
             st.balls = 0;
             st.strikes = 0;
             nextBatter();
@@ -2441,7 +2445,7 @@
           }
         } else {
           st.strikes = (st.strikes || 0) + 1;
-          if (st.strikes >= 3) recordOut('루킹 삼진 아웃');
+          if (st.strikes >= 3) recordOut('루킹 삼진 아웃', roles.batterId);
           else {
             st.lastPlay = `🟡 스트라이크! (${st.strikes}S)`;
             st.logs.unshift(st.lastPlay);
@@ -2449,7 +2453,7 @@
         }
       } else if (isBall && dist > 0) {
         st.strikes = (st.strikes || 0) + 1;
-        if (st.strikes >= 3) recordOut('헛스윙 삼진 아웃');
+        if (st.strikes >= 3) recordOut('헛스윙 삼진 아웃', roles.batterId);
         else {
           st.lastPlay = `💨 유인구 헛스윙! (${st.strikes}S)`;
           st.logs.unshift(st.lastPlay);
@@ -2479,6 +2483,7 @@
           }
         }
         const r = advance(bases);
+        if (bases >= 4) st.drink = { id: roles.pitcherId, why: 'hr' };
         st.balls = 0;
         st.strikes = 0;
         nextBatter();
@@ -2506,7 +2511,7 @@
         if (rng() < 0.35) recordOut('외야 플라이 아웃');
         else {
           st.strikes = (st.strikes || 0) + 1;
-          if (st.strikes >= 3) recordOut('헛스윙 삼진 아웃');
+          if (st.strikes >= 3) recordOut('헛스윙 삼진 아웃', roles.batterId);
           else {
             st.lastPlay = `💨 코스 불일치 헛스윙! (${st.strikes}S)`;
             st.logs.unshift(st.lastPlay);
@@ -2516,6 +2521,7 @@
 
       st.pending = {};
       st.seq = (st.seq || 0) + 1;
+      if (st.drink) { st.drink.seq = st.seq; st.drink.at = getServerNow(); }
       if (st.logs.length > 25) st.logs = st.logs.slice(0, 25);
     }
     // --- src/games/rummikub.js ---
@@ -4811,7 +4817,7 @@
         m[YUT_FINISH] = [hi, hi];
         return m;
     })();
-    let yutLastRaw = null, yutViewData = null, yutRAF = null, yutActiveRoundKey = null, yutShownSeq = null, yutRevealAt = 0;
+    let yutLastRaw = null, yutViewData = null, yutRAF = null, yutActiveRoundKey = null, yutShownSeq = null, yutRevealAt = 0, yutFxSeq = null;
     let yutLastPollAt = 0, yutLastPressAt = 0, yutDoneKey = null, yutPieceEls = {};
     let yutLastStatusHtml = '', yutLastBoxHtml = '', yutLastListHtml = '', yutLastSticks = '';
     const yutBotHandled = new Set();
@@ -4937,7 +4943,8 @@
 
     function yutStopLocal() {
         if (yutRAF) cancelAnimationFrame(yutRAF);
-        yutRAF = null; yutLastRaw = null; yutViewData = null; yutActiveRoundKey = null; yutShownSeq = null; yutRevealAt = 0;
+        yutRAF = null; yutLastRaw = null; yutViewData = null; yutActiveRoundKey = null; yutShownSeq = null; yutRevealAt = 0; yutFxSeq = null;
+        document.querySelectorAll('.hg-fx').forEach((el) => el.remove());
         yutDoneKey = null; yutPieceEls = {};
         yutLastStatusHtml = ''; yutLastBoxHtml = ''; yutLastListHtml = ''; yutLastSticks = '';
     }
@@ -5058,6 +5065,39 @@
             box.querySelectorAll('.yut-stick').forEach((el, i) => {
                 el.className = 'yut-stick' + (faces ? (faces[i] ? ' flat' : ' back') : '');
             });
+        }
+
+        // 잡힘 / 벌칙 칸: 결과가 공개되는 순간 전원 화면에 크게 표시 (잡힌 사람·걸린 사람은 흔들림+진동)
+        if (last && revealed && yutFxSeq !== last.seq) {
+            yutFxSeq = last.seq;
+            if (now - last.at < 4000) {
+                const caps = Object.values(last.captured || {});
+                const showFx = (cls, emoji, title, sub, shake) => {
+                    document.querySelectorAll('.hg-fx').forEach((el) => el.remove());
+                    const fx = document.createElement('div');
+                    fx.className = `hg-fx ${cls}`;
+                    fx.innerHTML = __epSanitizeHtml(`<div class="hg-fx-emoji">${escapeHtml(emoji)}</div><div class="hg-fx-title">${escapeHtml(title)}</div><div class="hg-fx-sub">${escapeHtml(sub)}</div>`);
+                    document.body.appendChild(fx);
+                    setTimeout(() => fx.remove(), 2400);
+                    if (shake) {
+                        screenEl.classList.remove('shake'); void screenEl.offsetWidth; screenEl.classList.add('shake');
+                        setTimeout(() => screenEl.classList.remove('shake'), 500);
+                        if (navigator.vibrate) navigator.vibrate([200, 80, 200]);
+                    }
+                };
+                if (caps.length) {
+                    const iAmCaught = caps.includes(myId);
+                    showFx(iAmCaught ? 'drink' : 'urgent', '⚔️',
+                        iAmCaught ? '내가 잡혔다!' : `${caps.map(nick).join(', ')}님 잡혔다!`,
+                        `${nick(last.who)}님이 잡았어요 · 출발점으로!`, iAmCaught);
+                }
+                if (last.penalty) {
+                    const pen = () => showFx('drink', '🍺',
+                        last.who === myId ? '내가 벌칙 칸!' : `${nick(last.who)}님 벌칙 칸!`,
+                        last.penalty, last.who === myId);
+                    if (caps.length) setTimeout(pen, 2500); else pen();
+                }
+            }
         }
 
         // 최근 던지기 결과 (공개된 뒤에만)
@@ -10054,12 +10094,37 @@
     let bbSelectedOpt = 'contact';
     let bbBotKey = null;
     let bbLastState = null;
+    let bbFxKey = null;
 
     function renderBaseballScreen(data, players, playerIds) {
         const st = data.baseballState;
         if (!st) return;
         bbLastState = st;
         const { batterId, pitcherId } = getBaseballRoles(st);
+        const drinkNow = st.drink && st.drink.seq === st.seq ? st.drink : null; // 방금 투구로 한 모금 걸린 사람
+        if (drinkNow) {
+            const fxKey = `${data.baseballRoundKey}_${st.seq}`;
+            if (bbFxKey !== fxKey) {
+                bbFxKey = fxKey;
+                if (getServerNow() - (drinkNow.at || 0) < 3000) {
+                    const mine = drinkNow.id === myId;
+                    const nm = players[drinkNow.id]?.nickname || '참가자';
+                    const why = { k: '삼진 아웃!', hr: '홈런을 맞았어요!', bb: '볼넷을 내줬어요!' }[drinkNow.why] || '';
+                    document.querySelectorAll('.hg-fx').forEach((el) => el.remove());
+                    const fx = document.createElement('div');
+                    fx.className = 'hg-fx drink';
+                    fx.innerHTML = __epSanitizeHtml(`<div class="hg-fx-emoji">🍺</div><div class="hg-fx-title">${mine ? '내가 마신다!' : `${escapeHtml(nm)}님 한 모금!`}</div><div class="hg-fx-sub">${escapeHtml(why)}</div>`);
+                    document.body.appendChild(fx);
+                    setTimeout(() => fx.remove(), 2400);
+                    if (mine) {
+                        const scr = document.getElementById('game-baseball-screen');
+                        scr.classList.remove('shake'); void scr.offsetWidth; scr.classList.add('shake');
+                        setTimeout(() => scr.classList.remove('shake'), 500);
+                        if (navigator.vibrate) navigator.vibrate([200, 80, 200]);
+                    }
+                }
+            }
+        }
         const maxInn = st.maxInnings || 3;
         const scoresA = st.scoresA || [];
         const scoresB = st.scoresB || [];
@@ -10081,7 +10146,7 @@
         document.getElementById('bb-base-2').classList.toggle('on', !!bases[1]);
         document.getElementById('bb-base-3').classList.toggle('on', !!bases[2]);
         document.getElementById('bb-bso').innerText = `B ${st.balls || 0}  ·  S ${st.strikes || 0}  ·  O ${st.outs || 0}`;
-        document.getElementById('bb-last-play').innerText = st.lastPlay || '';
+        document.getElementById('bb-last-play').innerText = (st.lastPlay || '') + (drinkNow ? `  🍺 ${players[drinkNow.id]?.nickname || '참가자'}님 한 모금!` : '');
         document.getElementById('bb-log-box').innerHTML = __epSanitizeHtml((st.logs || []).slice(0, 10).map(l => `<div style="padding:2px 0;">${escapeHtml(l)}</div>`).join(''));
 
         const resBox = document.getElementById('bb-result-box');
