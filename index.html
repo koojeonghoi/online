@@ -394,6 +394,8 @@
         .hg-tile { background: #151518; border: 2px solid #2D2D34; border-radius: 12px; padding: 8px 6px; text-align: center; transition: border-color 0.15s; }
         .hg-tile.turn { border-color: var(--accent-color); }
         .hg-tile.loser { border-color: var(--danger-color); }
+        .hg-tile.drinker { border-color: var(--danger-color); background: #5a1d1d; animation: hgDrinkBlink 0.5s ease-in-out 6; }
+        @keyframes hgDrinkBlink { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,70,70,0); } 50% { box-shadow: 0 0 14px 4px rgba(255,70,70,0.9); } }
         .hg-name { font-size: 12px; font-weight: 700; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .hg-card { margin: 6px auto; width: 90px; height: 72px; border-radius: 10px; background: #fff; border: 3px solid #ccc; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 1px; font-size: 18px; line-height: 1.1; }
         .hg-card.empty { background: #1c1c20; border-style: dashed; border-color: #3A3A42; color: #55606d; font-size: 14px; }
@@ -4620,19 +4622,27 @@
 
     // 한 모금이 걸린 순간의 전체 화면 이펙트 (터치는 막지 않음). 면제된 사람(가장 빨리 친 사람)에게는 초록 "안전!"
     function hgShowFx(ev, nick) {
-        let cls = 'drink', emoji, title, sub, ms = 2400;
+        let cls = 'drink', emoji, title, sub, ms = 2400, mine = false;
         if (ev.type === 'win' && ev.who === myId) { cls = 'safe'; emoji = '🔔'; title = '내가 제일 빨랐다!'; sub = '못 누른 사람(제일 늦은 사람)이 마셔요 🍺'; }
         else if (ev.type === 'win') { cls = 'urgent'; emoji = '🔔'; title = '눌러!!'; sub = `${nick(ev.who)}님이 먼저 쳤어요`; ms = 1300; }
-        else if (ev.type === 'drink') { emoji = '🍺'; title = '한 모금!'; sub = ev.reason === 'miss' ? '종을 못 눌렀어요' : '제일 늦게 눌렀어요'; }
-        else if (ev.type === 'wrong') { emoji = '🚨'; title = '오답! 한 모금!'; sub = `-${HG_WRONG_PENALTY}점 · 나만 마셔요 🍺`; }
-        else { emoji = '😱'; title = '전원 한 모금!'; sub = `${HG_FRUITS[ev.fruit]} 5개를 아무도 못 쳤어요`; }
+        else if (ev.type === 'drink') {
+            const names = Object.values(ev.who || {});
+            emoji = '🍺'; title = names.includes(myId) ? '내가 마신다! 🍺' : `${names.map(nick).join(', ')}님 한 모금!`;
+            sub = ev.reason === 'miss' ? '종을 못 눌렀어요' : '제일 늦게 눌렀어요';
+            mine = names.includes(myId);
+        }
+        else if (ev.type === 'wrong') {
+            emoji = '🚨'; mine = ev.who === myId;
+            title = mine ? '오답! 내가 마신다! 🍺' : `${nick(ev.who)}님 오답! 한 모금!`; sub = `-${HG_WRONG_PENALTY}점 · 혼자 마셔요 🍺`;
+        }
+        else { mine = true; emoji = '😱'; title = '전원 한 모금!'; sub = `${HG_FRUITS[ev.fruit]} 5개를 아무도 못 쳤어요`; }
         document.querySelectorAll('.hg-fx').forEach((el) => el.remove());
         const fx = document.createElement('div');
         fx.className = `hg-fx ${cls}`;
         fx.innerHTML = __epSanitizeHtml(`<div class="hg-fx-emoji">${escapeHtml(emoji)}</div><div class="hg-fx-title">${escapeHtml(title)}</div><div class="hg-fx-sub">${escapeHtml(sub)}</div>`);
         document.body.appendChild(fx);
         setTimeout(() => fx.remove(), ms);
-        if (cls === 'drink') {
+        if (cls === 'drink' && mine) { // 흔들림·진동은 마시는 본인에게만
             const scr = document.getElementById('game-halli-screen');
             scr.classList.remove('shake'); void scr.offsetWidth; scr.classList.add('shake');
             setTimeout(() => scr.classList.remove('shake'), 500);
@@ -4701,15 +4711,23 @@
             status = curId === myId ? '🃏 내 차례! 카드를 뒤집으세요' : `⏳ <b>${nickHtml(curId)}</b>님이 뒤집는 중`;
         }
 
+        // 방금 한 모금이 걸린 사람들 (카드판에서 4초간 빨갛게 깜빡임)
+        const drinkSet = new Set();
+        if (ev && now - ev.at < 4000) {
+            if (ev.type === 'drink') Object.values(ev.who || {}).forEach((id) => drinkSet.add(id));
+            else if (ev.type === 'wrong') drinkSet.add(ev.who);
+            else if (ev.type === 'miss') order.forEach((id) => drinkSet.add(id));
+        }
+
         // 플레이어별 카드판
         const tiles = order.map((id) => {
             const c = tops[id];
             const card = c
                 ? `<div class="hg-card" style="border-color:${HG_COLORS[Math.floor(c / 10)]};">${HG_FRUITS[Math.floor(c / 10)].repeat(c % 10)}</div>`
                 : '<div class="hg-card empty">-</div>';
-            const cls = 'hg-tile' + (phase === 'play' && id === curId ? ' turn' : '') + (loserSet.has(id) ? ' loser' : '');
+            const cls = 'hg-tile' + (phase === 'play' && id === curId ? ' turn' : '') + (loserSet.has(id) ? ' loser' : '') + (drinkSet.has(id) ? ' drinker' : '');
             const sc = score[id] || 0;
-            return `<div class="${cls}"><div class="hg-name">${phase === 'play' && id === curId ? '👉 ' : ''}${nickHtml(id)}${id === myId ? ' (나)' : ''}</div>${card}<div class="hg-meta">🃏 ${hgDeckLen(d, id)}장 남음 · ⭐ ${sc}</div></div>`;
+            return `<div class="${cls}"><div class="hg-name">${drinkSet.has(id) ? '🍺 ' : ''}${phase === 'play' && id === curId ? '👉 ' : ''}${nickHtml(id)}${id === myId ? ' (나)' : ''}</div>${card}<div class="hg-meta">🃏 ${hgDeckLen(d, id)}장 남음 · ⭐ ${sc}</div></div>`;
         }).join('');
         const html = `${status}\u0001${tiles}\u0001${d.hgTable || 0}`;
         if (html !== hgLastHtml) {
@@ -4741,9 +4759,7 @@
         }
         if (ev && ev.seq !== hgFxSeq) {
             hgFxSeq = ev.seq;
-            const mine = ev.type === 'wrong' && ev.who === myId; // 오답은 친 본인 화면에만 이펙트
-            const iLose = ev.type === 'drink' && Object.values(ev.who).includes(myId); // 한 모금은 걸린 사람 화면에만
-            if ((ev.type === 'win' || ev.type === 'miss' || mine || iLose) && now - ev.at < 2500) hgShowFx(ev, nick);
+            if (now - ev.at < 2500) hgShowFx(ev, nick); // 누가 마시는지 모두가 알 수 있게 전원 화면에 표시
         }
 
         // 내 버튼
@@ -4776,7 +4792,6 @@
     // 중앙(17)에 지나가는 중이면 가던 방향 그대로, 중앙에 "딱 멈췄다가" 출발하면 도착 쪽(20)으로 질러감.
     const YUT_FINISH = 99, YUT_A1 = 16, YUT_C = 17, YUT_A2 = 18, YUT_B1 = 19, YUT_B2 = 20;
     const YUT_TURNS = 8;           // 각자 이 턴 수를 쓰면 종료 (윷·모·잡기 보너스 던지기는 턴으로 안 침)
-    const YUT_IDLE_MS = 8000;      // 내 차례에 이 시간 동안 안 던지면 자동으로 던져짐
     const YUT_ROLL_MS = 850;       // 윷가락 굴리는 연출 시간 (이 동안 결과/말 이동 공개를 미룸)
     const YUT_PENALTY_TILES = 4;   // 벌칙 칸 개수 (판마다 랜덤)
     const YUT_NAMES = { 1: '도', 2: '개', 3: '걸', 4: '윷', 5: '모' };
@@ -4908,7 +4923,7 @@
         return true;
     }
 
-    // 시간이 지나면서 저절로 일어나야 하는 일(자리 비운 차례 건너뛰기 / 장시간 무응답 자동 던지기)
+    // 시간이 지나면서 저절로 일어나야 하는 일(자리 비운 차례 건너뛰기) — 던지기는 버튼을 눌렀을 때만 진행
     function yutStep(room, at) {
         if (room.yutPhase !== 'play') return false;
         const order = room.yutTurnOrder || [], players = room.players || {};
@@ -4917,7 +4932,6 @@
             if (!yutEndTurn(room, cur, at)) yutFinish(room, at, null);
             return true;
         }
-        if (at - (room.yutTurnStart ?? at) > YUT_IDLE_MS) return yutThrow(room, cur, at);
         return false;
     }
 
