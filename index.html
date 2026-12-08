@@ -877,8 +877,8 @@
             <label for="rummikub-meld-select" style="display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--accent-color); font-size:14px; font-weight:700;">
                 <span>🀄 최초 등록 기준 점수</span>
                 <select id="rummikub-meld-select" style="background:#252529; color:#fff; border:1px solid #3A3A42; border-radius:8px; padding:8px 10px; font-weight:700;">
-                    <option value="30" selected>30점 (공식 규칙)</option>
-                    <option value="20">20점 (빠른 게임)</option>
+                    <option value="20" selected>20점 (기본)</option>
+                    <option value="30">30점 (공식 규칙)</option>
                 </select>
             </label>
             <label for="rummikub-rounds-select" style="display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--accent-color); font-size:14px; font-weight:700; margin-top:10px;">
@@ -892,6 +892,7 @@
             </label>
             <div style="font-size:11px; color:#8E9AA8; margin-top:7px;">여러 판이면 판마다 꼴찌가 벌칙! 마지막 판 패자가 다음 게임을 고르게 돼요.</div>
             <div style="font-size:11px; color:#8E9AA8; margin-top:7px;">먼저 타일을 모두 털면 승리! 종료 시 남은 타일 점수 합계가 가장 높은 사람이 벌칙 당첨!</div>
+            <div style="font-size:11px; color:#8E9AA8; margin-top:7px;">최초 등록 후에는 테이블에 깔린 타일(다른 사람 조합 포함)을 가져와 재배치할 수 있어요. 턴 종료 때 모든 조합이 유효해야 하고, 내 타일을 1장 이상 내려놓아야 해요.</div>
         </div>
         <div id="baseball-settings" style="display:none; background:#151518; border:1px solid #2D2D34; border-radius:10px; padding:12px; margin:10px 0 12px; text-align:left;">
             <label for="baseball-digits-select" style="display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--accent-color); font-size:14px; font-weight:700;">
@@ -1277,7 +1278,7 @@
         <div class="quiz-container" style="border-color: var(--accent-color); background: var(--success-bg); padding: 10px; margin: 0 8px 8px; text-align: left;">
             <div style="font-size: 12px; color: #8E9AA8; line-height: 1.6;">
                 랜덤으로 뽑힌 출제자가 <b>1분 동안 제시어를 그림으로</b> 그려요 (글자·숫자 금지). 나머지는 그림을 보며 <b>정답을 입력</b>해요 — 다른 사람의 답은 안 보여요!<br>
-                · 못 맞힌 사람은 🍺 / <b>아무도 못 맞히면 출제자만 🍺</b> / 전원이 맞히면 아무도 안 마셔요
+                · 못 맞힌 사람은 🍺 / <b>아무도 못 맞히면 출제자만 🍺</b> / 전원이 맞히면 <b>가장 늦게 맞힌 꼴찌만 🍺</b>
             </div>
         </div>
         <div id="sketch-status" style="font-size: 15px; font-weight: 700; color: #fff; margin: 0 8px 4px; min-height: 22px;">불러오는 중...</div>
@@ -1504,7 +1505,7 @@
             <span id="rummi-meld-info" style="color:var(--accent-color); font-weight:700;">최초 등록: 미완료</span>
         </div>
         <div id="rummi-pbar" class="rummi-pbar"></div>
-        <div style="font-size:12px; color:#8E9AA8; text-align:left; margin-bottom:4px;">테이블 (내 타일 선택 후 기존 조합 탭 → 붙이기) <span id="rummi-turn-pts" style="float:right; color:var(--accent-color);"></span></div>
+        <div style="font-size:12px; color:#8E9AA8; text-align:left; margin-bottom:4px;">테이블 (내 타일 선택 후 조합 탭 → 붙이기 / 테이블 타일 탭 → 가져오기) <span id="rummi-turn-pts" style="float:right; color:var(--accent-color);"></span></div>
         <div id="rummi-board" class="rummi-board"></div>
         <div id="rummi-result-box" class="role-box liar" style="display:none; font-size:15px; margin-bottom:8px;"></div>
         <button type="button" id="btn-rummi-next-round" style="display:none; background:var(--accent-color); color:#121214; margin-bottom:8px;" onclick="window.rummiNextRound()">▶ 다음 판 시작</button>
@@ -1587,6 +1588,7 @@
         'openImageModal',
         'changeDutchStatus',
         'rummiAppendToGroup',
+        'rummiToggleTableTile',
         'rummiToggleTile'
       ])
     );
@@ -2425,7 +2427,7 @@
         turnIdx: 0,
         turnSeq: 0,
         consecutivePasses: 0,
-        minMeld: minMeld || 30,
+        minMeld: minMeld || 20,
         winnerId: null,
         loserId: null
       };
@@ -5258,7 +5260,7 @@
     //   모든 화면이 방 전체를 다시 그리게 되고, 다른 사람의 답이 모든 기기에 내려가 버린다. (답은 결과 확인 때만 한 번 읽음)
     // · 제시어는 방에 해시로만 저장하고 평문은 출제자 화면에만 둔다. 정답 판정은 입력 글자의 부분 문자열 해시와 비교한다.
     //   (코드에 단어 목록이 있어서 완전한 보안은 아님 — 개발자 도구로 슬쩍 보는 것을 막는 정도)
-    // · 출제자는 랜덤(사람 중). 아무도 못 맞히면 출제자만, 일부만 맞히면 못 맞힌 사람이 마신다. 전원 정답이면 아무도 안 마신다.
+    // · 출제자는 랜덤(사람 중). 아무도 못 맞히면 출제자만, 일부만 맞히면 못 맞힌 사람이, 전원 정답이면 가장 늦게 맞힌 꼴찌가 마신다.
     const SKETCH_DRAW_MS = 60000;          // 그리는 시간
     const SKETCH_REVIEW_MS = 20000;        // 결과 확인(정답 인정) 시간
     const SKETCH_PREP_MAX_MS = 90000;      // 출제자가 이 시간 안에 시작하지 않으면 무효
@@ -5374,7 +5376,14 @@
         if (voidReason) reason = voidReason;
         else if (guessers.length === 0) reason = 'void';
         else if (guessers.filter((id) => solved[id]).length === 0) { losers = players[drawer] ? [drawer] : []; reason = 'nobody'; } // 아무도 못 맞힘 → 출제자만
-        else { losers = guessers.filter((id) => !solved[id]); reason = losers.length ? 'miss' : 'all'; }
+        else {
+            losers = guessers.filter((id) => !solved[id]);
+            if (losers.length) reason = 'miss';
+            else if (guessers.length >= 2) { // 전원 정답 → 가장 늦게 맞힌 꼴찌가 벌주
+                const last = guessers.reduce((a, b) => (solved[b] > solved[a] ? b : a), guessers[0]);
+                losers = [last]; reason = 'last';
+            } else reason = 'all'; // 맞히는 사람이 1명뿐이면 꼴찌 가리기가 무의미 → 벌주 없음
+        }
         room.sketchPhase = 'done'; room.sketchLoserIds = losers; room.sketchReason = reason; room.sketchResultKey = at;
         const ids = Object.keys(players);
         room.roomLastLoserId = losers.length ? losers[Math.floor(Math.random() * losers.length)] : (players[drawer] ? drawer : ids[Math.floor(Math.random() * ids.length)]);
@@ -5749,7 +5758,7 @@
         else if (phase === 'review') status = amDrawer ? '🔍 억울한 오답이 있으면 "정답 인정"을 눌러주세요' : '🔍 결과를 확인하는 중...';
         else {
             const r = d.sketchReason, names = loserIds.map(nickHtml).join(', ');
-            status = r === 'nobody' ? `😵 아무도 못 맞혔어요! <b>${names}</b>님이 마셔요` : (r === 'miss' ? `🍺 못 맞힌 <b>${names}</b>님이 마셔요` : (r === 'all' ? '🎉 전원 정답! 아무도 안 마셔요' : '출제자 문제로 이번 판은 무효예요'));
+            status = r === 'nobody' ? `😵 아무도 못 맞혔어요! <b>${names}</b>님이 마셔요` : (r === 'miss' ? `🍺 못 맞힌 <b>${names}</b>님이 마셔요` : (r === 'last' ? `🐢 전원 정답! 가장 늦게 맞힌 <b>${names}</b>님이 마셔요` : (r === 'all' ? '🎉 정답! 아무도 안 마셔요' : '출제자 문제로 이번 판은 무효예요')));
         }
         sketchSetHtml('sketch-status', status);
 
@@ -5823,7 +5832,7 @@
             let result = '';
             if (phase === 'done') {
                 const r = d.sketchReason, names = loserIds.map(nickHtml).join(', ');
-                const reasonText = r === 'nobody' ? '아무도 못 맞혀서 출제자만 마셔요' : (r === 'miss' ? '못 맞힌 사람이 마셔요' : (r === 'all' ? '전원 정답!' : '무효'));
+                const reasonText = r === 'nobody' ? '아무도 못 맞혀서 출제자만 마셔요' : (r === 'miss' ? '못 맞힌 사람이 마셔요' : (r === 'last' ? '전원 정답 — 가장 늦게 맞힌 꼴찌가 마셔요' : (r === 'all' ? '정답!' : '무효')));
                 result = `<div class="sketch-result-line">🍺 마시는 사람: <b>${names || '없음'}</b></div><div style="font-size:12px; color:#8E9AA8;">${reasonText}</div>`;
             }
             sketchSetHtml('sketch-result-box', result);
@@ -5842,8 +5851,8 @@
                 const names = loserIds.map(nick).join(', '), r = d.sketchReason, w = d.sketchWordReveal ? ` (정답: ${d.sketchWordReveal})` : '';
                 triggerExplosionEffect({
                     key,
-                    title: r === 'all' ? '🎉 전원 정답!' : (r === 'void' ? '🎨 무효' : '🎨 그림 맞추기 종료!'),
-                    message: r === 'nobody' ? `아무도 못 맞혔어요! ${names}님 벌칙!${w}` : (r === 'miss' ? `못 맞힌 ${names}님 벌칙!${w}` : (r === 'all' ? '아무도 마시지 않아요!' : '출제자 문제로 무효예요')),
+                    title: r === 'all' ? '🎉 정답!' : (r === 'void' ? '🎨 무효' : (r === 'last' ? '🐢 꼴찌 벌주!' : '🎨 그림 맞추기 종료!')),
+                    message: r === 'nobody' ? `아무도 못 맞혔어요! ${names}님 벌칙!${w}` : (r === 'miss' ? `못 맞힌 ${names}님 벌칙!${w}` : (r === 'last' ? `전원 정답! 가장 늦게 맞힌 ${names}님 벌칙!${w}` : (r === 'all' ? '아무도 마시지 않아요!' : '출제자 문제로 무효예요'))),
                     duration: 0
                 });
             }
@@ -9445,7 +9454,7 @@
                     nunchiResultKey: null
                 });
             } else if (gameId === 'rummikub') {
-                const minMeld = parseInt(document.getElementById('rummikub-meld-select')?.value || '30', 10);
+                const minMeld = parseInt(document.getElementById('rummikub-meld-select')?.value || '20', 10);
                 const initState = buildRummikubInitState(pIds, minMeld);
                 const rummiRounds = parseInt(document.getElementById('rummikub-rounds-select')?.value || '1', 10);
                 initState.round = 1;
@@ -9696,7 +9705,7 @@
         const deckLen = (st.deck || []).length;
         const myMelded = !!(st.melded && st.melded[myId]);
         document.getElementById('rummi-deck-info').innerText = `${rummiMulti ? `${rummiRoundNo}/${rummiRoundTotal}판 · ` : ''}더미: ${deckLen}장`;
-        document.getElementById('rummi-meld-info').innerText = myMelded ? '최초 등록 완료 ✅' : `최초 등록: ${st.minMeld || 30}점↑ 필요`;
+        document.getElementById('rummi-meld-info').innerText = myMelded ? '최초 등록 완료 ✅' : `최초 등록: ${st.minMeld || 20}점↑ 필요`;
         document.getElementById('rummi-turn-pts').innerText = isMyTurn ? `이번 턴 ${rummiDraftPts}점` : `${players[curPid]?.nickname || ''} 차례`;
 
         document.getElementById('rummi-pbar').innerHTML = __epSanitizeHtml(turnOrder.map((pid, idx) => {
@@ -9716,7 +9725,7 @@
                 : '';
             const rummiNextHint = rummiMoreRounds ? `<div style="font-size:12px; color:#8E9AA8; margin-top:6px;">다음 판은 방장이나 이번 판 패자가 시작해요</div>` : '';
             resBox.innerHTML = __epSanitizeHtml(rummiBanner + (st.endReason === 'lateMeld'
-                ? `🐢 최초 등록(${st.minMeld || 30}점↑) 꼴찌 · 🍺 벌칙: <b>${escapeHtml(lNick)}</b>`
+                ? `🐢 최초 등록(${st.minMeld || 20}점↑) 꼴찌 · 🍺 벌칙: <b>${escapeHtml(lNick)}</b>`
                 : st.endReason === 'deckEmpty'
                     ? `🃏 더미 소진 종료 · 🏆 승자: <b>${escapeHtml(wNick)}</b> · 🍺 벌칙: <b>${escapeHtml(lNick)}</b>`
                     : `🏆 승자: <b>${escapeHtml(wNick)}</b> · 🍺 벌칙(최고 잔여점수): <b>${escapeHtml(lNick)}</b>`) + rummiTally + rummiNextHint);
@@ -9753,7 +9762,7 @@
         } else {
             bEl.innerHTML = __epSanitizeHtml(board.map((g, gi) => `
                 <div class="rummi-group ${g.isNew ? 'staged' : ''}" data-ep-onclick-fn="rummiAppendToGroup" data-ep-onclick-args="${__epEscapeAttr(JSON.stringify([gi]))}">
-                    ${(g.tiles || []).map(t => `<div class="rummi-tile sm ${t.color}">${t.joker ? '★' : t.num}</div>`).join('')}
+                    ${(g.tiles || []).map(t => `<div class="rummi-tile sm ${t.color} ${rummiSelectedIds.has(t.id) ? 'selected' : ''}" data-ep-onclick-fn="rummiToggleTableTile" data-ep-onclick-args="${__epEscapeAttr(JSON.stringify([t.id]))}">${t.joker ? '★' : t.num}</div>`).join('')}
                 </div>
             `).join(''));
         }
@@ -9783,12 +9792,47 @@
         drawRummiLocalBoardAndRack(canActOnRummiTurn(rummiLastServerState, myId));
     };
 
+    // 선택된 타일(내 손 + 테이블)을 모아서 반환. 같은 조합(exceptGroup)에 이미 있는 테이블 타일은 제외
+    function rummiCollectPicked(exceptGroup) {
+        const fromHand = (rummiDraftHand || []).filter(t => rummiSelectedIds.has(t.id));
+        const fromBoard = [];
+        (rummiDraftBoard || []).forEach((g, gi) => {
+            if (gi === exceptGroup) return;
+            (g.tiles || []).forEach(t => { if (rummiSelectedIds.has(t.id)) fromBoard.push(t); });
+        });
+        return { fromHand, fromBoard, all: [...fromHand, ...fromBoard] };
+    }
+
+    // 선택된 테이블 타일을 조합에서 빼고, 3장 미만으로 남은 조합도 유지(턴 종료 때 유효성 검사). 빈 조합은 제거
+    function rummiRemoveBoardTiles(tiles, exceptGroup) {
+        if (!tiles.length) return;
+        const ids = new Set(tiles.map(t => t.id));
+        rummiDraftBoard.forEach((g, gi) => {
+            if (gi === exceptGroup) return;
+            const kept = (g.tiles || []).filter(t => !ids.has(t.id));
+            if (kept.length !== (g.tiles || []).length) { g.tiles = kept; g.isNew = true; }
+        });
+    }
+    function rummiPruneEmptyGroups() {
+        rummiDraftBoard = rummiDraftBoard.filter(g => (g.tiles || []).length > 0);
+    }
+
+    window.rummiToggleTableTile = function(tid) {
+        if (!canActOnRummiTurn(rummiLastServerState, myId)) return;
+        if (!(rummiLastServerState.melded && rummiLastServerState.melded[myId])) return alert('최초 등록 완료 후에 테이블 타일을 가져올 수 있습니다!');
+        if (rummiSelectedIds.has(tid)) rummiSelectedIds.delete(tid);
+        else rummiSelectedIds.add(tid);
+        drawRummiLocalBoardAndRack(true);
+    };
+
     window.rummiPlaceSelected = function() {
         if (!canActOnRummiTurn(rummiLastServerState, myId)) return;
-        const picked = (rummiDraftHand || []).filter(t => rummiSelectedIds.has(t.id));
-        const ev = evaluateRummiMeld(picked);
+        const picked = rummiCollectPicked(-1);
+        const ev = evaluateRummiMeld(picked.all);
         if (!ev.valid) return alert('유효한 런(같은 색 연속) 또는 그룹(같은 숫자 다른 색)이 아닙니다!');
+        rummiRemoveBoardTiles(picked.fromBoard, -1);
         rummiDraftBoard.push({ tiles: ev.sorted, isNew: true });
+        rummiPruneEmptyGroups();
         rummiDraftHand = rummiDraftHand.filter(t => !rummiSelectedIds.has(t.id));
         rummiSelectedIds.clear();
         rummiDraftPts += ev.points;
@@ -9799,14 +9843,18 @@
     window.rummiAppendToGroup = function(gIdx) {
         if (!canActOnRummiTurn(rummiLastServerState, myId) || rummiSelectedIds.size === 0) return;
         if (!(rummiLastServerState.melded && rummiLastServerState.melded[myId])) return alert('최초 등록 완료 후에 기존 조합에 붙일 수 있습니다!');
-        const picked = rummiDraftHand.filter(t => rummiSelectedIds.has(t.id));
-        const merged = [...(rummiDraftBoard[gIdx].tiles || []), ...picked];
+        const picked = rummiCollectPicked(gIdx);
+        if (picked.all.length === 0) return;
+        const merged = [...(rummiDraftBoard[gIdx].tiles || []), ...picked.all];
         const ev = evaluateRummiMeld(merged);
         if (!ev.valid) return alert('이 조합에 붙일 수 없는 타일입니다!');
         const prevPts = evaluateRummiMeld(rummiDraftBoard[gIdx].tiles).points;
+        rummiRemoveBoardTiles(picked.fromBoard, gIdx);
         rummiDraftBoard[gIdx].tiles = ev.sorted;
         rummiDraftBoard[gIdx].isNew = true;
-        rummiDraftHand = rummiDraftHand.filter(t => !rummiSelectedIds.has(t.id));
+        rummiPruneEmptyGroups();
+        const pickedHandIds = new Set(picked.fromHand.map(t => t.id));
+        rummiDraftHand = rummiDraftHand.filter(t => !pickedHandIds.has(t.id));
         rummiSelectedIds.clear();
         rummiDraftPts += Math.max(1, ev.points - prevPts);
         document.getElementById('rummi-turn-pts').innerText = `이번 턴 ${rummiDraftPts}점`;
@@ -9826,14 +9874,21 @@
     window.rummiCommitTurn = function() {
         if (!canActOnRummiTurn(rummiLastServerState, myId) || !currentRoomCode) return;
         const myMelded = !!(rummiLastServerState.melded && rummiLastServerState.melded[myId]);
-        const minMeld = rummiLastServerState.minMeld || 30;
+        const minMeld = rummiLastServerState.minMeld || 20;
         if (!myMelded && rummiDraftPts < minMeld) return alert(`최초 등록은 ${minMeld}점 이상이어야 합니다! (현재 ${rummiDraftPts}점)`);
+        const prevHandLen = ((rummiLastServerState.hands && rummiLastServerState.hands[myId]) || []).length;
+        if (rummiDraftHand.length >= prevHandLen) return alert('내 타일을 1장 이상 내려놓아야 턴을 끝낼 수 있어요!');
+        const badGroup = rummiDraftBoard.findIndex(g => !evaluateRummiMeld(g.tiles || []).valid);
+        if (badGroup >= 0) return alert('테이블에 유효하지 않은 조합이 있어요! (3장 미만이거나 규칙에 맞지 않음) 되돌리기로 처음부터 하거나 조합을 맞춰주세요.');
         const cleanBoard = rummiDraftBoard.map(g => ({ tiles: g.tiles }));
         runTransaction(ref(db, `rooms/${currentRoomCode}`), (roomData) => {
             const st = roomData?.rummikubState;
             if (!st || st.winnerId) return undefined;
             const order = st.turnOrder || [];
             if (order[st.turnIdx || 0] !== myId) return undefined;
+            const prevCount = (st.board || []).reduce((n, g) => n + ((g.tiles || []).length), 0) + ((st.hands && st.hands[myId]) || []).length;
+            const nextCount = cleanBoard.reduce((n, g) => n + g.tiles.length, 0) + rummiDraftHand.length;
+            if (prevCount !== nextCount || cleanBoard.some(g => !evaluateRummiMeld(g.tiles || []).valid)) return undefined;
             st.board = cleanBoard;
             st.hands = st.hands || {};
             st.hands[myId] = rummiDraftHand;
@@ -9865,7 +9920,7 @@
             if ((st.round || 1) >= (st.totalRounds || 1)) return undefined;
             const order = (st.turnOrder || []).filter((pid) => roomData.players && roomData.players[pid]);
             if (order.length < 2) return undefined;
-            const next = buildRummikubInitState(order, st.minMeld || 30);
+            const next = buildRummikubInitState(order, st.minMeld || 20);
             next.round = (st.round || 1) + 1;
             next.totalRounds = st.totalRounds || 1;
             next.roundLosers = st.roundLosers || [];
@@ -9916,7 +9971,7 @@
                     }
                 }
             }
-            const minMeld = st.minMeld || 30;
+            const minMeld = st.minMeld || 20;
             if ((!st.melded[botId] && pts >= minMeld) || (st.melded[botId] && found.length > 0)) {
                 st.melded[botId] = true;
                 st.consecutivePasses = 0;
