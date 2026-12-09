@@ -1,8 +1,8 @@
 {
   "id": "./index.html",
-  "name": "모임용 실시간 멀티 게임 패키지",
-  "short_name": "모임게임",
-  "description": "모임에서 실시간으로 함께 즐기는 멀티플레이어 웹 게임 패키지",
+  "name": "한판 미니게임",
+  "short_name": "한판 미니게임",
+  "description": "모임에서 실시간으로 함께 즐기는 미니게임 모음",
   "lang": "ko",
   "start_url": "./index.html",
   "scope": "./",

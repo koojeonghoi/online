@@ -6,7 +6,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>모임용 실시간 멀티 게임 패키지</title>
+    <title>한판 미니게임</title>
     <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#121214">
     <meta name="mobile-web-app-capable" content="yes">
@@ -345,7 +345,7 @@
         .sw-time.blurred { filter: blur(16px); }
         .sw-status { font-size: 12px; color: #8E9AA8; font-weight: bold; text-align: center; padding: 0 10px; }
 
-        /* 🍺 술값 몰아주기 전용 슬림 가로형 UI 스타일 */
+        /* 💰 비용 몰아주기 전용 슬림 가로형 UI 스타일 */
         .dutch-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 16px; background: #151518; padding: 4px; border-radius: 8px; }
         .dutch-mode-btn { padding: 8px 5px; font-size: 13px; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; background: transparent; color: #8E9AA8; transition: all 0.2s; }
         .dutch-mode-btn.active { background-color: var(--secondary-btn); color: white; }
@@ -714,7 +714,7 @@
         <div id="boom-overlay-message" class="boom-overlay-message">폭탄 당첨!</div>
         <div class="boom-overlay-guide">화면을 터치할 때까지 표시됩니다 · 터치하여 닫기</div>
     </div>
-    <h1>🎮 실시간 멀티 게임 패키지</h1>
+    <h1>🎮 한판 미니게임</h1>
     <div style="text-align:center; font-size:11px; color:#555; margin-top:-8px; margin-bottom:10px;">build 2026-11-27-v1</div>
     <div id="fun-hud" style="text-align:center; font-size:12px; color:#FFD25C; margin-bottom:8px;"><span id="fun-hud-text" aria-live="polite">🔥 연속 0 · 최고 0 · 0점</span> <button type="button" id="fun-mute-btn" aria-label="효과음 켜기/끄기" onclick="window.funToggleMute()" style="width:auto; padding:2px 8px; margin:0 0 0 6px; font-size:12px; background:#252529; color:#fff;">🔊</button></div>
 
@@ -744,7 +744,7 @@
             <button class="tab-btn" id="tab-timing" onclick="selectGameMode('timing')">⏱️ 타이밍</button>
             <button class="tab-btn" id="tab-roulette" onclick="selectGameMode('roulette')">🔫 러시안룰렛</button>
             <button class="tab-btn" id="tab-speedfinger" onclick="selectGameMode('speedfinger')">👆 빠른손가락</button>
-            <button class="tab-btn" id="tab-dutch" onclick="selectGameMode('dutch')">🍺 몰아주기</button>
+            <button class="tab-btn" id="tab-dutch" onclick="selectGameMode('dutch')">💰 몰아주기</button>
             <button class="tab-btn" id="tab-boxfind" onclick="selectGameMode('boxfind')">📦 폭탄찾기</button>
             <button class="tab-btn" id="tab-king" onclick="selectGameMode('king')">👑 왕게임</button>
             <button class="tab-btn" id="tab-gameofdeath" onclick="selectGameMode('gameofdeath')">☠️ 게임오브데스</button>
@@ -754,7 +754,7 @@
             <button class="tab-btn" id="tab-dice" onclick="selectGameMode('dice')">🎲 주사위게임</button>
             <button class="tab-btn" id="tab-rps" onclick="selectGameMode('rps')">✌️ 가위바위보 마스터</button>
             <button class="tab-btn" id="tab-cham" onclick="selectGameMode('cham')">👈 참참참</button>
-            <button class="tab-btn" id="tab-drink" onclick="selectGameMode('drink')">🍻 랜덤마시기</button>
+            <button class="tab-btn" id="tab-drink" onclick="selectGameMode('drink')">🎯 랜덤벌칙</button>
             <button class="tab-btn" id="tab-stopwatch" onclick="selectGameMode('stopwatch')">⏱️ 스톱워치 저격</button>
             <button class="tab-btn" id="tab-pour" onclick="selectGameMode('pour')">🥤 물 따르기</button>
             <button class="tab-btn" id="tab-halli" onclick="selectGameMode('halli')">🔔 할리갈리</button>
@@ -830,23 +830,13 @@
             </label>
             <div style="font-size:11px; color:#8E9AA8; margin-top:7px;">참여자 수보다 적게 선택해주세요. 각자 자기 줄을 따라 내려가서 벌칙 칸에 걸리면 벌칙!</div>
         </div>
-        <div id="king-settings" style="display:none; background:#151518; border:1px solid #2D2D34; border-radius:10px; padding:12px; margin:10px 0 12px; text-align:left;">
-            <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--accent-color); font-size:14px; font-weight:700;">
-                <span>🔥 19금 모드</span>
-                <input type="checkbox" id="king19-toggle" style="width:20px; height:20px;">
-            </label>
-            <div style="font-size:11px; color:#8E9AA8; margin-top:7px;">켜면 19금 커맨드만 나와요. 두 명이 지목되는 커맨드는 항상 남녀 한 명씩만 짝지어지고, 남자만 있거나 여자만 있으면 자동으로 제외돼요.</div>
-            <div style="font-size:13px; color:#fff; font-weight:700; margin-top:12px;">👑 참여자 성별 지정 (방장만 보여요)</div>
-            <div style="font-size:11px; color:#8E9AA8; margin:4px 0 8px;">남녀 짝짓기 커맨드에 쓸 사람만 지정하면 돼요. 지정 안 하면 그 사람은 짝짓기 대상에서 빠져요.</div>
-            <div id="king-gender-list"></div>
-        </div>
         <div id="drink-settings" style="display:none; background:#151518; border:1px solid #2D2D34; border-radius:10px; padding:12px; margin:10px 0 12px; text-align:left;">
-            <div style="color:var(--accent-color); font-size:14px; font-weight:700; margin-bottom:8px;">🍻 첫 타이머 시간</div>
+            <div style="color:var(--accent-color); font-size:14px; font-weight:700; margin-bottom:8px;">🎯 첫 타이머 시간</div>
             <div class="input-wrapper" style="margin-bottom:0;">
                 <input type="number" id="drink-initial-minutes" min="1" step="1" value="3">
                 <span class="input-unit">분</span>
             </div>
-            <div style="font-size:11px; color:#8E9AA8; margin-top:7px;">타이머가 0이 되면 참여자 중 한 명이 랜덤으로 뽑혀 벌칙(술 마시기)을 받아요. 걸린 사람이 그 자리에서 바로 다음 타이머 시간을 정해요 (최소 1분, 상한 없음) — 대기실로 돌아갈 필요 없이 계속 진행돼요. 벌칙 강도는 매번 랜덤으로 정해져요.</div>
+            <div style="font-size:11px; color:#8E9AA8; margin-top:7px;">타이머가 0이 되면 참여자 중 한 명이 랜덤으로 뽑혀 벌칙을 받아요. 걸린 사람이 그 자리에서 바로 다음 타이머 시간을 정해요 (최소 1분, 상한 없음) — 대기실로 돌아갈 필요 없이 계속 진행돼요. 벌칙 강도는 매번 랜덤으로 정해져요.</div>
         </div>
         <div id="stopwatch-settings" style="display:none; background:#151518; border:1px solid #2D2D34; border-radius:10px; padding:12px; margin:10px 0 12px; text-align:left;">
             <div style="color:var(--accent-color); font-size:14px; font-weight:700; margin-bottom:8px;">⏱️ 목표 시간</div>
@@ -1201,9 +1191,9 @@
         <div class="quiz-container" style="border-color: var(--accent-color); background: var(--success-bg); padding: 12px; margin-bottom: 10px; text-align: left;">
             <div style="font-size: 12px; color: #8E9AA8; line-height: 1.6;">
                 순서대로 카드를 한 장씩 뒤집어요. 펼쳐진 카드들에서 <b>같은 과일이 딱 5개</b>가 되는 순간 🔔을 제일 먼저 치세요!<br>
-                · 가장 빨리 치면 깔린 카드를 전부 획득 (+장수) + 안전! 그 뒤 3초 안에 나머지가 종을 눌러야 해요 — <b>못 누른 사람(모두 눌렀다면 제일 늦은 사람)만 🍺 한 모금!</b><br>
-                · <b>잘못 치면 -3점 + 본인 🍺 한 모금!</b><br>
-                · 5개가 떴는데 <b>아무도 못 치고 다음 카드에 덮이면 전원 🍺 한 모금!</b><br>
+                · 가장 빨리 치면 깔린 카드를 전부 획득 (+장수) + 안전! 그 뒤 3초 안에 나머지가 종을 눌러야 해요 — <b>못 누른 사람(모두 눌렀다면 제일 늦은 사람)만 🎯 벌칙!</b><br>
+                · <b>잘못 치면 -3점 + 본인 🎯 벌칙!</b><br>
+                · 5개가 떴는데 <b>아무도 못 치고 다음 카드에 덮이면 전원 🎯 벌칙!</b><br>
                 · 각자 6장만 사용 — 카드가 다 떨어지면 끝! <b>가장 적게 모은 사람이 패배</b>
             </div>
         </div>
@@ -1222,7 +1212,7 @@
             <div style="font-size: 12px; color: #8E9AA8; line-height: 1.6;">
                 한 명당 말 1개! 순서대로 윷을 던져 🏁에서 출발해 한 바퀴 돌아와요.<br>
                 · ⚡ 모서리 두 곳(↗ ↖)에 <b>딱 멈추면</b> 다음 이동에서 대각선 지름길을 타요 (중앙에 딱 멈추면 바로 출구로!)<br>
-                · 🍺 칸에 <b>멈추면 즉시 벌칙!</b> (스쳐 지나가면 괜찮아요)<br>
+                · 🎯 칸에 <b>멈추면 즉시 벌칙!</b> (스쳐 지나가면 괜찮아요)<br>
                 · 윷·모, 상대 말 잡기(상대는 출발점으로)는 한 번 더!<br>
                 · 먼저 도착하거나 각자 8턴이 끝나면 종료 — <b>도착까지 가장 먼 사람이 패배</b>
             </div>
@@ -1266,7 +1256,7 @@
         <div class="quiz-container" style="border-color: var(--accent-color); background: var(--success-bg); padding: 10px; margin: 0 8px 8px; text-align: left;">
             <div style="font-size: 12px; color: #8E9AA8; line-height: 1.6;">
                 랜덤으로 뽑힌 출제자가 <b>1분 동안 제시어를 그림으로</b> 그려요 (글자·숫자 금지). 나머지는 그림을 보며 <b>정답을 입력</b>해요 — 다른 사람의 답은 안 보여요!<br>
-                · 못 맞힌 사람은 🍺 / <b>아무도 못 맞히면 출제자만 🍺</b> / 전원이 맞히면 아무도 안 마셔요
+                · 못 맞힌 사람은 🎯 / <b>아무도 못 맞히면 출제자만 🎯</b> / 전원이 맞히면 아무도 벌칙 없어요
             </div>
         </div>
         <div id="sketch-status" style="font-size: 15px; font-weight: 700; color: #fff; margin: 0 8px 4px; min-height: 22px;">불러오는 중...</div>
@@ -1301,9 +1291,9 @@
         <button id="btn-back-lobby-sketch" class="secondary btn-back-lobby" style="margin: 15px 8px 0; width: calc(100% - 16px);">대기실로 돌아가기</button>
     </div>
 
-    <!-- 🍻 랜덤 마시기 게임 스크린 -->
+    <!-- 🎯 랜덤 벌칙 게임 스크린 -->
     <div id="game-drink-screen" class="screen">
-        <h2>🍻 랜덤 마시기</h2>
+        <h2>🎯 랜덤 벌칙</h2>
         <div style="background-color: #151518; border-radius: 12px; margin: 10px auto 15px; padding: 18px; border: 3px solid var(--danger-color);">
             <div style="font-size: 13px; color: #8E9AA8; margin-bottom: 6px;">⏱️ 남은 시간</div>
             <div id="drink-timer-display" style="font-size: 48px; font-weight: bold; color: var(--danger-color);">00:00</div>
@@ -1352,15 +1342,15 @@
         <button id="btn-back-lobby-speedfinger" class="secondary btn-back-lobby" style="margin-top: 15px;">대기실로 돌아가기</button>
     </div>
 
-    <!-- 🍺 술값 아찔하게 몰아주기 게임 스크린 -->
+    <!-- 💰 비용 아찔하게 몰아주기 게임 스크린 -->
     <div id="game-dutch-screen" class="screen">
-        <h2>🍺 술값 아찔하게 몰아주기</h2>
+        <h2>💰 비용 아찔하게 몰아주기</h2>
 
         <!-- 총무 세팅 패널 카드 -->
         <div id="dutch-host-panel" class="quiz-container" style="border-color: var(--accent-color); background: #1e1e24; display: none; text-align: left;">
-            <div style="font-size: 13px; color: #8E9AA8; margin-bottom: 10px; font-weight: bold;">👑 총무 방장 전용: 술값 세팅 파트</div>
+            <div style="font-size: 13px; color: #8E9AA8; margin-bottom: 10px; font-weight: bold;">👑 총무 방장 전용: 금액 세팅 파트</div>
             <div class="input-wrapper">
-                <input type="text" id="dutch-total-input" placeholder="총 술값을 입력하세요" value="0">
+                <input type="text" id="dutch-total-input" placeholder="총 금액을 입력하세요" value="0">
                 <span class="input-unit">원</span>
             </div>
             <div class="dutch-mode-tabs">
@@ -1393,7 +1383,7 @@
 
         <!-- 공통 정산 요약 알림 판 -->
         <div class="quiz-container" style="border-color: var(--primary-color); background: #161c24; padding: 12px; margin-bottom: 12px;">
-            <div style="font-size: 13px; color: #8E9AA8;">💵 총 술값</div>
+            <div style="font-size: 13px; color: #8E9AA8;">💵 총 금액</div>
             <div style="font-size: 26px; font-weight: bold; color: var(--primary-color);">
                 <span id="dutch-total-display">0</span>원
             </div>
@@ -1405,7 +1395,7 @@
 
         <!-- 📊 실시간 현황 리스트 -->
         <div class="score-board" id="dutch-status-board">
-            <div style="font-size: 13px; color: #8E9AA8; margin-bottom: 6px; font-weight: bold;">📊 실시간 술값 정산 현황</div>
+            <div style="font-size: 13px; color: #8E9AA8; margin-bottom: 6px; font-weight: bold;">📊 실시간 금액 정산 현황</div>
             <div id="dutch-status-list">대기 중...</div>
         </div>
 
@@ -1517,7 +1507,7 @@
 
     <!-- ⚾ 종이야구 스크린 -->
     <div id="game-baseball-screen" class="screen">
-        <h2>⚾ 종이야구 (술자리 팀전)</h2>
+        <h2>⚾ 종이야구 (팀전)</h2>
         <table id="bb-scoreboard" class="bb-scoreboard"></table>
         <div class="bb-diamond-box">
             <div id="bb-inning-title" style="font-size:14px; font-weight:800; color:var(--accent-color);">1회초</div>
@@ -1792,7 +1782,7 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    // 🔔 랜덤 마시기 알림용 서비스워커 등록.
+    // 🔔 랜덤 벌칙 알림용 서비스워커 등록.
     // Android Chrome 등 일부 브라우저는 new Notification()을 페이지에서 직접 호출하면
     // "Illegal constructor" 에러를 던지고 조용히 실패함 — 반드시 서비스워커의
     // showNotification()을 거쳐야 안정적으로 알림이 뜸. (iOS는 홈화면 추가 + iOS 16.4+ 필요)
@@ -1826,7 +1816,7 @@
 
     // 🔒 화면 자동 꺼짐 방지 (Screen Wake Lock).
     // 화면이 완전히 꺼지면 이 탭의 자바스크립트도 거의 멈춰서 타이머 만료 감지 자체가 안 됨 —
-    // 그래서 랜덤 마시기 화면이 떠있는 동안은 "일정 시간 조작 없으면 자동으로 꺼지는" 것만이라도 막아둠.
+    // 그래서 랜덤 벌칙 화면이 떠있는 동안은 "일정 시간 조작 없으면 자동으로 꺼지는" 것만이라도 막아둠.
     // (사용자가 직접 전원 버튼을 눌러 끄는 것까지는 브라우저 정책상 막을 수 없음)
     let drinkWakeLock = null;
     async function acquireDrinkWakeLock() {
@@ -1996,7 +1986,7 @@
         { q: "더 끔찍한 출퇴근 상황은?", a: "왕복 4시간 편하게 앉아서 가기", b: "왕복 1시간 지옥철 서서 낑겨 가기" },
         { q: "로또 1등 당첨 시 행동은?", a: "주변에 절대 숨기고 조용히 살기", b: "가족과 친한 친구에겐 한턱 쏘며 자랑하기" },
         { q: "다시 태어난다면 내 직업은?", a: "월 300 버는 백수 안 부러운 한량", b: "월 2000 버는 잠 못 자는 대기업 임원" },
-        { q: "연인과 가기 더 싫은 곳은?", a: "내 전 애인과 동행하는 술자리", b: "상대방의 전 애인이 운영하는 가게" },
+        { q: "연인과 가기 더 싫은 곳은?", a: "내 전 애인과 동행하는 모임", b: "상대방의 전 애인이 운영하는 가게" },
         { q: "평생 하나만 끊어야 한다면?", a: "평생 스마트폰 없이 살기", b: "평생 모든 탄산음료 끊기" },
         { q: "과거와 미래 중 하나로 갈 수 있다면?", a: "10년 전 과거로 가서 비트코인 사기", b: "50년 후 미래로 가서 기술 훔쳐오기" },
         { q: "평생 한 계절로만 살아야 한다면?", a: "에어컨 없는 무더운 여름", b: "보일러 안 들어오는 한겨울" },
@@ -2058,7 +2048,7 @@
         "애완동물 키우는 사람 접기", "최근에 넷플릭스(또는 OTT) 본 사람 접기", "오늘 안경 안 쓴 사람 접기",
         "최근에 손톱 정리한 사람 접기", "핸드폰 잠금화면이 기본 배경인 사람 접기", "오늘 회사(학교) 밖에서 밥 먹은 사람 접기",
         "최근에 노래방 간 사람 접기", "최근 한 달 안에 미용실(이발) 간 사람 접기", "지금 앉은 자리가 마음에 드는 사람 접기",
-        "오늘 카페 간 사람 접기", "최근에 술 마신 사람 접기", "최근에 운동화 산 사람 접기",
+        "오늘 카페 간 사람 접기", "최근에 노래방 간 사람 접기", "최근에 운동화 산 사람 접기",
         "핸드폰 케이스가 투명한 사람 접기", "최근 한 달 안에 지갑을 새로 산 사람 접기", "오늘 물병 들고 다닌 사람 접기",
         "최근에 야근한 사람 접기", "이 자리에서 제일 먼저 도착한 사람 접기", "최근에 이사(또는 이사 계획) 있는 사람 접기",
         "핸드폰 메모장에 뭔가 저장된 사람 접기", "오늘 껌이나 사탕 먹은 사람 접기", "최근에 감기(또는 몸살) 걸린 적 있는 사람 접기",
@@ -2071,7 +2061,7 @@
         "핸드폰에 미확인 알림 10개 넘게 쌓인 사람 접기", "최근에 계단에서 넘어질 뻔한 사람 접기", "오늘 오는 길에 딴생각 한 사람 접기",
         "최근 일주일 안에 라면 먹은 사람 접기", "최근에 지각할 뻔 했다가 아슬아슬하게 안 한 사람 접기",
         "핸드폰 화면이 깨진 적 있는 사람 접기", "최근에 헬스장(또는 운동시설) 등록한 사람 접기", "오늘 신발 새로 신고 온 사람 접기",
-        "최근에 SNS 프로필 사진 바꾼 사람 접기", "최근 한 달 안에 야식 참은 사람 접기", "오늘 물 한 모금도 안 마신 사람 접기",
+        "최근에 SNS 프로필 사진 바꾼 사람 접기", "최근 한 달 안에 야식 참은 사람 접기", "오늘 물 한 컵도 안 마신 사람 접기",
         "최근에 지도 앱 켜고 길 찾은 사람 접기", "핸드폰에 사용 안 하는 앱 5개 이상 있는 사람 접기", "최근에 알람 끄고 다시 잔 사람 접기",
         "오늘 이 자리 오는 길에 노래 들은 사람 접기", "최근에 소개팅(또는 미팅) 한 적 있는 사람 접기", "최근 한 달 안에 셀카 찍은 사람 접기",
         "핸드폰 배경화면 바꾼 지 한 달 넘은 사람 접기", "최근에 다이어트(또는 식단) 시도한 사람 접기", "오늘 대화 중에 웃참 실패한 사람 접기",
@@ -2213,23 +2203,23 @@
     let swResultTriggeredKey = null;
     let swSelectedShowTime = true;
     const swBotSubmitHandled = new Set();
-    // 🍻 랜덤 마시기: 대기실로 돌아가지 않고 걸린 사람이 바로 다음 타이머를 정하는 방식이라
+    // 🎯 랜덤 벌칙: 대기실로 돌아가지 않고 걸린 사람이 바로 다음 타이머를 정하는 방식이라
     // 별도의 라운드 상태(만료 체크용 currentDrinkExpireAt, 중복 당첨 방지용 키)를 따로 둠.
     let currentDrinkExpireAt = null;
     let drinkExplosionAttemptKey = null;
     let drinkActiveRoundKey = null;
     let drinkRevealTriggeredKey = null;
     const DRINK_PENALTIES = [
-        "🍺 맥주 한 잔 원샷",
-        "🍶 소주 한 잔 원샷",
-        "🥃 쏘맥 한 잔 원샷",
-        "🥃 쏘맥 두 잔 원샷",
-        "🍺 맥주 두 잔 원샷",
-        "🍶 소주 두 잔 원샷",
-        "🌪️ 소맥 폭탄주 원샷",
-        "🍹 옆사람이 제조한 술 한 잔 원샷",
-        "🥂 좋아하는 술로 한 잔 원샷",
-        "🔥 소주 한 잔 + 안주 없이 원샷"
+        "🎤 노래 한 소절 부르기",
+        "🕺 10초 춤추기",
+        "🤪 10초 동안 웃긴 표정 유지하기",
+        "🫵 한 명 지목해서 같이 벌칙 받기",
+        "📢 오늘 가장 웃긴 일 하나 말하기",
+        "😆 애교 한 번 부리기",
+        "👏 옆사람 칭찬 한 가지 하기",
+        "🙇 방금 전 실수 하나 공개하기",
+        "🎯 다음 판 벌칙 면제권",
+        "🧊 얼음 하나 입에 물고 10초 버티기"
     ];
     function botDelay(min, max) { return min + Math.random() * (max - min); }
 
@@ -2454,7 +2444,7 @@
         if (currentBombExplodeAt) tryExplodeBombIfDue(currentBombExplodeAt);
     }, 300);
 
-    // 🍻 랜덤 마시기 타이머도 동일한 이유로 별도 폴링이 필요함 (화면 표시 갱신 + 만료 체크)
+    // 🎯 랜덤 벌칙 타이머도 동일한 이유로 별도 폴링이 필요함 (화면 표시 갱신 + 만료 체크)
     setInterval(() => {
         if (currentDrinkExpireAt) {
             renderDrinkTimer(currentDrinkExpireAt - getServerNow());
@@ -2616,7 +2606,7 @@
         timerEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
-    // 🍻 랜덤 마시기 타이머 만료 체크: 누구든(호스트가 아니어도) 시간이 되면 트랜잭션으로
+    // 🎯 랜덤 벌칙 타이머 만료 체크: 누구든(호스트가 아니어도) 시간이 되면 트랜잭션으로
     // 안전하게 랜덤 참여자 한 명을 뽑는다. bomb 게임의 tryExplodeBombIfDue와 동일한 패턴.
     function tryRevealDrinkLoserIfDue(expireAt) {
         if (!currentRoomCode || !expireAt) return;
@@ -2640,7 +2630,7 @@
         });
     }
 
-    // 🔔 랜덤 마시기: 타이머가 끝났을 때 화면을 안 보고 있어도 알림이 오도록.
+    // 🔔 랜덤 벌칙: 타이머가 끝났을 때 화면을 안 보고 있어도 알림이 오도록.
     // (별도 푸시 서버 없이, 브라우저 알림 권한 기반으로 동작 — 앱 탭이 열려있는 동안만 유효)
     window.requestDrinkNotifyPermission = function() {
         if (!('Notification' in window)) { alert('이 브라우저는 알림 기능을 지원하지 않아요.\n(iOS는 홈 화면에 추가한 앱에서만 알림이 지원돼요)'); return; }
@@ -2649,7 +2639,7 @@
             updateDrinkNotifyButton();
             if (perm === 'granted') {
                 ensureDrinkServiceWorker().then(() => {
-                    showDrinkNotification('🍻 랜덤마시기 알림 켜짐', '타이머가 끝나면 알림을 보내드릴게요!');
+                    showDrinkNotification('🎯 랜덤벌칙 알림 켜짐', '타이머가 끝나면 알림을 보내드릴게요!');
                 });
             } else if (perm === 'denied') {
                 alert('알림이 차단되었어요. 브라우저 설정에서 이 사이트의 알림 권한을 허용해주세요.');
@@ -3041,7 +3031,7 @@
             // 총알에 맞으면 그 사람이 이번 라운드의 패자 — 다음 사람 차례로 넘기지 않고 라운드를 종료한다.
             updates[`rooms/${currentRoomCode}/rouletteLastHitId`] = myId;
             updates[`rooms/${currentRoomCode}/rouletteConsecutiveHits`] = 1;
-            updates[`rooms/${currentRoomCode}/rouletteResultText`] = `💥 ${myNickname}님 총알 명중! 한 잔 마시기 🍺`;
+            updates[`rooms/${currentRoomCode}/rouletteResultText`] = `💥 ${myNickname}님 총알 명중! 벌칙 수행 🎯`;
             updates[`rooms/${currentRoomCode}/rouletteHitKey`] = getServerNow();
             updates[`rooms/${currentRoomCode}/roomLastLoserId`] = myId;
             updates[`rooms/${currentRoomCode}/roomLoserPendingChoice`] = true;
@@ -3087,7 +3077,7 @@
                 // 총알에 맞으면 그 사람이 이번 라운드의 패자 — 다음 사람 차례로 넘기지 않고 라운드를 종료한다.
                 roomData.rouletteLastHitId = botId;
                 roomData.rouletteConsecutiveHits = 1;
-                roomData.rouletteResultText = `💥 ${botNick}님 총알 명중! 한 잔 마시기 🍺`;
+                roomData.rouletteResultText = `💥 ${botNick}님 총알 명중! 벌칙 수행 🎯`;
                 roomData.rouletteHitKey = getServerNow();
                 roomData.roomLastLoserId = botId;
                 roomData.roomLoserPendingChoice = true;
@@ -3537,14 +3527,14 @@
         }
     }
 
-    // 한 모금이 걸린 순간의 전체 화면 이펙트 (터치는 막지 않음). 면제된 사람(가장 빨리 친 사람)에게는 초록 "안전!"
+    // 벌칙이 걸린 순간의 전체 화면 이펙트 (터치는 막지 않음). 면제된 사람(가장 빨리 친 사람)에게는 초록 "안전!"
     function hgShowFx(ev, nick) {
         let cls = 'drink', emoji, title, sub, ms = 2400;
-        if (ev.type === 'win' && ev.who === myId) { cls = 'safe'; emoji = '🔔'; title = '내가 제일 빨랐다!'; sub = '못 누른 사람(제일 늦은 사람)이 마셔요 🍺'; }
+        if (ev.type === 'win' && ev.who === myId) { cls = 'safe'; emoji = '🔔'; title = '내가 제일 빨랐다!'; sub = '못 누른 사람(제일 늦은 사람)이 벌칙이에요 🎯'; }
         else if (ev.type === 'win') { cls = 'urgent'; emoji = '🔔'; title = '눌러!!'; sub = `${nick(ev.who)}님이 먼저 쳤어요`; ms = 1300; }
-        else if (ev.type === 'drink') { emoji = '🍺'; title = '한 모금!'; sub = ev.reason === 'miss' ? '종을 못 눌렀어요' : '제일 늦게 눌렀어요'; }
-        else if (ev.type === 'wrong') { emoji = '🚨'; title = '오답! 한 모금!'; sub = `-${HG_WRONG_PENALTY}점 · 나만 마셔요 🍺`; }
-        else { emoji = '😱'; title = '전원 한 모금!'; sub = `${HG_FRUITS[ev.fruit]} 5개를 아무도 못 쳤어요`; }
+        else if (ev.type === 'drink') { emoji = '🎯'; title = '벌칙!'; sub = ev.reason === 'miss' ? '종을 못 눌렀어요' : '제일 늦게 눌렀어요'; }
+        else if (ev.type === 'wrong') { emoji = '🚨'; title = '오답! 벌칙!'; sub = `-${HG_WRONG_PENALTY}점 · 나만 벌칙요 🎯`; }
+        else { emoji = '😱'; title = '전원 벌칙!'; sub = `${HG_FRUITS[ev.fruit]} 5개를 아무도 못 쳤어요`; }
         document.querySelectorAll('.hg-fx').forEach((el) => el.remove());
         const fx = document.createElement('div');
         fx.className = `hg-fx ${cls}`;
@@ -3612,8 +3602,8 @@
                 : (ev.type === 'miss'
                     ? `😱 ${HG_FRUITS[ev.fruit]} 5개를 아무도 못 쳤어요!`
                     : (ev.type === 'drink'
-                        ? `🍺 <b>${Object.values(ev.who).map(nickHtml).join(', ')}</b>님 한 모금!`
-                        : `🚨 <b>${nickHtml(ev.who)}</b>님 오답! -${HG_WRONG_PENALTY}점 🍺`));
+                        ? `🎯 <b>${Object.values(ev.who).map(nickHtml).join(', ')}</b>님 벌칙!`
+                        : `🚨 <b>${nickHtml(ev.who)}</b>님 오답! -${HG_WRONG_PENALTY}점 🎯`));
         } else if (!anyLeft) {
             status = '🔔 마지막 카드예요! 5개가 있는지 확인하세요';
         } else {
@@ -3640,15 +3630,15 @@
         // 최근 종 결과는 다음 결과가 나올 때까지 남겨둠 — 성공이면 나머지 전원이 마시는 시간
         let evHtml = '종을 쳐서 같은 과일 5개를 맞춰보세요!', evDrink = false;
         if (ev && ev.type === 'win') {
-            evHtml = `🔔 <b>${nickHtml(ev.who)}</b>님이 제일 빨랐어요! ${HG_FRUITS[ev.fruit]} +${ev.n}장<br>⏳ 나머지는 얼른 종을 누르세요! (못 누른 사람 / 제일 늦은 사람이 🍺)`;
+            evHtml = `🔔 <b>${nickHtml(ev.who)}</b>님이 제일 빨랐어요! ${HG_FRUITS[ev.fruit]} +${ev.n}장<br>⏳ 나머지는 얼른 종을 누르세요! (못 누른 사람 / 제일 늦은 사람이 🎯)`;
         } else if (ev && ev.type === 'drink') {
-            evHtml = `🍺 <b>${Object.values(ev.who).map(nickHtml).join(', ')}</b>님 한 모금! (${ev.reason === 'miss' ? '종을 못 눌렀어요' : '제일 늦게 눌렀어요'})<br>🔔 ${nickHtml(ev.winner)}님 ${HG_FRUITS[ev.fruit]} +${ev.n}장`;
+            evHtml = `🎯 <b>${Object.values(ev.who).map(nickHtml).join(', ')}</b>님 벌칙! (${ev.reason === 'miss' ? '종을 못 눌렀어요' : '제일 늦게 눌렀어요'})<br>🔔 ${nickHtml(ev.winner)}님 ${HG_FRUITS[ev.fruit]} +${ev.n}장`;
             evDrink = true;
         } else if (ev && ev.type === 'miss') {
-            evHtml = `😱 ${HG_FRUITS[ev.fruit]} 5개를 아무도 못 쳤어요!<br>🍺 전원 한 모금!`;
+            evHtml = `😱 ${HG_FRUITS[ev.fruit]} 5개를 아무도 못 쳤어요!<br>🎯 전원 벌칙!`;
             evDrink = true;
         } else if (ev) {
-            evHtml = `🚨 <b>${nickHtml(ev.who)}</b>님 오답! -${HG_WRONG_PENALTY}점<br>🍺 ${nickHtml(ev.who)}님만 한 모금!`;
+            evHtml = `🚨 <b>${nickHtml(ev.who)}</b>님 오답! -${HG_WRONG_PENALTY}점<br>🎯 ${nickHtml(ev.who)}님만 벌칙!`;
             evDrink = true;
         }
         const evKey = `${evDrink ? 'd' : 'n'}${evHtml}`;
@@ -3661,7 +3651,7 @@
         if (ev && ev.seq !== hgFxSeq) {
             hgFxSeq = ev.seq;
             const mine = ev.type === 'wrong' && ev.who === myId; // 오답은 친 본인 화면에만 이펙트
-            const iLose = ev.type === 'drink' && Object.values(ev.who).includes(myId); // 한 모금은 걸린 사람 화면에만
+            const iLose = ev.type === 'drink' && Object.values(ev.who).includes(myId); // 벌칙은 걸린 사람 화면에만
             if ((ev.type === 'win' || ev.type === 'miss' || mine || iLose) && now - ev.at < 2500) hgShowFx(ev, nick);
         }
 
@@ -3700,7 +3690,7 @@
     const YUT_PENALTY_TILES = 4;   // 벌칙 칸 개수 (판마다 랜덤)
     const YUT_NAMES = { 1: '도', 2: '개', 3: '걸', 4: '윷', 5: '모' };
     const YUT_COLORS = ['#ff5a6e', '#4aa8ff', '#ffd34d', '#6fdc6f', '#b57bff', '#ff9f43', '#2ee6d6', '#ff7ac8'];
-    const YUT_PENALTY_TEXTS = ['🍺 한 모금 마시기', '🍻 옆사람과 건배하고 한 모금', '🫵 한 명 지목해서 같이 한 모금', '🎤 건배사 한마디 하고 한 모금'];
+    const YUT_PENALTY_TEXTS = ['🎤 노래 한 소절 부르기', '🫱 옆사람과 하이파이브', '🫵 한 명 지목해서 같이 벌칙', '🎙️ 오늘의 한마디 남기기'];
     const YUT_XY = (() => {
         const m = {}, lo = 8, hi = 92, st = 21;
         m[0] = [hi, hi];
@@ -3875,7 +3865,7 @@
         for (let n = 0; n <= 20; n++) {
             const [x, y] = YUT_XY[n];
             const big = n === 0 || n === 4 || n === 8 || n === 12;
-            const label = n === 0 ? '🏁' : (n === 4 || n === 8 ? '⚡' : (pen.has(n) ? '🍺' : ''));
+            const label = n === 0 ? '🏁' : (n === 4 || n === 8 ? '⚡' : (pen.has(n) ? '🎯' : ''));
             html += `<div class="yut-node${big ? ' big' : ''}${pen.has(n) ? ' pen' : ''}" style="left:${x}%;top:${y}%;">${label}</div>`;
         }
         return html + '<div class="yut-pieces" id="yut-pieces"></div>';
@@ -3972,7 +3962,7 @@
             const caps = Object.values(last.captured || {});
             if (caps.length) boxHtml += `<div>⚔️ ${caps.map(nickHtml).join(', ')}님을 잡았어요! 출발점으로~</div>`;
             if (last.bonus) boxHtml += '<div>🎁 한 번 더 던져요!</div>';
-            if (last.penalty) boxHtml += `<div class="yut-pen">🍺 벌칙 칸! ${nickHtml(last.who)}님 — ${escapeHtml(last.penalty)}</div>`;
+            if (last.penalty) boxHtml += `<div class="yut-pen">🎯 벌칙 칸! ${nickHtml(last.who)}님 — ${escapeHtml(last.penalty)}</div>`;
         }
         if (boxHtml !== yutLastBoxHtml) { yutLastBoxHtml = boxHtml; document.getElementById('yut-last').innerHTML = __epSanitizeHtml(boxHtml); }
 
@@ -4302,12 +4292,12 @@
     });
 
     // ===== 🎨 그림 맞추기 (실시간 스케치 + 비공개 정답 입력) =====
-    // 흐름: prep(출제자가 제시어 확인) → draw(1분, 실시간 그림) → review(공개·정답 인정) → done(술 판정)
+    // 흐름: prep(출제자가 제시어 확인) → draw(1분, 실시간 그림) → review(공개·정답 인정) → done(벌칙 판정)
     // · 그림(획)과 입력한 답은 방 데이터와 분리된 sketchLive/방코드/라운드/ 에 저장한다. 방 데이터에 넣으면 획이 올 때마다
     //   모든 화면이 방 전체를 다시 그리게 되고, 다른 사람의 답이 모든 기기에 내려가 버린다. (답은 결과 확인 때만 한 번 읽음)
     // · 제시어는 방에 해시로만 저장하고 평문은 출제자 화면에만 둔다. 정답 판정은 입력 글자의 부분 문자열 해시와 비교한다.
     //   (코드에 단어 목록이 있어서 완전한 보안은 아님 — 개발자 도구로 슬쩍 보는 것을 막는 정도)
-    // · 출제자는 랜덤(사람 중). 아무도 못 맞히면 출제자만, 일부만 맞히면 못 맞힌 사람이 마신다. 전원 정답이면 아무도 안 마신다.
+    // · 출제자는 랜덤(사람 중). 아무도 못 맞히면 출제자만, 일부만 맞히면 못 맞힌 사람이 벌칙을 받는다. 전원 정답이면 아무도 받지 않는다.
     const SKETCH_DRAW_MS = 60000;          // 그리는 시간
     const SKETCH_REVIEW_MS = 20000;        // 결과 확인(정답 인정) 시간
     const SKETCH_PREP_MAX_MS = 90000;      // 출제자가 이 시간 안에 시작하지 않으면 무효
@@ -4354,9 +4344,6 @@
         ['행동','캠핑',''],['행동','요가',''],['행동','볼링',''],['행동','축구',''],['행동','야구',''],['행동','농구',''],['행동','골프',''],['행동','테니스',''],
         ['행동','권투','복싱'],['행동','양치질','양치,이닦기'],['행동','잠자기','잠,수면,취침'],['행동','춤추기','춤,댄스'],['행동','노래하기','노래'],
         ['행동','=요리','쿠킹'],['행동','=청소',''],['행동','독서','책읽기'],
-        ['술자리','소주',''],['술자리','맥주',''],['술자리','막걸리',''],['술자리','건배',''],['술자리','치맥',''],['술자리','소맥',''],['술자리','폭탄주',''],
-        ['술자리','안주',''],['술자리','숙취','=해장'],['술자리','해장국',''],['술자리','대리운전','대리'],['술자리','파전',''],['술자리','포장마차','포차'],
-        ['술자리','얼음',''],['술자리','와인',''],['술자리','양주','']
     ];
 
     // 입력 정규화: 공백/기호 제거, 소문자
@@ -4798,7 +4785,7 @@
         else if (phase === 'review') status = amDrawer ? '🔍 억울한 오답이 있으면 "정답 인정"을 눌러주세요' : '🔍 결과를 확인하는 중...';
         else {
             const r = d.sketchReason, names = loserIds.map(nickHtml).join(', ');
-            status = r === 'nobody' ? `😵 아무도 못 맞혔어요! <b>${names}</b>님이 마셔요` : (r === 'miss' ? `🍺 못 맞힌 <b>${names}</b>님이 마셔요` : (r === 'all' ? '🎉 전원 정답! 아무도 안 마셔요' : '출제자 문제로 이번 판은 무효예요'));
+            status = r === 'nobody' ? `😵 아무도 못 맞혔어요! <b>${names}</b>님이 벌칙이에요` : (r === 'miss' ? `🎯 못 맞힌 <b>${names}</b>님이 벌칙이에요` : (r === 'all' ? '🎉 전원 정답! 아무도 벌칙 없어요' : '출제자 문제로 이번 판은 무효예요'));
         }
         sketchSetHtml('sketch-status', status);
 
@@ -4872,8 +4859,8 @@
             let result = '';
             if (phase === 'done') {
                 const r = d.sketchReason, names = loserIds.map(nickHtml).join(', ');
-                const reasonText = r === 'nobody' ? '아무도 못 맞혀서 출제자만 마셔요' : (r === 'miss' ? '못 맞힌 사람이 마셔요' : (r === 'all' ? '전원 정답!' : '무효'));
-                result = `<div class="sketch-result-line">🍺 마시는 사람: <b>${names || '없음'}</b></div><div style="font-size:12px; color:#8E9AA8;">${reasonText}</div>`;
+                const reasonText = r === 'nobody' ? '아무도 못 맞혀서 출제자만 벌칙이에요' : (r === 'miss' ? '못 맞힌 사람이 벌칙이에요' : (r === 'all' ? '전원 정답!' : '무효'));
+                result = `<div class="sketch-result-line">🎯 벌칙 받는 사람: <b>${names || '없음'}</b></div><div style="font-size:12px; color:#8E9AA8;">${reasonText}</div>`;
             }
             sketchSetHtml('sketch-result-box', result);
             const showFin = amDrawer && phase === 'review';
@@ -4986,7 +4973,7 @@
             if(document.getElementById('dutch-custom-section').style.display === 'block') {
                 validateDutchTotalSum();
             }
-            // 방장이 타이핑하는 대로 참여자들에게도 총 술값이 실시간으로 보이도록 (분배 전 미리보기)
+            // 방장이 타이핑하는 대로 참여자들에게도 총 금액이 실시간으로 보이도록 (분배 전 미리보기)
             if (isHost && currentRoomCode && selectedGame === 'dutch') {
                 clearTimeout(dutchTotalSyncTimer);
                 dutchTotalSyncTimer = setTimeout(() => {
@@ -5635,7 +5622,7 @@
                     rows.forEach(r => {
                         const row = document.createElement('div'); row.className = 'score-row';
                         const isLoser = loserIds.includes(r.id);
-                        row.innerHTML = __epSanitizeHtml(`<span>${isLoser ? '🍺' : '👤'} ${escapeHtml(r.nickname)}</span><span style="color:${isLoser ? 'var(--danger-color)' : 'var(--success-color)'};">${r.label}</span>`);
+                        row.innerHTML = __epSanitizeHtml(`<span>${isLoser ? '🎯' : '👤'} ${escapeHtml(r.nickname)}</span><span style="color:${isLoser ? 'var(--danger-color)' : 'var(--success-color)'};">${r.label}</span>`);
                         diceListEl.appendChild(row);
                     });
 
@@ -5730,7 +5717,7 @@
                             labelHtml = submitted ? '✅ 제출완료' : '⏳ 대기중';
                             color = submitted ? 'var(--success-color)' : '#8E9AA8';
                         }
-                        row.innerHTML = __epSanitizeHtml(`<span>${isLoser ? '🍺' : '👤'} ${escapeHtml(nickname)}</span><span style="color:${color};">${labelHtml}</span>`);
+                        row.innerHTML = __epSanitizeHtml(`<span>${isLoser ? '🎯' : '👤'} ${escapeHtml(nickname)}</span><span style="color:${color};">${labelHtml}</span>`);
                         rpsListEl.appendChild(row);
                     });
 
@@ -5824,7 +5811,7 @@
                             labelHtml = submitted ? '✅ 제출완료' : '⏳ 대기중';
                             color = submitted ? 'var(--success-color)' : '#8E9AA8';
                         }
-                        row.innerHTML = __epSanitizeHtml(`<span>${isLoser ? '🍺' : '👤'} ${escapeHtml(nickname)}</span><span style="color:${color};">${labelHtml}</span>`);
+                        row.innerHTML = __epSanitizeHtml(`<span>${isLoser ? '🎯' : '👤'} ${escapeHtml(nickname)}</span><span style="color:${color};">${labelHtml}</span>`);
                         chamListEl.appendChild(row);
                     });
 
@@ -5919,7 +5906,7 @@
                             label = `${(x.r.elapsedMs / 1000).toFixed(2)}초 (${swSigned(x.r.diffMs)})${isLoser ? ' · 패배!' : ''}`;
                             color = isLoser ? 'var(--danger-color)' : 'var(--success-color)';
                         }
-                        row.innerHTML = __epSanitizeHtml(`<span>${isLoser ? '🍺' : '👤'} ${escapeHtml(x.nickname)}</span><span style="color:${color};">${label}</span>`);
+                        row.innerHTML = __epSanitizeHtml(`<span>${isLoser ? '🎯' : '👤'} ${escapeHtml(x.nickname)}</span><span style="color:${color};">${label}</span>`);
                         swListEl.appendChild(row);
                     });
 
@@ -5977,10 +5964,10 @@
                     } else {
                         currentDrinkExpireAt = null;
                         const timerEl = document.getElementById('drink-timer-display');
-                        if (timerEl) timerEl.textContent = '🍺';
+                        if (timerEl) timerEl.textContent = '🎯';
                         const loserNick = players[loserId]?.nickname || '참가자';
-                        const penaltyText = data.drinkPenaltyText || '한 잔 마시기';
-                        if (statusEl) statusEl.innerHTML = __epSanitizeHtml(`🍺 <b>${escapeHtml(loserNick)}</b>님 당첨!<br>${escapeHtml(penaltyText)}${loserId === myId ? '<br><span style="font-size:12px; color:#8E9AA8;">마시고 나서 다음 타이머를 정해주세요.</span>' : ''}`);
+                        const penaltyText = data.drinkPenaltyText || '벌칙 수행';
+                        if (statusEl) statusEl.innerHTML = __epSanitizeHtml(`🎯 <b>${escapeHtml(loserNick)}</b>님 당첨!<br>${escapeHtml(penaltyText)}${loserId === myId ? '<br><span style="font-size:12px; color:#8E9AA8;">벌칙 받고 나서 다음 타이머를 정해주세요.</span>' : ''}`);
                         if (loserId === myId) {
                             if (pickBox) pickBox.style.display = 'block';
                             if (waitBox) waitBox.style.display = 'none';
@@ -5992,12 +5979,12 @@
                             drinkRevealTriggeredKey = roundKey;
                             triggerExplosionEffect({
                                 key: `drink_${roundKey}`,
-                                title: '🍺 원샷!',
+                                title: '🎯 벌칙!',
                                 message: `${loserNick}님 당첨! ${penaltyText}`,
                                 duration: 0
                             });
                             if ('Notification' in window && Notification.permission === 'granted') {
-                                showDrinkNotification('🍻 랜덤마시기 결과 발표!', `${loserNick}님 당첨! ${penaltyText}`);
+                                showDrinkNotification('🎯 랜덤벌칙 결과 발표!', `${loserNick}님 당첨! ${penaltyText}`);
                             }
                         }
                     }
@@ -6160,10 +6147,10 @@
                     rows.forEach(r => {
                         const row = document.createElement('div'); row.className = 'score-row';
                         const isLoser = loserRow && r.id === loserRow.id;
-                        row.innerHTML = __epSanitizeHtml(`<span>${isLoser?'🍺':'👤'} ${escapeHtml(r.nickname)}</span><span style="color:${isLoser?'var(--danger-color)':'var(--success-color)'};">${r.label}</span>`);
+                        row.innerHTML = __epSanitizeHtml(`<span>${isLoser?'🎯':'👤'} ${escapeHtml(r.nickname)}</span><span style="color:${isLoser?'var(--danger-color)':'var(--success-color)'};">${r.label}</span>`);
                         sfListEl.appendChild(row);
                     });
-                    document.getElementById('speedFingerFinalMsg').textContent = loserRow ? `🍺 ${loserRow.nickname}님 마시기!` : '';
+                    document.getElementById('speedFingerFinalMsg').textContent = loserRow ? `🎯 ${loserRow.nickname}님 벌칙!` : '';
                 }
                 else if (data.selectedGame === 'dutch') {
                     showScreen('game-dutch-screen');
@@ -6895,10 +6882,10 @@
 
         if (currentSum !== totalTarget) {
             warningDiv.style.color = 'var(--danger-color)';
-            warningDiv.innerText = `⚠️ 입력 합계: ${currentSum.toLocaleString()}원\n(총 술값 ${totalTarget.toLocaleString()}원과 일치해야 합니다)`;
+            warningDiv.innerText = `⚠️ 입력 합계: ${currentSum.toLocaleString()}원\n(총 금액 ${totalTarget.toLocaleString()}원과 일치해야 합니다)`;
             return false;
         } else {
-            warningDiv.style.color = 'var(--success-color)'; warningDiv.innerText = '✅ 금액 총합이 전체 술값과 일치합니다!';
+            warningDiv.style.color = 'var(--success-color)'; warningDiv.innerText = '✅ 금액 총합이 전체 금액과 일치합니다!';
             return true;
         }
     }
@@ -8087,81 +8074,21 @@
         { text: "{A}번, 아기 말투로 자기소개 하기", slots: 1 },
         { text: "{A}번, 이 자리에 있는 사람 한 명을 성대모사하기 (못 맞히면 한 번 더)", slots: 1 },
         // 😳 챌린지
-        { text: "{A}번, 옆 사람과 눈 마주치고 10초 안 웃기 (웃으면 원샷)", slots: 1 },
+        { text: "{A}번, 옆 사람과 눈 마주치고 10초 안 웃기 (웃으면 벌칙)", slots: 1 },
         { text: "전원 동시에 갤러리 맨 위 사진 공개 (3, 2, 1!)", slots: 0 },
         { text: "전원 동시에 '지금 가장 연락하고 싶은 사람' 이름 외치기 (3, 2, 1!)", slots: 0 }
     ];
 
-    // 19금 모드 전용: 스킨십을 강요하지 않는 선에서 수위만 살짝 있는 커맨드.
-    // 2인 지목 커맨드는 항상 남녀 한 명씩으로만 짝지어짐 (drawKingCommand 참고)
-    const kingAdultCommands = [
-        { text: "🔥[29금] {A}번과 {B}번, 15초간 옷속에 손을 넣어 맨살 어깨를 만지며 눈빛을 교환하시오.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 목에 3초간 키스하시오.", slots: 2 },
-        { text: "🔥[29금] {A}번과 {B}번, 입술 거리 1cm를 유지한 채 서로의 눈을 바라보시오. 웃거나 피하면 술한잔", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 무릎 위에 30초간 앉으시오.", slots: 2 },
-        { text: "🔥[29금] {A}번과 {B}번, 귓속에 3초간 숨을 천천히 불어넣으시오.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 허벅지를 10초간 손끝으로 천천히 쓰다듬으시오.", slots: 2 },
-        { text: "🔥[29금] {A}번과 {B}번, 서로의 뒷목을 감싸 안고 서로의 눈을 바라보시오. 웃거나 피하면 술한잔.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 양쪽 쇄골에 키스하시오.", slots: 2 },
-        { text: "🔥[29금] {A}번과 {B}번, 서로의 속옷 색깔을 확인하시오.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 맨살 등에 손을 넣고 만지시오.", slots: 2 },
-        { text: "🔥[29금] {A}번과 {B}번, 포옹샷으로 소주 한잔 원샷.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 볼에 립스틱 자욱 남기기.", slots: 2 },
-        { text: "🔥[29금] {A}번과 {B}번, 옷위로 엉덩이를 만지시오.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번에게 신체에서 가장 자신있는 부위 보여주기.", slots: 2 },
-        { text: "🔥[29금] {A}번과 {B}번, 서로 팔짱을 낀 상태로 5분간 유지하기.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번을 포옹해 10초간 유지 — 버티지 못하면 술한잔.", slots: 2 },
-        { text: "🔥[29금] {A}번과 {B}번, 서로 은밀한 섹스 판타지를 귓속말로 얘기할 것.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 엉덩이를 찰지게 때리기.", slots: 2 },
-        { text: "🔥[29금] {A}번과 {B}번, 입에서 입으로 소주 한잔을 넘겨주시오.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 귀를 혀로 핥으시오.", slots: 2 },
-        { text: "🔥[29금] {A}번과 {B}번, 서로의 허벅지 안쪽을 손으로 10초 동안 애무할 것.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 무릎에 앉아 러브샷 하기.", slots: 2 },
-        { text: "🔥[29금] {A}번과 {B}번, 서로의 손가락에 입맞출 것.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번에게 10초간 백허그를 하시오.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 손을 잡고 자신의 몸 여기저기 가져다 대어라.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 발목부터 허벅지까지 마사지.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 다리를 자신의 무릎 위에 올려놓고 쓰다듬어라.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 무릎을 베고 누워서 20초간 유지.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 가슴 위에 손을 살포시 올리고 15초 유지.", slots: 2 },
-        { text: "🔥[29금] {A}번, {B}번의 상의를 살짝 들어 올리고 배에 뽀뽀.", slots: 2 }
-    ];
 
-    async function drawKingCommand(playerCount, genderMap) {
-        genderMap = genderMap || {};
-        const males = [], females = [];
-        for (let n = 1; n <= playerCount; n++) {
-            if (genderMap[n] === 'M') males.push(n);
-            else if (genderMap[n] === 'F') females.push(n);
-        }
-        const hasMixedPair = males.length > 0 && females.length > 0;
-
-        const use19 = !!document.getElementById('king19-toggle')?.checked;
-
-        // 2인 지목 커맨드는 남녀 짝이 가능할 때만 후보에 포함 (남남/여여 매칭 방지)
-        const pickEligible = (list) => list.filter(c => c.slots <= playerCount && (c.slots < 2 || hasMixedPair));
-        let tmpl = null;
-        if (use19) {
-            const eligible = pickEligible(kingAdultCommands);
-            if (eligible.length > 0) tmpl = eligible[Math.floor(Math.random() * eligible.length)];
-        }
-        // 일반 왕게임(19금 커맨드가 비는 경우 포함)은 당일 기준으로 같은 벌칙이 다시 나오지 않게 뽑는다
-        if (!tmpl) {
-            const generalPool = pickEligible(kingCommands);
-            const pickedIdx = await takeUnusedIndex('king', generalPool.length);
-            tmpl = generalPool[pickedIdx];
-        }
+    async function drawKingCommand(playerCount) {
+        const eligible = kingCommands.filter(c => c.slots <= playerCount);
+        const pickedIdx = await takeUnusedIndex('king', eligible.length);
+        const tmpl = eligible[pickedIdx];
 
         const nums = [];
-        if (tmpl.slots === 2 && hasMixedPair) {
-            const a = males[Math.floor(Math.random() * males.length)];
-            const b = females[Math.floor(Math.random() * females.length)];
-            if (Math.random() < 0.5) { nums.push(a, b); } else { nums.push(b, a); }
-        } else {
-            while (nums.length < tmpl.slots) {
-                const n = Math.floor(Math.random() * playerCount) + 1;
-                if (!nums.includes(n)) nums.push(n);
-            }
+        while (nums.length < tmpl.slots) {
+            const n = Math.floor(Math.random() * playerCount) + 1;
+            if (!nums.includes(n)) nums.push(n);
         }
         let text = tmpl.text;
         if (tmpl.slots >= 1) text = text.replace('{A}', nums[0]);
@@ -8594,7 +8521,7 @@
             const loserNames = loserIds.map(id => players[id]?.nickname || '알수없음').join(', ');
             statusEl.innerText = data.nunchiReason || `${loserNames} 패배!`;
             resBox.style.display = 'block';
-            resBox.innerHTML = __epSanitizeHtml(`🍺 벌칙 당첨: <b>${escapeHtml(loserNames)}</b><br><span style="font-size:13px;">${escapeHtml(data.nunchiReason || '')}</span>`);
+            resBox.innerHTML = __epSanitizeHtml(`🎯 벌칙 당첨: <b>${escapeHtml(loserNames)}</b><br><span style="font-size:13px;">${escapeHtml(data.nunchiReason || '')}</span>`);
             triggerExplosionEffect({
                 key: `nunchi_${data.nunchiRoundKey}`,
                 title: '👀 눈치게임 종료!',
@@ -8732,10 +8659,10 @@
             const lNick = players[st.loserId]?.nickname || '패배자';
             resBox.style.display = 'block';
             resBox.innerHTML = __epSanitizeHtml(st.endReason === 'lateMeld'
-                ? `🐢 최초 등록(${st.minMeld || 30}점↑) 꼴찌 · 🍺 벌칙: <b>${escapeHtml(lNick)}</b>`
+                ? `🐢 최초 등록(${st.minMeld || 30}점↑) 꼴찌 · 🎯 벌칙: <b>${escapeHtml(lNick)}</b>`
                 : st.endReason === 'deckEmpty'
-                    ? `🃏 더미 소진 종료 · 🏆 승자: <b>${escapeHtml(wNick)}</b> · 🍺 벌칙: <b>${escapeHtml(lNick)}</b>`
-                    : `🏆 승자: <b>${escapeHtml(wNick)}</b> · 🍺 벌칙(최고 잔여점수): <b>${escapeHtml(lNick)}</b>`);
+                    ? `🃏 더미 소진 종료 · 🏆 승자: <b>${escapeHtml(wNick)}</b> · 🎯 벌칙: <b>${escapeHtml(lNick)}</b>`
+                    : `🏆 승자: <b>${escapeHtml(wNick)}</b> · 🎯 벌칙(최고 잔여점수): <b>${escapeHtml(lNick)}</b>`);
             triggerExplosionEffect({
                 key: `rummi_${data.rummikubRoundKey}`,
                 title: '🀄 루미큐브 종료!',
@@ -8942,7 +8869,7 @@
         }, { applyLocally: false });
     }
 
-    /* ==================== ⚾ 종이야구 (술자리 팀전 타순 교대 + 봇 지원) ==================== */
+    /* ==================== ⚾ 종이야구 (팀전 타순 교대 + 봇 지원) ==================== */
     const BB_ZONES = ['좌상', '중상', '우상', '좌중', '한가운데', '우중', '좌하', '중하', '우하'];
     const BB_SWINGS = [
         { id: 'contact', label: '컨택 스윙' },
@@ -8992,10 +8919,10 @@
         const resBox = document.getElementById('bb-result-box');
         const ctrl = document.getElementById('bb-control-area');
         if (st.winnerTeam) {
-            const loseTeamLabel = st.winnerTeam === 'A' ? '백팀' : (st.winnerTeam === 'B' ? '청팀' : '무승부(양팀 원샷!)');
+            const loseTeamLabel = st.winnerTeam === 'A' ? '백팀' : (st.winnerTeam === 'B' ? '청팀' : '무승부(양팀 벌칙!)');
             const loserNick = players[st.loserId]?.nickname || '';
             resBox.style.display = 'block';
-            resBox.innerHTML = __epSanitizeHtml(`🍺 벌칙 팀: <b>${escapeHtml(loseTeamLabel)}</b>${loserNick ? ` (대표: ${escapeHtml(loserNick)})` : ''}`);
+            resBox.innerHTML = __epSanitizeHtml(`🎯 벌칙 팀: <b>${escapeHtml(loseTeamLabel)}</b>${loserNick ? ` (대표: ${escapeHtml(loserNick)})` : ''}`);
             ctrl.style.display = 'none';
             triggerExplosionEffect({
                 key: `baseball_${data.baseballRoundKey}`,
