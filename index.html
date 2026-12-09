@@ -6,7 +6,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>한판 미니게임</title>
+    <title>플레이! 한판 미니게임</title>
     <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#121214">
     <meta name="mobile-web-app-capable" content="yes">
@@ -714,7 +714,7 @@
         <div id="boom-overlay-message" class="boom-overlay-message">폭탄 당첨!</div>
         <div class="boom-overlay-guide">화면을 터치할 때까지 표시됩니다 · 터치하여 닫기</div>
     </div>
-    <h1>🎮 한판 미니게임</h1>
+    <h1 style="font-size:1.45rem;">🎮 플레이! 한판 미니게임</h1>
     <div style="text-align:center; font-size:11px; color:#555; margin-top:-8px; margin-bottom:10px;">build 2026-11-27-v1</div>
     <div id="fun-hud" style="text-align:center; font-size:12px; color:#FFD25C; margin-bottom:8px;"><span id="fun-hud-text" aria-live="polite">🔥 연속 0 · 최고 0 · 0점</span> <button type="button" id="fun-mute-btn" aria-label="효과음 켜기/끄기" onclick="window.funToggleMute()" style="width:auto; padding:2px 8px; margin:0 0 0 6px; font-size:12px; background:#252529; color:#fff;">🔊</button></div>
 
@@ -730,43 +730,60 @@
             <button id="btn-create-room" style="background-color: var(--accent-color); color: #121214;">새로운 방 만들기</button>
             <span class="switch-link" id="link-to-join">기존에 만들어진 방에 들어갈래요</span>
         </div>
+        <button type="button" onclick="window.openFeedback()" style="margin-top:8px; background:#22222A; color:#C9CDD6; border:1px solid #3A3A42; font-size:13px; padding:10px; border-radius:8px;">💬 의견 보내기</button>
+        <button type="button" id="btn-share-game" onclick="window.shareGameLink()" style="margin-top:12px; background:#F59E0B; color:#121214; border:none; font-size:14px; font-weight:700; padding:12px; border-radius:8px;">📤 친구에게 게임 보내기</button>
+        <div style="margin-top:16px; padding:14px; background:#151518; border:1px solid #2D2D34; border-radius:12px; text-align:left; font-size:12.5px; line-height:1.65; color:#B3B3B9;">
+            <div style="color:#FFD25C; font-weight:700; margin-bottom:6px;">📖 여러 대 모드 이용 방법</div>
+            <div>1. 한 명이 <b style="color:#fff;">새로운 방 만들기</b>로 4자리 방 코드를 만듭니다.</div>
+            <div>2. 친구들은 닉네임과 방 코드 4자리를 입력해 <b style="color:#fff;">방 참여하기</b>를 누릅니다.</div>
+            <div>3. 2명 이상 모이면 방장이 게임을 고르고 시작!</div>
+            <div style="margin-top:8px; padding-top:8px; border-top:1px dashed #2D2D34; color:#9AA1AB;">
+                💡 <b style="color:#fff;">앱을 안 깐 친구·아이폰 유저</b>도 아래 웹 주소로 들어와 같은 방 코드를 입력하면 바로 같이할 수 있어요.<br>
+                <span style="color:#5C9EFF; word-break:break-all;">https://roulette-d9a12.web.app/</span>
+            </div>
+        </div>
     </div>
 
     <div id="lobby-screen" class="screen">
-        <div class="room-info">방 코드: <span id="display-room-code">----</span></div>
+        <div class="room-info" style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <span>방 코드: <span id="display-room-code">----</span></span>
+            <div style="display:flex; gap:6px; align-items:center;">
+                <button type="button" id="btn-share-invite" onclick="window.sharePartyInvite()" style="width:auto; margin:0; padding:6px 10px; font-size:12px; border-radius:6px; background:#F59E0B; color:#121214; border:none; font-weight:700;">📤 초대 보내기</button>
+                <button type="button" id="btn-copy-invite" onclick="window.copyPartyInvite()" style="width:auto; margin:0; padding:6px 10px; font-size:12px; border-radius:6px; background:#2563EB; color:#fff; border:none;">📋 복사</button>
+                <button type="button" onclick="window.openLeaveConfirm()" style="width:auto; margin:0; padding:6px 10px; font-size:12px; border-radius:6px; background:#3A3A42; color:#fff; border:1px solid #52525B;">방 나가기</button>
+            </div>
+        </div>
+        <div style="font-size:11.5px; color:#9AA1AB; background:#151518; border:1px solid #2D2D34; border-radius:8px; padding:8px 10px; margin-bottom:14px; text-align:left; line-height:1.5;">
+            👥 <b style="color:#fff;">2명 이상</b> 모이면 방장이 게임을 골라 시작해요. 앱이 없는 친구는 <b style="color:#FFD25C;">초대 보내기</b>로 카톡·문자에 링크를 보내면 바로 입장!
+        </div>
         <p style="text-align: left; margin: 5px; font-weight: bold; color: var(--primary-color); font-size: 14px;">🎲 다음 게임 선택</p>
         <div class="game-tabs" style="grid-template-columns: 1fr 1fr 1fr; font-size: 11px; margin-bottom: 15px;">
             <button class="tab-btn active" id="tab-liar" onclick="selectGameMode('liar')">🤫 라이어</button>
-            <button class="tab-btn" id="tab-draw" onclick="selectGameMode('draw')">📐 도형그리기</button>
             <button class="tab-btn" id="tab-bomb" onclick="selectGameMode('bomb')">💣 폭탄돌리기</button>
-            <button class="tab-btn" id="tab-speed" onclick="selectGameMode('speed')">⚡ 초성대결</button>
             <button class="tab-btn" id="tab-balance" onclick="selectGameMode('balance')">⚖️ 밸런스</button>
             <button class="tab-btn" id="tab-timing" onclick="selectGameMode('timing')">⏱️ 타이밍</button>
-            <button class="tab-btn" id="tab-roulette" onclick="selectGameMode('roulette')">🔫 러시안룰렛</button>
-            <button class="tab-btn" id="tab-speedfinger" onclick="selectGameMode('speedfinger')">👆 빠른손가락</button>
-            <button class="tab-btn" id="tab-dutch" onclick="selectGameMode('dutch')">💰 몰아주기</button>
             <button class="tab-btn" id="tab-boxfind" onclick="selectGameMode('boxfind')">📦 폭탄찾기</button>
-            <button class="tab-btn" id="tab-king" onclick="selectGameMode('king')">👑 왕게임</button>
-            <button class="tab-btn" id="tab-gameofdeath" onclick="selectGameMode('gameofdeath')">☠️ 게임오브데스</button>
-            <button class="tab-btn" id="tab-sonbyungho" onclick="selectGameMode('sonbyungho')">✋ 손병호게임</button>
-            <button class="tab-btn" id="tab-bingo" onclick="selectGameMode('bingo')">🎱 빙고</button>
             <button class="tab-btn" id="tab-ladder" onclick="selectGameMode('ladder')">🪜 사다리타기</button>
             <button class="tab-btn" id="tab-dice" onclick="selectGameMode('dice')">🎲 주사위게임</button>
             <button class="tab-btn" id="tab-rps" onclick="selectGameMode('rps')">✌️ 가위바위보 마스터</button>
             <button class="tab-btn" id="tab-cham" onclick="selectGameMode('cham')">👈 참참참</button>
             <button class="tab-btn" id="tab-drink" onclick="selectGameMode('drink')">🎯 랜덤벌칙</button>
-            <button class="tab-btn" id="tab-stopwatch" onclick="selectGameMode('stopwatch')">⏱️ 스톱워치 저격</button>
-            <button class="tab-btn" id="tab-pour" onclick="selectGameMode('pour')">🥤 물 따르기</button>
-            <button class="tab-btn" id="tab-halli" onclick="selectGameMode('halli')">🔔 할리갈리</button>
-            <button class="tab-btn" id="tab-yut" onclick="selectGameMode('yut')">🎲 윷놀이</button>
-            <button class="tab-btn" id="tab-thief" onclick="selectGameMode('thief')">🃏 도둑잡기</button>
-            <button class="tab-btn" id="tab-sketch" onclick="selectGameMode('sketch')">🎨 그림 맞추기</button>
-            <button class="tab-btn" id="tab-opbomb" onclick="selectGameMode('opbomb')">🧮 사칙연산</button>
-            <button class="tab-btn" id="tab-idiom" onclick="selectGameMode('idiom')">📜 사자성어·속담</button>
-            <button class="tab-btn" id="tab-nunchi" onclick="selectGameMode('nunchi')">👀 눈치게임</button>
-            <button class="tab-btn" id="tab-rummikub" onclick="selectGameMode('rummikub')">🀄 루미큐브</button>
-            <button class="tab-btn" id="tab-baseball" onclick="selectGameMode('baseball')">⚾ 종이야구</button>
         </div>
+        <details id="game-rules" style="margin:0 0 14px; background:#151518; border:1px solid #2D2D34; border-radius:10px; padding:10px 12px; text-align:left;">
+            <summary style="cursor:pointer; font-size:13px; font-weight:700; color:#FFD25C;">❓ 게임별 플레이 방법 보기</summary>
+            <div style="margin-top:10px; font-size:12.5px; line-height:1.7; color:#B3B3B9;">
+                <div style="margin-bottom:7px;"><b style="color:#fff;">🤫 라이어</b> — 한 명만 제시어를 못 받아요. 나머지는 같은 제시어를 보면서 돌아가며 설명하고, 다 같이 라이어를 찾아내면 끝!</div>
+                <div style="margin-bottom:7px;"><b style="color:#fff;">💣 폭탄돌리기</b> — 폭탄이 랜덤한 시간에 터져요. 내 차례에 옆 사람에게 넘기고, 터지는 순간 들고 있던 사람이 벌칙!</div>
+                <div style="margin-bottom:7px;"><b style="color:#fff;">⚖️ 밸런스</b> — 두 선택지 중 하나를 고르세요. 다수와 다른 쪽(소수)을 고른 사람이 벌칙이에요.</div>
+                <div style="margin-bottom:7px;"><b style="color:#fff;">⏱️ 타이밍</b> — 목표 시간이 제시돼요. 정확히 그 시간에 STOP을 누르세요. 오차가 가장 큰 사람이 벌칙!</div>
+                <div style="margin-bottom:7px;"><b style="color:#fff;">📦 폭탄찾기</b> — 상자 중 안전한 걸 고르세요. 폭탄을 골라 터뜨리면 바로 벌칙!</div>
+                <div style="margin-bottom:7px;"><b style="color:#fff;">🪜 사다리타기</b> — 이름을 넣고 사다리를 타요. 방장이 결과를 공개하면 내 칸을 확인하고, 당첨된 사람이 벌칙!</div>
+                <div style="margin-bottom:7px;"><b style="color:#fff;">🎲 주사위게임</b> — 목표 숫자가 정해져요. 다 같이 굴려서 목표에서 가장 먼 사람이 벌칙!</div>
+                <div style="margin-bottom:7px;"><b style="color:#fff;">✌️ 가위바위보 마스터</b> — 각자 폰에서 내요. 마스터를 이기면 통과·지면 탈락, 아무도 지지 않으면 비긴 사람이 탈락!</div>
+                <div style="margin-bottom:7px;"><b style="color:#fff;">👈 참참참</b> — 마스터와 <b style="color:#fff;">같은 방향</b>을 고르면 패배! 아무도 안 걸리면 다시 진행해요.</div>
+                <div><b style="color:#fff;">🎯 랜덤벌칙</b> — 타이머와 함께 무작위 벌칙이 정해져요. 알림을 켜 두면 시간이 끝날 때 알려줘요.</div>
+            </div>
+        </details>
         <h3 ontouchstart="startOnlineCheatPress()" ontouchend="cancelOnlineCheatPress()" onmousedown="startOnlineCheatPress()" onmouseup="cancelOnlineCheatPress()" onmouseleave="cancelOnlineCheatPress()">참여자 목록 (<span id="player-count">0</span>명)</h3>
         <div id="onlineCheatPanel" style="display:none; margin:0 0 12px; padding:12px; border-radius:10px; background:#151518; border:1px dashed #3A3A42; text-align:left;">
             <div style="font-size:12px; color:#8E9AA8; margin-bottom:8px;">🧪 혼자 테스트용 가짜 플레이어 (봇). 폭탄돌리기/폭탄찾기는 자기 차례가 되면 1~2초 후 자동으로 진행돼요.</div>
@@ -3501,8 +3518,88 @@
         try { history.pushState({ partyGuard: true }, ''); } catch (e) {} // 다시 막아두고
         document.getElementById('leave-confirm-modal').style.display = 'flex';
     });
+    window.shareGameLink = function () {
+        const url = 'https://roulette-d9a12.web.app/';
+        const text = `플레이! 한판 미니게임 같이해요!\n폰 1대면 바로 시작, 각자 폰이면 방 코드로 만나요.\n${url}`;
+        if (window.AndroidShare && typeof window.AndroidShare.shareText === 'function') {
+            try { window.AndroidShare.shareText(text); return; } catch (e) {}
+        }
+        if (navigator.share) {
+            navigator.share({ title: '플레이! 한판 미니게임', text, url }).catch(() => {});
+            return;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        const b = document.getElementById('btn-share-game');
+        if (b) { const o = b.textContent; b.textContent = '✅ 링크 복사됨'; setTimeout(() => { b.textContent = o; }, 1600); }
+    };
+    window.sharePartyInvite = function () {
+        const code = currentRoomCode || document.getElementById('display-room-code')?.textContent || '';
+        const url = 'https://roulette-d9a12.web.app/';
+        const text = `플레이! 한판 미니게임 같이해요!\n방 코드: ${code}\n웹으로 바로 입장: ${url}`;
+        // 앱(WebView) 안에서는 네이티브 공유창(카톡·문자 등)을 띄운다.
+        try {
+            if (window.AndroidShare && typeof window.AndroidShare.shareText === 'function') {
+                window.AndroidShare.shareText(text);
+                return;
+            }
+        } catch (e) {}
+        if (navigator.share) {
+            navigator.share({ title: '플레이! 한판 미니게임', text, url }).catch(() => {});
+            return;
+        }
+        window.copyPartyInvite();
+    };
+    window.copyPartyInvite = async function () {
+        const code = currentRoomCode || document.getElementById('display-room-code')?.textContent || '';
+        const text = `플레이! 한판 미니게임 같이해요!\n방 코드: ${code}\n웹으로 바로 입장: https://roulette-d9a12.web.app/`;
+        let ok = false;
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+                ok = true;
+            }
+        } catch (e) {}
+        if (!ok) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (e) {}
+        }
+        const btn = document.getElementById('btn-copy-invite');
+        if (btn) {
+            const orig = btn.textContent;
+            btn.textContent = ok ? '✅ 복사됨!' : `코드: ${code}`;
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+        }
+    };
+    window.openLeaveConfirm = function () {
+        document.getElementById('leave-confirm-modal').style.display = 'flex';
+    };
     window.closeLeaveConfirm = function () {
         document.getElementById('leave-confirm-modal').style.display = 'none';
+    };
+    window.__handleAndroidBack = function () {
+        const modal = document.getElementById('leave-confirm-modal');
+        if (modal && modal.style.display === 'flex') {
+            modal.style.display = 'none';
+            return true;
+        }
+        if (!leavingRoom && currentRoomCode) {
+            window.openLeaveConfirm();
+            return true;
+        }
+        return false;
     };
     window.confirmLeaveRoom = async function () {
         leavingRoom = true;
@@ -10150,5 +10247,80 @@
         }, 300);
     })();
 </script>
+<div id="fb-overlay" style="display:none; position:fixed; inset:0; z-index:9000; background:rgba(0,0,0,0.72); padding:18px; box-sizing:border-box; align-items:center; justify-content:center;">
+  <div style="width:100%; max-width:360px; background:#151518; border:1px solid #34343C; border-radius:16px; padding:16px; color:#F2F3F5; text-align:left;">
+    <div style="font-size:15px; font-weight:800; margin-bottom:4px;">💬 의견 보내기</div>
+    <div style="font-size:12px; color:#9AA1AB; margin-bottom:12px;">오류 제보도, 개선 아이디어도 좋아요. 개발자가 직접 봅니다.</div>
+    <div id="fb-cats" style="display:flex; gap:6px; margin-bottom:10px;">
+      <button type="button" class="fb-cat" data-cat="오류" style="flex:1; padding:9px 0; font-size:12.5px; border-radius:10px; border:1px solid #3A3A42; background:#1E1E24; color:#D5D9E0;">🐞 오류</button>
+      <button type="button" class="fb-cat" data-cat="개선" style="flex:1; padding:9px 0; font-size:12.5px; border-radius:10px; border:1px solid #3A3A42; background:#1E1E24; color:#D5D9E0;">💡 개선</button>
+      <button type="button" class="fb-cat" data-cat="기타" style="flex:1; padding:9px 0; font-size:12.5px; border-radius:10px; border:1px solid #3A3A42; background:#1E1E24; color:#D5D9E0;">🙏 기타</button>
+    </div>
+    <textarea id="fb-text" rows="4" maxlength="800" placeholder="어떤 점이 불편했는지 적어 주세요" style="width:100%; box-sizing:border-box; padding:11px; border-radius:10px; border:1px solid #3A3A42; background:#0F0F13; color:#fff; font-size:13px; line-height:1.5; resize:none;"></textarea>
+    <input id="fb-contact" type="text" maxlength="60" placeholder="답장 받을 연락처 (선택)" style="width:100%; box-sizing:border-box; margin-top:8px; padding:11px; border-radius:10px; border:1px solid #3A3A42; background:#0F0F13; color:#fff; font-size:13px;">
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button type="button" onclick="window.closeFeedback()" style="flex:1; padding:12px; border-radius:10px; border:1px solid #3A3A42; background:#22222A; color:#C9CDD6; font-size:14px;">닫기</button>
+      <button type="button" onclick="window.submitFeedback()" style="flex:1.4; padding:12px; border-radius:10px; border:none; background:#5C9EFF; color:#0B101B; font-size:14px; font-weight:800;">보내기</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var FB_URL = 'https://roulette-d9a12-default-rtdb.asia-southeast1.firebasedatabase.app/feedback.json';
+  var selected = '오류';
+
+  window.openFeedback = function () {
+    var el = document.getElementById('fb-overlay');
+    if (el) { el.style.display = 'flex'; }
+    document.querySelectorAll('.fb-cat').forEach(function (b) {
+      var on = b.getAttribute('data-cat') === selected;
+      b.style.background = on ? '#5C9EFF' : '#1E1E24';
+      b.style.color = on ? '#0B101B' : '#D5D9E0';
+      b.style.fontWeight = on ? '800' : '400';
+      b.style.borderColor = on ? '#5C9EFF' : '#3A3A42';
+    });
+  };
+  window.closeFeedback = function () {
+    var el = document.getElementById('fb-overlay');
+    if (el) { el.style.display = 'none'; }
+  };
+  window.submitFeedback = function () {
+    var t = document.getElementById('fb-text');
+    var c = document.getElementById('fb-contact');
+    var text = (t && t.value || '').trim();
+    if (text.length < 3) { alert('내용을 세 글자 이상 적어 주세요.'); return; }
+    var payload = {
+      cat: selected,
+      text: text.slice(0, 800),
+      contact: (c && c.value || '').trim().slice(0, 60),
+      at: Date.now(),
+      ver: '1.0.0'
+    };
+    fetch(FB_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (!r.ok) { throw new Error('fail'); }
+      if (t) { t.value = ''; }
+      if (c) { c.value = ''; }
+      window.closeFeedback();
+      alert('보냈어요! 소중한 의견 고맙습니다.');
+    }).catch(function () {
+      alert('전송에 실패했어요. 잠시 후 다시 시도해 주세요.');
+    });
+  };
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('fb-cat')) {
+      selected = t.getAttribute('data-cat');
+      window.openFeedback();
+    }
+    if (t && t.id === 'fb-overlay') { window.closeFeedback(); }
+  });
+})();
+</script>
+
 </body>
 </html>
