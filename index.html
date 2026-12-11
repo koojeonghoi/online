@@ -911,6 +911,13 @@
                     <option value="12">12회</option>
                 </select>
             </label>
+            <label for="baseball-out-select" style="display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--accent-color); font-size:14px; font-weight:700; margin-top:10px;">
+                <span>🚫 아웃 개수 표시</span>
+                <select id="baseball-out-select" style="background:#252529; color:#fff; border:1px solid #3A3A42; border-radius:8px; padding:8px 10px; font-weight:700;">
+                    <option value="show" selected>보이기 (기본)</option>
+                    <option value="hide">숨기기</option>
+                </select>
+            </label>
             <div style="font-size:11px; color:#8E9AA8; margin-top:7px;">술래 1명이 숨긴 숫자를 나머지가 돌아가며 맞혀요. 기회 안에 맞히면 술래가, 못 맞히면 술래 빼고 전원이 마셔요! (추천: 3자리 7회 · 4자리 10회)</div>
         </div>
         <button id="btn-start-game">게임 시작</button>
@@ -5964,10 +5971,24 @@
         return Number.isFinite(n) ? n : 0;
     }
 
+    let lastShownScreenId = null;
+    function scrollPageToTop() {
+        window.scrollTo(0, 0);
+        if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+    }
     function showScreen(screenId) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         const targetScreen = document.getElementById(screenId);
         if (targetScreen) targetScreen.classList.add('active');
+        // 대기실에서 스크롤을 내린 채 게임이 시작되면 새 화면이 아래로 내려가 있던 문제:
+        // 다른 화면으로 바뀔 때만 맨 위로 올림 (같은 화면의 실시간 갱신 중에는 건드리지 않음)
+        if (lastShownScreenId !== screenId) {
+            lastShownScreenId = screenId;
+            scrollPageToTop();
+            requestAnimationFrame(scrollPageToTop);
+        }
         // 그림 맞추기는 그림판을 최대한 크게 쓰기 위해 바깥/카드 여백을 줄이고 카드 폭을 넓힘
         const wide = screenId === 'game-sketch-screen';
         document.body.classList.toggle('sketch-wide', wide);
@@ -6848,6 +6869,7 @@
                     const swBtn = document.getElementById('btn-sw-main');
                     if (swActiveRoundKey !== roundKey) {
                         swActiveRoundKey = roundKey;
+                        scrollPageToTop();
                         if (swRAF) cancelAnimationFrame(swRAF);
                         swRunning = false; swElapsedMs = 0;
                         swBtn.disabled = false; swBtn.innerText = '▶️ 시작'; swBtn.style.backgroundColor = '';
@@ -9469,6 +9491,7 @@
                 const nbDigits = parseInt(document.getElementById('baseball-digits-select')?.value || '4', 10);
                 const nbTries = parseInt(document.getElementById('baseball-tries-select')?.value || '10', 10);
                 const initNb = buildBaseballInitState(pIds, nbDigits, nbTries);
+                initNb.showOut = (document.getElementById('baseball-out-select')?.value || 'show') !== 'hide';
                 update(rRef, {
                     status: 'playing',
                     baseballRoundKey: getServerNow(),
@@ -10035,7 +10058,7 @@
 
         // 기록 (최신이 위)
         document.getElementById('nb-log-box').innerHTML = __epSanitizeHtml(guesses.length
-            ? guesses.map((x, i) => `<div class="nb-log-row"><span>${i + 1}. ${escapeHtml(nickOf(x.by))} <b>${Object.values(x.g).join(' ')}</b></span><span class="nb-score">${x.s}S ${x.b}B ${x.o}O</span></div>`).reverse().join('')
+            ? guesses.map((x, i) => `<div class="nb-log-row"><span>${i + 1}. ${escapeHtml(nickOf(x.by))} <b>${Object.values(x.g).join(' ')}</b></span><span class="nb-score">${x.s}S ${x.b}B${st.showOut === false ? '' : ` ${x.o}O`}</span></div>`).reverse().join('')
             : '<div style="color:#8E9AA8;">아직 추리 기록이 없어요</div>');
 
         const resBox = document.getElementById('nb-result-box');
