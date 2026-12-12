@@ -597,6 +597,37 @@
         .idiom-choice-btn.wrong { background-color: #3A1616 !important; border-color: var(--danger-color) !important; color: #FF9E9E !important; opacity: 0.7 !important; }
         .idiom-choice-btn.wrong-animation { background-color: var(--danger-color) !important; color: #fff !important; opacity: 1 !important; animation: shake 0.2s ease-in-out 2; }
 
+        /* 🧩 규칙찾기 · 🚩 청기백기 · 🕵️ 사라진 그림 찾기 */
+        .rule-choices { display: grid; gap: 10px; margin-bottom: 12px; }
+        .rule-choices.grid2 { grid-template-columns: 1fr 1fr; }
+        .rule-choices.grid3 { grid-template-columns: 1fr 1fr 1fr; }
+        .rule-choices.grid5 { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+        .rule-choices .rule-cell { padding: 10px 0; font-size: 22px; }
+        .rule-choices.emoji .idiom-choice-btn { font-size: 26px; }
+        .rule-wait { background: #1a1a1e; border: 1px dashed #3A3A42; border-radius: 12px; padding: 26px 10px; font-size: 18px; font-weight: 800; color: #8E9AA8; margin-bottom: 12px; }
+        .flag-stage { display: flex; justify-content: center; gap: 56px; height: 110px; margin: 8px 0 10px; }
+        .flag-pole { position: relative; width: 6px; height: 100px; background: #8E9AA8; border-radius: 3px; }
+        .flag-cloth { position: absolute; left: 6px; top: 0; width: 52px; height: 34px; border-radius: 3px; transition: transform 0.18s ease-out; }
+        .flag-pole.blue .flag-cloth { background: #2979FF; }
+        .flag-pole.white .flag-cloth { background: #F5F5F5; }
+        .flag-pole.down .flag-cloth { transform: translateY(62px); }
+        .flag-cmd { font-size: 30px; font-weight: 900; text-align: center; min-height: 46px; margin: 4px 0; }
+        .flag-cmd.blue { color: #5C9DFF; }
+        .flag-cmd.white { color: #FFFFFF; }
+        .flag-cmd.wait { color: #8E9AA8; }
+        .flag-sub { font-size: 13px; color: #8E9AA8; font-weight: 700; min-height: 18px; margin-bottom: 12px; }
+        .flag-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+        .flag-btn { padding: 20px 6px; font-size: 17px; font-weight: 800; background-color: #252529; color: #fff; border: 2px solid #3A3A42; border-radius: 12px; cursor: pointer; margin: 0; }
+        .flag-btn.blue { border-color: #2979FF; }
+        .flag-btn.white { border-color: #EAEAEA; }
+        .flag-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .flag-btn.right { background-color: var(--success-bg); border-color: var(--success-color); color: var(--success-color); opacity: 1; }
+        .vanish-row { display: flex; justify-content: center; gap: 8px; margin: 10px 0 14px; min-height: 52px; }
+        .vanish-slot { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; font-size: 30px; background: #1a1a1e; border: 2px solid #3A3A42; border-radius: 12px; box-sizing: border-box; }
+        .vanish-slot.hole { border-style: dashed; border-color: var(--accent-color); }
+        .vanish-slot.answer { border-color: var(--success-color); background: var(--success-bg); }
+        .vanish-choice { font-size: 30px !important; }
+
         /* 👀 눈치게임 · 🀄 루미큐브 · ⚾ 숫자야구 신규 3종 스타일 */
         .nunchi-stage-box {
             background: #1a1a1e; border: 2px solid var(--primary-color); border-radius: 14px;
@@ -759,6 +790,9 @@
             <button class="tab-btn" id="tab-nunchi" onclick="selectGameMode('nunchi')">👀 눈치게임</button>
             <button class="tab-btn" id="tab-rummikub" onclick="selectGameMode('rummikub')">🀄 루미큐브</button>
             <button class="tab-btn" id="tab-baseball" onclick="selectGameMode('baseball')">⚾ 숫자야구</button>
+            <button class="tab-btn" id="tab-rule" onclick="selectGameMode('rule')">🧩 규칙찾기</button>
+            <button class="tab-btn" id="tab-flag" onclick="selectGameMode('flag')">🚩 청기백기</button>
+            <button class="tab-btn" id="tab-vanish" onclick="selectGameMode('vanish')">🕵️ 사라진 그림</button>
         </div>
         <h3 ontouchstart="startOnlineCheatPress()" ontouchend="cancelOnlineCheatPress()" onmousedown="startOnlineCheatPress()" onmouseup="cancelOnlineCheatPress()" onmouseleave="cancelOnlineCheatPress()">참여자 목록 (<span id="player-count">0</span>명)</h3>
         <div id="onlineCheatPanel" style="display:none; margin:0 0 12px; padding:12px; border-radius:10px; background:#151518; border:1px dashed #3A3A42; text-align:left;">
@@ -1482,6 +1516,69 @@
             <div id="idiom-live-players"></div>
         </div>
         <button id="btn-back-lobby-idiom" class="secondary btn-back-lobby" style="margin-top: 10px;">대기실로 돌아가기</button>
+    </div>
+
+    <!-- 🧩 규칙찾기 게임 스크린 -->
+    <div id="game-rule-screen" class="screen">
+        <h2>🧩 규칙찾기 <span id="rule-progress" style="font-size:14px; color:#8E9AA8;"></span></h2>
+        <div id="rule-wait-box" class="rule-wait" style="display: none;">⏳ 준비...</div>
+        <div id="rule-play-box">
+            <div class="quiz-container" style="border-color: var(--accent-color); background: #1a1a1e;">
+                <span id="rule-type-badge" class="idiom-pill">🔢 숫자의 규칙</span>
+                <div id="rule-question-display" class="idiom-question">문제를 불러오는 중...</div>
+            </div>
+            <div id="rule-penalty-box" class="idiom-penalty-box" style="display: none;">
+                🚫 오답! <span id="rule-penalty-sec">3.0</span>초 동안 선택할 수 없습니다.
+            </div>
+            <div id="rule-choices-box" class="rule-choices grid2"></div>
+            <div id="rule-status" style="min-height: 20px; font-size: 13px; font-weight: 700; color: var(--success-color); margin-bottom: 8px;"></div>
+        </div>
+        <div id="rule-explosion-box" class="role-box liar" style="display: none; font-size: 17px; margin-bottom: 12px;"></div>
+        <div class="score-board" style="margin-bottom: 15px;">
+            <div style="font-size: 13px; color: #8E9AA8; margin-bottom: 6px; font-weight: bold;">📊 실시간 현황 (누적 시간이 길면 꼴찌)</div>
+            <div id="rule-live-players"></div>
+        </div>
+        <button id="btn-back-lobby-rule" class="secondary btn-back-lobby" style="margin-top: 10px;">대기실로 돌아가기</button>
+    </div>
+
+    <!-- 🚩 청기백기 게임 스크린 -->
+    <div id="game-flag-screen" class="screen">
+        <h2>🚩 청기백기 <span id="flag-progress" style="font-size:14px; color:#8E9AA8;"></span></h2>
+        <div class="flag-stage">
+            <div id="flag-pole-blue" class="flag-pole blue down"><div class="flag-cloth"></div></div>
+            <div id="flag-pole-white" class="flag-pole white down"><div class="flag-cloth"></div></div>
+        </div>
+        <div id="flag-cmd" class="flag-cmd wait">⏳ 준비...</div>
+        <div id="flag-sub" class="flag-sub"></div>
+        <div id="flag-btns" class="flag-btns">
+            <button type="button" class="flag-btn blue" data-action="0" onclick="window.pressFlagAction(0)">🔵 청기 올려</button>
+            <button type="button" class="flag-btn blue" data-action="1" onclick="window.pressFlagAction(1)">🔵 청기 내려</button>
+            <button type="button" class="flag-btn white" data-action="2" onclick="window.pressFlagAction(2)">⚪ 백기 올려</button>
+            <button type="button" class="flag-btn white" data-action="3" onclick="window.pressFlagAction(3)">⚪ 백기 내려</button>
+        </div>
+        <div id="flag-explosion-box" class="role-box liar" style="display: none; font-size: 17px; margin-bottom: 12px;"></div>
+        <div class="score-board" style="margin-bottom: 15px;">
+            <div style="font-size: 13px; color: #8E9AA8; margin-bottom: 6px; font-weight: bold;">📊 점수 현황 (빠른 순서대로 점수, 합계 최저점이 꼴찌)</div>
+            <div id="flag-live-players"></div>
+        </div>
+        <button id="btn-back-lobby-flag" class="secondary btn-back-lobby" style="margin-top: 10px;">대기실로 돌아가기</button>
+    </div>
+
+    <!-- 🕵️ 사라진 그림 찾기 게임 스크린 -->
+    <div id="game-vanish-screen" class="screen">
+        <h2>🕵️ 사라진 그림 찾기</h2>
+        <div id="vanish-phase-text" style="font-size: 17px; font-weight: 800; color: var(--accent-color); margin-bottom: 4px;"></div>
+        <div id="vanish-row" class="vanish-row"></div>
+        <div id="vanish-penalty-box" class="idiom-penalty-box" style="display: none;">
+            🚫 오답! <span id="vanish-penalty-sec">3.0</span>초 동안 선택할 수 없습니다.
+        </div>
+        <div id="vanish-explosion-box" class="role-box liar" style="display: none; font-size: 17px; margin-bottom: 12px;"></div>
+        <div id="vanish-choices-box" class="idiom-choices" style="display: none;"></div>
+        <div class="score-board" style="margin-bottom: 15px;">
+            <div style="font-size: 13px; color: #8E9AA8; margin-bottom: 6px; font-weight: bold;">📊 실시간 현황</div>
+            <div id="vanish-live-players"></div>
+        </div>
+        <button id="btn-back-lobby-vanish" class="secondary btn-back-lobby" style="margin-top: 10px;">대기실로 돌아가기</button>
     </div>
 
     <!-- 👀 눈치게임 스크린 -->
@@ -6261,6 +6358,12 @@
             if (data.status !== 'playing' || data.selectedGame !== 'idiom') {
                 clearIdiomPenalty();
             }
+            if (data.status !== 'playing' || data.selectedGame !== 'rule') {
+                clearRulePenalty();
+            }
+            if (data.status !== 'playing' || data.selectedGame !== 'vanish') {
+                clearVanishPenalty();
+            }
 
             if(data.status === 'playing') {
                 if(data.selectedGame === 'liar') {
@@ -7035,6 +7138,18 @@
                     showScreen('game-baseball-screen');
                     renderBaseballScreen(data, players, playerIds);
                 }
+                else if (data.selectedGame === 'rule') {
+                    showScreen('game-rule-screen');
+                    renderRuleScreen(data, players, playerIds);
+                }
+                else if (data.selectedGame === 'flag') {
+                    showScreen('game-flag-screen');
+                    renderFlagScreen(data, players, playerIds);
+                }
+                else if (data.selectedGame === 'vanish') {
+                    showScreen('game-vanish-screen');
+                    renderVanishScreen(data, players, playerIds);
+                }
                 else if (data.selectedGame === 'roulette') {
                     showScreen('game-roulette-screen');
                     const slotCount = data.rouletteSlotCount || 6;
@@ -7747,6 +7862,9 @@
                 sketchStopLocal();
                 opBombStopLocal();
                 idiomStopLocal();
+                ruleStopLocal();
+                flagStopLocal();
+                vanishStopLocal();
                 if (isHost && sketchLiveDirty) { sketchLiveDirty = false; remove(ref(db, `sketchLive/${currentRoomCode}`)).catch(() => {}); } // 지난 판 그림/답 정리
                 clearTimeout(speedFingerSignalTimer); speedFingerRoundKey = null;
                 document.getElementById('dutch-user-board').style.display = 'none';
@@ -9497,6 +9615,44 @@
                     baseballRoundKey: getServerNow(),
                     baseballState: initNb
                 });
+            } else if (gameId === 'rule') {
+                update(rRef, {
+                    status: 'playing',
+                    ruleRoundKey: getServerNow(),
+                    rulePuzzles: buildRulePuzzles(),
+                    ruleRound: 0,
+                    ruleRoundStart: getServerNow() + 2500,
+                    ruleTimes: null,
+                    ruleLoserId: null
+                });
+            } else if (gameId === 'flag') {
+                update(rRef, {
+                    status: 'playing',
+                    flagRoundKey: getServerNow(),
+                    flagSeq: Array.from({ length: FLAG_ROUNDS }, () => newgRand(4)),
+                    flagRound: 0,
+                    flagStartAt: getServerNow() + 3200 + Math.floor(Math.random() * 1200),
+                    flagRoundDone: false,
+                    flagAnswers: null,
+                    flagScores: null,
+                    flagTimes: null,
+                    flagLastPts: null,
+                    flagDoneAt: null,
+                    flagLoserId: null
+                });
+            } else if (gameId === 'vanish') {
+                const vr = buildVanishRound();
+                update(rRef, {
+                    status: 'playing',
+                    vanishRoundKey: getServerNow(),
+                    vanishItems: vr.items,
+                    vanishHidden: vr.hidden,
+                    vanishChoices: vr.choices,
+                    vanishShowAt: getServerNow() + 1500,
+                    vanishRevealAt: getServerNow() + 1500 + VANISH_MEMO_MS,
+                    vanishSolved: null,
+                    vanishLoserId: null
+                });
             }
         });
     }
@@ -9567,11 +9723,894 @@
                 idiomRoundKey: null, idiomPuzzle: null, idiomSolved: null, idiomLoserId: null,
                 nunchiRoundKey: null, nunchiWindowMs: null, nunchiNextNum: null, nunchiShouts: null, nunchiLoserIds: null, nunchiReason: null, nunchiResultKey: null,
                 rummikubRoundKey: null, rummikubState: null,
-                baseballRoundKey: null, baseballState: null
+                baseballRoundKey: null, baseballState: null,
+                ruleRoundKey: null, rulePuzzles: null, ruleRound: null, ruleRoundStart: null, ruleTimes: null, ruleLoserId: null,
+                flagRoundKey: null, flagSeq: null, flagRound: null, flagStartAt: null, flagRoundDone: null, flagAnswers: null, flagScores: null, flagTimes: null, flagLastPts: null, flagDoneAt: null, flagLoserId: null,
+                vanishRoundKey: null, vanishItems: null, vanishHidden: null, vanishChoices: null, vanishShowAt: null, vanishRevealAt: null, vanishSolved: null, vanishLoserId: null
                 // roomLastLoserId는 일부러 지우지 않음: 대기실에서 직전 패배자가 이번 판 게임을 고를 수 있도록 유지
             });
         });
     });
+
+    /* ==================== 🧩 규칙찾기 · 🚩 청기백기 · 🕵️ 사라진 그림 찾기 ==================== */
+    const NEWG_PENALTY_MS = 3000; // 오답 시 다시 누를 수 없는 시간 (사자성어 게임과 동일)
+    function newgSec(ms) { return (Math.max(0, Number(ms) || 0) / 1000).toFixed(1); }
+    function newgRand(n) { return Math.floor(Math.random() * n); }
+    function newgPick(arr) { return arr[newgRand(arr.length)]; }
+    function newgUniqueChoices(answer, candidates, size = 4) {
+        const out = [answer];
+        for (const c of shuffleArray(candidates)) {
+            if (out.length >= size) break;
+            if (!out.includes(c)) out.push(c);
+        }
+        return shuffleArray(out);
+    }
+    function newgLiveRow(container, nickname, badgeText, badgeClass) {
+        const row = document.createElement('div');
+        row.className = 'score-row';
+        row.innerHTML = __epSanitizeHtml(`<span>👤 ${escapeHtml(nickname)}</span><span class="status-badge ${badgeClass}">${escapeHtml(badgeText)}</span>`);
+        container.appendChild(row);
+    }
+
+    // ---------------------------------------------------------------
+    // 🧩 규칙찾기: 5문제(숫자/글자/그림 규칙, 다른 단어, 다른 글자)를 풀고 누적 시간이 가장 긴 사람이 패배
+    // ---------------------------------------------------------------
+    const RULE_ROUNDS = 5;
+    const RULE_CAP_MS = 15000; // 한 문제 제한 시간 (못 풀면 이 시간으로 계산)
+    const RULE_WORD_GROUPS = {
+        '가전제품': ['냉장고', '세탁기', '에어컨', '청소기', '전자레인지', '건조기', '공기청정기', '선풍기'],
+        '동물': ['강아지', '고양이', '토끼', '사자', '코끼리', '기린', '펭귄', '거북이'],
+        '과일': ['사과', '바나나', '포도', '딸기', '수박', '복숭아', '귤', '참외'],
+        '채소': ['당근', '양파', '감자', '오이', '호박', '배추', '시금치', '고추'],
+        '탈것': ['자동차', '기차', '비행기', '자전거', '버스', '오토바이', '지하철', '헬리콥터'],
+        '악기': ['피아노', '기타', '바이올린', '드럼', '플루트', '첼로', '트럼펫', '하모니카'],
+        '나라': ['한국', '일본', '중국', '미국', '프랑스', '영국', '독일', '호주'],
+        '직업': ['의사', '경찰', '소방관', '요리사', '선생님', '가수', '농부', '변호사'],
+        '스포츠': ['축구', '야구', '농구', '배구', '테니스', '골프', '수영', '탁구']
+    };
+    const RULE_CHAR_PAIRS = [['러', '려'], ['6', '9'], ['b', 'd'], ['p', 'q'], ['己', '已'], ['日', '曰'], ['末', '未'], ['든', '듣'], ['0', 'O'], ['m', 'n'], ['대', '태'], ['귀', '커'], ['ㅁ', 'ㅂ'], ['눈', '군']];
+    const RULE_LETTER_LISTS = ['ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'.split(''), '가나다라마바사아자차카타파하'.split(''), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+    const RULE_EMOJI_SET = ['🍎', '🍌', '🍇', '🐶', '🐱', '⭐', '🔷', '🔶', '❤️', '🌙', '🍀', '🔔'];
+
+    function ruleBuildNumber() {
+        const kind = newgRand(7);
+        let seq = [];
+        if (kind === 0) { // 등차 (1,3,5,7,9)
+            const d = 2 + newgRand(8), s = 1 + newgRand(15);
+            seq = [0, 1, 2, 3, 4].map((i) => s + d * i);
+        } else if (kind === 1) { // 등비 (2,4,8,16,32)
+            const r = 2 + newgRand(2), s = 1 + newgRand(3);
+            seq = [0, 1, 2, 3, 4].map((i) => s * Math.pow(r, i));
+        } else if (kind === 2) { // 번갈아 더하기 (+a, +b, +a, +b)
+            const a = 1 + newgRand(5), b = a + 1 + newgRand(5);
+            seq = [1 + newgRand(10)];
+            for (let i = 0; i < 4; i++) seq.push(seq[i] + (i % 2 === 0 ? a : b));
+        } else if (kind === 3) { // 증가폭이 커짐 (+1, +2, +3, +4)
+            const g = 1 + newgRand(2);
+            seq = [1 + newgRand(10)];
+            for (let i = 0; i < 4; i++) seq.push(seq[i] + g * (i + 1));
+        } else if (kind === 4) { // 제곱수
+            const k = 1 + newgRand(4);
+            seq = [0, 1, 2, 3, 4].map((i) => (i + k) * (i + k));
+        } else if (kind === 5) { // 앞 두 수의 합
+            seq = [1 + newgRand(4), 1 + newgRand(4)];
+            while (seq.length < 5) seq.push(seq[seq.length - 1] + seq[seq.length - 2]);
+        } else { // 줄어드는 수열
+            const d = 2 + newgRand(7), s = 30 + newgRand(30);
+            seq = [0, 1, 2, 3, 4].map((i) => s - d * i);
+        }
+        const blank = 1 + newgRand(4);
+        const ans = String(seq[blank]);
+        const near = [-3, -2, -1, 1, 2, 3, 5, 10].map((o) => seq[blank] + o).filter((v) => v >= 0).map(String);
+        return { type: 'num', title: '🔢 숫자의 규칙', items: seq.map((v, i) => (i === blank ? '?' : String(v))), answer: ans, choices: newgUniqueChoices(ans, near) };
+    }
+
+    function ruleBuildLetter() {
+        const list = newgPick(RULE_LETTER_LISTS);
+        const step = list.length > 20 ? 1 + newgRand(3) : 1 + newgRand(2);
+        const start = newgRand(list.length - step * 4);
+        const pos = [0, 1, 2, 3, 4].map((i) => start + step * i);
+        const blank = 1 + newgRand(4);
+        const ansPos = pos[blank];
+        const ans = list[ansPos];
+        const near = [-2, -1, 1, 2, 3].map((o) => list[ansPos + o]).filter(Boolean);
+        return { type: 'letter', title: '🔤 글자의 규칙', items: pos.map((p, i) => (i === blank ? '?' : list[p])), answer: ans, choices: newgUniqueChoices(ans, near) };
+    }
+
+    function ruleBuildEmoji() {
+        const syms = shuffleArray(RULE_EMOJI_SET).slice(0, 4);
+        const pat = newgPick([[0, 1], [0, 1, 2], [0, 0, 1], [0, 1, 1], [0, 1, 2, 1]]);
+        const seq = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => syms[pat[i % pat.length]]);
+        const blank = pat.length + newgRand(8 - pat.length);
+        const ans = seq[blank];
+        return { type: 'emoji', title: '🔁 그림의 규칙', items: seq.map((v, i) => (i === blank ? '?' : v)), answer: ans, choices: newgUniqueChoices(ans, syms.concat(RULE_EMOJI_SET)) };
+    }
+
+    function ruleBuildWord() {
+        const names = shuffleArray(Object.keys(RULE_WORD_GROUPS));
+        const mainWords = shuffleArray(RULE_WORD_GROUPS[names[0]]).slice(0, 5);
+        const oddWord = newgPick(RULE_WORD_GROUPS[names[1]]);
+        const all = shuffleArray([...mainWords, oddWord]);
+        return { type: 'word', title: '🔎 종류가 다른 단어', items: all, answer: oddWord, choices: all };
+    }
+
+    function ruleBuildGrid() {
+        const [a, b] = shuffleArray(newgPick(RULE_CHAR_PAIRS));
+        const oddIdx = newgRand(20);
+        const cells = Array.from({ length: 20 }, (_, i) => (i === oddIdx ? b : a));
+        return { type: 'grid', title: '👁️ 하나만 다른 글자', cells, answer: String(oddIdx), choices: cells.map((_, i) => String(i)) };
+    }
+
+    function buildRulePuzzles() {
+        return shuffleArray([ruleBuildNumber, ruleBuildLetter, ruleBuildEmoji, ruleBuildWord, ruleBuildGrid]).map((fn) => fn());
+    }
+
+    let ruleSeenKey = null;
+    let ruleCurRoundKey = null;
+    let ruleCurrentPuzzle = null;
+    let ruleLastArgs = null;
+    let ruleTick = null;
+    let ruleLockUntil = 0;
+    let rulePenaltyInterval = null;
+    let ruleSubmitKey = null;
+    let ruleHostCheckKey = null;
+    let ruleForceTimers = [];
+    const ruleWrongChoices = new Set();
+    const ruleBotHandled = new Set();
+    const ruleForceScheduled = new Set();
+
+    function clearRulePenalty() {
+        if (rulePenaltyInterval) { clearInterval(rulePenaltyInterval); rulePenaltyInterval = null; }
+        ruleLockUntil = 0;
+        const box = document.getElementById('rule-penalty-box');
+        if (box) box.style.display = 'none';
+    }
+
+    function ruleStopLocal() {
+        clearRulePenalty();
+        if (ruleTick) { clearInterval(ruleTick); ruleTick = null; }
+        ruleForceTimers.forEach((t) => clearTimeout(t));
+        ruleForceTimers = [];
+        ruleSeenKey = null; ruleCurRoundKey = null; ruleCurrentPuzzle = null; ruleLastArgs = null;
+        ruleSubmitKey = null; ruleHostCheckKey = null;
+        ruleWrongChoices.clear();
+    }
+
+    function ruleIsLocked() {
+        if (!ruleLastArgs) return true;
+        const data = ruleLastArgs[0];
+        const idx = Number(data.ruleRound) || 0;
+        const myDone = !!(data.ruleTimes && data.ruleTimes[myId] && data.ruleTimes[myId]['r' + idx] != null);
+        const waiting = getServerNow() < (data.ruleRoundStart || 0);
+        return !!(data.ruleLoserId || myDone || waiting || ruleSubmitKey === ruleSeenKey || Date.now() < ruleLockUntil);
+    }
+
+    function refreshRuleButtons() {
+        const locked = ruleIsLocked();
+        document.querySelectorAll('#rule-choices-box button').forEach((btn) => {
+            btn.disabled = locked || ruleWrongChoices.has(btn.dataset.choice);
+        });
+    }
+
+    function startRulePenalty(ms = NEWG_PENALTY_MS) {
+        clearRulePenalty();
+        ruleLockUntil = Date.now() + ms;
+        const box = document.getElementById('rule-penalty-box');
+        const secEl = document.getElementById('rule-penalty-sec');
+        if (box) box.style.display = 'block';
+        const tick = () => {
+            const remain = ruleLockUntil - Date.now();
+            if (remain <= 0) { clearRulePenalty(); refreshRuleButtons(); return; }
+            if (secEl) secEl.textContent = (remain / 1000).toFixed(1);
+        };
+        tick();
+        rulePenaltyInterval = setInterval(tick, 100);
+        refreshRuleButtons();
+    }
+
+    // 현재 문제를 끝내고 다음 문제로(또는 마지막이면 패배자 확정). force=true면 못 푼 사람은 제한시간으로 처리
+    function ruleAdvance(room, force) {
+        const idx = Number(room.ruleRound) || 0;
+        const key = 'r' + idx;
+        const pIds = Object.keys(room.players || {});
+        if (!pIds.length) return false;
+        const times = room.ruleTimes || {};
+        const allDone = pIds.every((id) => times[id] && times[id][key] != null);
+        if (!allDone && !force) return false;
+        pIds.forEach((id) => {
+            const t = times[id] || {};
+            if (t[key] == null) t[key] = RULE_CAP_MS;
+            times[id] = t;
+        });
+        room.ruleTimes = times;
+        if (idx >= RULE_ROUNDS - 1) {
+            const totals = pIds.map((id) => ({ id, total: Object.values(times[id]).reduce((a, b) => a + Number(b || 0), 0) }));
+            totals.sort((a, b) => (b.total - a.total) || (a.id < b.id ? 1 : -1));
+            room.ruleLoserId = totals[0].id;
+            room.roomLastLoserId = totals[0].id;
+            room.roomLoserPendingChoice = true;
+        } else {
+            room.ruleRound = idx + 1;
+            room.ruleRoundStart = getServerNow() + 1500;
+        }
+        return true;
+    }
+
+    async function commitRuleSolve(playerId, roundKey, idx) {
+        if (!currentRoomCode) return false;
+        try {
+            const res = await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+                if (!room || room.status !== 'playing' || room.selectedGame !== 'rule') return undefined;
+                if (room.ruleRoundKey !== roundKey || (Number(room.ruleRound) || 0) !== idx || room.ruleLoserId) return undefined;
+                if (getServerNow() < (room.ruleRoundStart || 0)) return undefined;
+                const times = room.ruleTimes || {};
+                const t = times[playerId] || {};
+                if (t['r' + idx] != null) return undefined;
+                t['r' + idx] = Math.max(0, getServerNow() - (room.ruleRoundStart || 0));
+                times[playerId] = t;
+                room.ruleTimes = times;
+                ruleAdvance(room, false);
+                return room;
+            }, { applyLocally: false });
+            return !!(res && res.committed);
+        } catch (err) {
+            console.error('rule commit failed:', err);
+            if (playerId === myId) { ruleSubmitKey = null; refreshRuleButtons(); }
+            return false;
+        }
+    }
+
+    async function ruleHostAdvance(roundKey, idx, force) {
+        if (!currentRoomCode) return;
+        await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+            if (!room || room.status !== 'playing' || room.selectedGame !== 'rule') return undefined;
+            if (room.ruleRoundKey !== roundKey || (Number(room.ruleRound) || 0) !== idx || room.ruleLoserId) return undefined;
+            return ruleAdvance(room, force) ? room : undefined;
+        }, { applyLocally: false }).catch((err) => { console.error('rule advance failed:', err); ruleHostCheckKey = null; });
+    }
+
+    function handleRuleChoice(choice, btnEl) {
+        if (!ruleCurrentPuzzle || ruleIsLocked()) return;
+        if (String(choice) === String(ruleCurrentPuzzle.answer)) {
+            ruleSubmitKey = ruleSeenKey;
+            clearRulePenalty();
+            btnEl.classList.add('correct');
+            refreshRuleButtons();
+            commitRuleSolve(myId, ruleCurRoundKey, Number(ruleLastArgs[0].ruleRound) || 0);
+        } else {
+            ruleWrongChoices.add(String(choice));
+            btnEl.classList.add('wrong', 'wrong-animation');
+            setTimeout(() => btnEl.classList.remove('wrong-animation'), 450);
+            if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+            startRulePenalty();
+        }
+    }
+
+    // 시간 흐름에 따른 화면 전환(문제 준비 → 문제 공개)은 서버 시간 기준으로 주기적으로 갱신
+    function applyRulePhaseUI() {
+        if (!ruleLastArgs) return;
+        const data = ruleLastArgs[0];
+        const idx = Number(data.ruleRound) || 0;
+        const remain = (data.ruleRoundStart || 0) - getServerNow();
+        const waiting = remain > 0 && !data.ruleLoserId;
+        const waitBox = document.getElementById('rule-wait-box');
+        const playBox = document.getElementById('rule-play-box');
+        if (waitBox) {
+            waitBox.style.display = waiting ? 'block' : 'none';
+            waitBox.textContent = `⏳ 문제 ${idx + 1} 준비... ${Math.ceil(Math.max(0, remain) / 1000)}`;
+        }
+        if (playBox) playBox.style.display = waiting ? 'none' : 'block';
+        refreshRuleButtons();
+    }
+
+    function renderRuleScreen(data, players, playerIds) {
+        const puzzles = data.rulePuzzles || [];
+        const idx = Number(data.ruleRound) || 0;
+        const puzzle = puzzles[idx];
+        if (!puzzle) return;
+        ruleLastArgs = [data, players, playerIds];
+        ruleCurRoundKey = data.ruleRoundKey;
+        const times = data.ruleTimes || {};
+        const key = 'r' + idx;
+
+        const seenKey = `${data.ruleRoundKey}_${idx}`;
+        if (ruleSeenKey !== seenKey) {
+            ruleSeenKey = seenKey;
+            ruleCurrentPuzzle = puzzle;
+            ruleSubmitKey = null;
+            ruleWrongChoices.clear();
+            clearRulePenalty();
+            hideBoomOverlay();
+            document.getElementById('rule-progress').textContent = `문제 ${idx + 1} / ${RULE_ROUNDS}`;
+            document.getElementById('rule-type-badge').textContent = puzzle.title;
+            const q = document.getElementById('rule-question-display');
+            if (puzzle.type === 'grid') q.textContent = '20개 중 혼자 다른 글자를 눌러요!';
+            else if (puzzle.type === 'word') q.textContent = '나머지와 종류가 다른 단어는?';
+            else q.innerHTML = __epSanitizeHtml((puzzle.items || []).map((it) => (it === '?' ? '<span class="idiom-blank">?</span>' : escapeHtml(it))).join(puzzle.type === 'emoji' ? ' ' : ', '));
+            const box = document.getElementById('rule-choices-box');
+            box.innerHTML = '';
+            box.className = 'rule-choices ' + (puzzle.type === 'grid' ? 'grid5' : puzzle.type === 'word' ? 'grid3' : 'grid2') + (puzzle.type === 'emoji' ? ' emoji' : '');
+            (puzzle.choices || []).forEach((choice) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'idiom-choice-btn' + (puzzle.type === 'grid' ? ' rule-cell' : '');
+                btn.textContent = puzzle.type === 'grid' ? puzzle.cells[Number(choice)] : choice;
+                btn.dataset.choice = String(choice);
+                btn.onclick = () => handleRuleChoice(choice, btn);
+                box.appendChild(btn);
+            });
+        }
+        if (!ruleTick) ruleTick = setInterval(applyRulePhaseUI, 200);
+
+        // 실시간 현황
+        const liveEl = document.getElementById('rule-live-players');
+        liveEl.innerHTML = '';
+        const totalOf = (id) => Object.values(times[id] || {}).reduce((a, b) => a + Number(b || 0), 0);
+        playerIds.forEach((id) => {
+            const doneNow = times[id] && times[id][key] != null;
+            const isLoser = data.ruleLoserId === id;
+            const text = isLoser ? '💥 꼴찌!' : (doneNow ? `✅ ${newgSec(times[id][key])}초 · 누적 ${newgSec(totalOf(id))}초` : `푸는 중.. 🧩 · 누적 ${newgSec(totalOf(id))}초`);
+            newgLiveRow(liveEl, players[id].nickname, text, doneNow ? 'success' : 'waiting');
+        });
+
+        const expBox = document.getElementById('rule-explosion-box');
+        const statusEl = document.getElementById('rule-status');
+        if (data.ruleLoserId) {
+            statusEl.textContent = '';
+            const loserNick = players[data.ruleLoserId]?.nickname || '참가자';
+            const ranking = playerIds.slice().sort((a, b) => totalOf(a) - totalOf(b));
+            const rows = ranking.map((id, i) => `${i + 1}. ${escapeHtml(players[id].nickname)} ${newgSec(totalOf(id))}초`).join('<br>');
+            expBox.innerHTML = __epSanitizeHtml(`🧩 규칙찾기 종료! 🧩<br><span style="color:var(--accent-color); font-size:21px;">🚨 ${escapeHtml(loserNick)}님 꼴찌 당첨! 🚨</span><div style="font-size:14px; color:#EAEAEA; margin-top:8px; line-height:1.6;">${rows}</div>`);
+            expBox.style.display = 'block';
+            triggerExplosionEffect({ key: `rule_${data.ruleRoundKey}_${data.ruleLoserId}`, title: '💥 탈락! 💥', message: `${loserNick}님 꼴찌 벌칙 당첨!`, duration: 0 });
+            return;
+        }
+        expBox.style.display = 'none';
+        const myDone = times[myId] && times[myId][key] != null;
+        statusEl.textContent = myDone ? '✅ 정답! 다른 사람을 기다리는 중...' : '';
+
+        if (isHost) {
+            // 모두 끝났는데 아직 안 넘어갔다면(예: 중간에 나간 사람) 넘기기
+            const checkKey = `${data.ruleRoundKey}_${idx}_${playerIds.join(',')}_${playerIds.filter((id) => times[id] && times[id][key] != null).length}`;
+            if (playerIds.every((id) => times[id] && times[id][key] != null) && ruleHostCheckKey !== checkKey) {
+                ruleHostCheckKey = checkKey;
+                ruleHostAdvance(data.ruleRoundKey, idx, false);
+            }
+            // 제한 시간이 지나면 강제로 다음 문제로
+            const forceKey = `${data.ruleRoundKey}_${idx}`;
+            if (!ruleForceScheduled.has(forceKey)) {
+                ruleForceScheduled.add(forceKey);
+                const wait = Math.max(0, (data.ruleRoundStart || 0) + RULE_CAP_MS - getServerNow()) + 200;
+                ruleForceTimers.push(setTimeout(() => ruleHostAdvance(data.ruleRoundKey, idx, true), wait));
+            }
+            playerIds.filter((id) => players[id]?.isBot && !(times[id] && times[id][key] != null)).forEach((botId) => {
+                const botKey = `${currentRoomCode}_${data.ruleRoundKey}_${idx}_${botId}`;
+                if (!ruleBotHandled.has(botKey)) {
+                    ruleBotHandled.add(botKey);
+                    const wait = Math.max(0, (data.ruleRoundStart || 0) - getServerNow()) + botDelay(2500, 8000);
+                    setTimeout(() => commitRuleSolve(botId, data.ruleRoundKey, idx), wait);
+                }
+            });
+        }
+        applyRulePhaseUI();
+    }
+
+    // ---------------------------------------------------------------
+    // 🚩 청기백기: 5번의 명령에 빠르게 맞는 버튼을 누르면 빠른 순서대로 점수, 합계 최저점이 패배
+    // ---------------------------------------------------------------
+    const FLAG_ROUNDS = 5;
+    const FLAG_TIMEOUT_MS = 4000;
+    const FLAG_ACTIONS = [
+        { label: '청기 올려', color: 'blue', flag: 'blue', up: true },
+        { label: '청기 내려', color: 'blue', flag: 'blue', up: false },
+        { label: '백기 올려', color: 'white', flag: 'white', up: true },
+        { label: '백기 내려', color: 'white', flag: 'white', up: false }
+    ];
+
+    let flagSeenKey = null;
+    let flagLastArgs = null;
+    let flagTick = null;
+    let flagMyKey = null;
+    let flagHostCheckKey = null;
+    let flagTimers = [];
+    const flagScheduled = new Set();
+    const flagBotHandled = new Set();
+
+    function flagSetFlags(blueUp, whiteUp) {
+        const b = document.getElementById('flag-pole-blue');
+        const w = document.getElementById('flag-pole-white');
+        if (b) b.classList.toggle('down', !blueUp);
+        if (w) w.classList.toggle('down', !whiteUp);
+    }
+
+    function flagStopLocal() {
+        if (flagTick) { clearInterval(flagTick); flagTick = null; }
+        flagTimers.forEach((t) => clearTimeout(t));
+        flagTimers = [];
+        flagSeenKey = null; flagLastArgs = null; flagMyKey = null; flagHostCheckKey = null;
+    }
+
+    function finalizeFlagRound(room) {
+        const idx = Number(room.flagRound) || 0;
+        const seq = room.flagSeq || [];
+        const pIds = Object.keys(room.players || {});
+        const n = pIds.length;
+        const ans = (room.flagAnswers || {})['r' + idx] || {};
+        const startAt = room.flagStartAt || 0;
+        const oks = pIds.filter((id) => ans[id] && ans[id].a === seq[idx])
+            .sort((x, y) => (ans[x].at - ans[y].at) || (x < y ? -1 : 1));
+        const scores = room.flagScores || {};
+        const times = room.flagTimes || {};
+        const last = {};
+        pIds.forEach((id) => {
+            const rank = oks.indexOf(id);
+            let pts = 0, ms = FLAG_TIMEOUT_MS;
+            if (rank !== -1) { pts = n - rank; ms = Math.max(0, ans[id].at - startAt); }
+            scores[id] = (scores[id] || 0) + pts;
+            times[id] = (times[id] || 0) + ms;
+            last[id] = { pts, ok: rank !== -1 };
+        });
+        room.flagScores = scores;
+        room.flagTimes = times;
+        room.flagLastPts = last;
+        room.flagRoundDone = true;
+        room.flagDoneAt = getServerNow();
+        if (idx >= FLAG_ROUNDS - 1) {
+            const sorted = pIds.slice().sort((x, y) => ((scores[x] || 0) - (scores[y] || 0)) || ((times[y] || 0) - (times[x] || 0)) || (x < y ? -1 : 1));
+            room.flagLoserId = sorted[0];
+            room.roomLastLoserId = sorted[0];
+            room.roomLoserPendingChoice = true;
+        }
+    }
+
+    async function commitFlagAnswer(playerId, roundKey, idx, action) {
+        if (!currentRoomCode) return false;
+        try {
+            const res = await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+                if (!room || room.status !== 'playing' || room.selectedGame !== 'flag') return undefined;
+                if (room.flagRoundKey !== roundKey || (Number(room.flagRound) || 0) !== idx || room.flagRoundDone || room.flagLoserId) return undefined;
+                if (getServerNow() < (room.flagStartAt || 0)) return undefined;
+                const answers = room.flagAnswers || {};
+                const cur = answers['r' + idx] || {};
+                if (cur[playerId]) return undefined;
+                cur[playerId] = { a: action, at: getServerNow() };
+                answers['r' + idx] = cur;
+                room.flagAnswers = answers;
+                const pIds = Object.keys(room.players || {});
+                if (pIds.every((id) => cur[id])) finalizeFlagRound(room);
+                return room;
+            }, { applyLocally: false });
+            return !!(res && res.committed);
+        } catch (err) {
+            console.error('flag commit failed:', err);
+            if (playerId === myId) flagMyKey = null;
+            return false;
+        }
+    }
+
+    async function flagHostFinalize(roundKey, idx) {
+        if (!currentRoomCode) return;
+        await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+            if (!room || room.status !== 'playing' || room.selectedGame !== 'flag') return undefined;
+            if (room.flagRoundKey !== roundKey || (Number(room.flagRound) || 0) !== idx || room.flagRoundDone || room.flagLoserId) return undefined;
+            finalizeFlagRound(room);
+            return room;
+        }, { applyLocally: false }).catch((err) => console.error('flag finalize failed:', err));
+    }
+
+    async function flagHostNext(roundKey, idx) {
+        if (!currentRoomCode) return;
+        await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+            if (!room || room.status !== 'playing' || room.selectedGame !== 'flag') return undefined;
+            if (room.flagRoundKey !== roundKey || (Number(room.flagRound) || 0) !== idx || !room.flagRoundDone || room.flagLoserId) return undefined;
+            room.flagRound = idx + 1;
+            room.flagRoundDone = false;
+            room.flagLastPts = null;
+            room.flagDoneAt = null;
+            room.flagStartAt = getServerNow() + 800 + Math.floor(Math.random() * 1400);
+            return room;
+        }, { applyLocally: false }).catch((err) => console.error('flag next failed:', err));
+    }
+
+    window.pressFlagAction = function(action) {
+        if (!flagLastArgs) return;
+        const data = flagLastArgs[0];
+        const idx = Number(data.flagRound) || 0;
+        const key = `${data.flagRoundKey}_${idx}`;
+        const running = getServerNow() >= (data.flagStartAt || 0) && !data.flagRoundDone && !data.flagLoserId;
+        if (!running || flagMyKey === key) return;
+        flagMyKey = key;
+        const act = FLAG_ACTIONS[action];
+        if (act) {
+            const blue = document.getElementById('flag-pole-blue');
+            const white = document.getElementById('flag-pole-white');
+            if (act.flag === 'blue' && blue) blue.classList.toggle('down', !act.up);
+            if (act.flag === 'white' && white) white.classList.toggle('down', !act.up);
+        }
+        if (navigator.vibrate) navigator.vibrate(30);
+        applyFlagPhaseUI();
+        commitFlagAnswer(myId, data.flagRoundKey, idx, action);
+    };
+
+    function applyFlagPhaseUI() {
+        if (!flagLastArgs) return;
+        const [data, players] = flagLastArgs;
+        const idx = Number(data.flagRound) || 0;
+        const seq = data.flagSeq || [];
+        const act = FLAG_ACTIONS[seq[idx]];
+        if (!act) return;
+        const key = `${data.flagRoundKey}_${idx}`;
+        const remain = (data.flagStartAt || 0) - getServerNow();
+        const over = !!data.flagLoserId;
+        const waiting = remain > 0 && !data.flagRoundDone;
+        const running = !waiting && !data.flagRoundDone && !over;
+        const cmdEl = document.getElementById('flag-cmd');
+        const subEl = document.getElementById('flag-sub');
+        if (waiting) {
+            cmdEl.className = 'flag-cmd wait';
+            cmdEl.textContent = idx === 0 ? `⏳ ${Math.ceil(remain / 1000)}` : '⏳ 준비...';
+            subEl.textContent = '곧 명령이 나와요! 손가락 준비 ✋';
+        } else {
+            cmdEl.className = 'flag-cmd ' + act.color;
+            cmdEl.textContent = `${act.color === 'blue' ? '🔵' : '⚪'} ${act.label}!`;
+            if (running) {
+                subEl.textContent = flagMyKey === key ? '✔ 입력 완료! 다른 사람을 기다리는 중...' : '빨리 눌러요! 틀리면 0점!';
+            } else {
+                const last = data.flagLastPts || {};
+                const best = Object.keys(last).filter((id) => last[id].ok).sort((a, b) => last[b].pts - last[a].pts)[0];
+                subEl.textContent = best ? `🏁 이번 판 1등: ${players[best]?.nickname || '참가자'}` : '😵 아무도 못 맞혔어요!';
+            }
+        }
+        document.querySelectorAll('#flag-btns button').forEach((btn) => {
+            const a = Number(btn.dataset.action);
+            btn.disabled = !running || flagMyKey === key;
+            btn.classList.toggle('right', (data.flagRoundDone || over) && a === seq[idx]);
+        });
+    }
+
+    function renderFlagScreen(data, players, playerIds) {
+        const idx = Number(data.flagRound) || 0;
+        const seq = data.flagSeq || [];
+        if (!FLAG_ACTIONS[seq[idx]]) return;
+        flagLastArgs = [data, players, playerIds];
+        const key = `${data.flagRoundKey}_${idx}`;
+        if (flagSeenKey !== key) {
+            flagSeenKey = key;
+            flagMyKey = null;
+            flagSetFlags(false, false);
+            hideBoomOverlay();
+            document.getElementById('flag-progress').textContent = `${idx + 1} / ${FLAG_ROUNDS} 판`;
+        }
+        if (!flagTick) flagTick = setInterval(applyFlagPhaseUI, 200);
+
+        const scores = data.flagScores || {};
+        const answers = (data.flagAnswers || {})['r' + idx] || {};
+        const last = data.flagLastPts || {};
+        const liveEl = document.getElementById('flag-live-players');
+        liveEl.innerHTML = '';
+        playerIds.forEach((id) => {
+            let text, cls = 'waiting';
+            if (data.flagRoundDone) {
+                const r = last[id];
+                text = r ? (r.ok ? `✅ +${r.pts}` : '❌ +0') : '-';
+                cls = r && r.ok ? 'success' : 'waiting';
+            } else {
+                text = answers[id] ? '✔ 입력 완료' : '대기 중..';
+                cls = answers[id] ? 'success' : 'waiting';
+            }
+            newgLiveRow(liveEl, players[id].nickname, `${text} · 합계 ${scores[id] || 0}점`, cls);
+        });
+
+        const expBox = document.getElementById('flag-explosion-box');
+        if (data.flagLoserId) {
+            const loserNick = players[data.flagLoserId]?.nickname || '참가자';
+            const ranking = playerIds.slice().sort((a, b) => ((scores[b] || 0) - (scores[a] || 0)) || ((data.flagTimes?.[a] || 0) - (data.flagTimes?.[b] || 0)));
+            const rows = ranking.map((id, i) => `${i + 1}. ${escapeHtml(players[id].nickname)} ${scores[id] || 0}점`).join('<br>');
+            expBox.innerHTML = __epSanitizeHtml(`🚩 청기백기 종료! 🚩<br><span style="color:var(--accent-color); font-size:21px;">🚨 ${escapeHtml(loserNick)}님 꼴찌 당첨! 🚨</span><div style="font-size:14px; color:#EAEAEA; margin-top:8px; line-height:1.6;">${rows}</div>`);
+            expBox.style.display = 'block';
+            triggerExplosionEffect({ key: `flag_${data.flagRoundKey}_${data.flagLoserId}`, title: '💥 탈락! 💥', message: `${loserNick}님 꼴찌 벌칙 당첨!`, duration: 0 });
+            applyFlagPhaseUI();
+            return;
+        }
+        expBox.style.display = 'none';
+
+        if (isHost) {
+            const rid = data.flagRoundKey;
+            // 전원이 눌렀는데 아직 마감 전이라면(예: 중간에 나간 사람) 마감
+            const checkKey = `${rid}_${idx}_${playerIds.join(',')}_${Object.keys(answers).length}`;
+            if (!data.flagRoundDone && playerIds.every((id) => answers[id]) && flagHostCheckKey !== checkKey) {
+                flagHostCheckKey = checkKey;
+                flagHostFinalize(rid, idx);
+            }
+            // 시간 초과 마감
+            const endKey = `end_${rid}_${idx}`;
+            if (!data.flagRoundDone && !flagScheduled.has(endKey)) {
+                flagScheduled.add(endKey);
+                const wait = Math.max(0, (data.flagStartAt || 0) + FLAG_TIMEOUT_MS - getServerNow()) + 150;
+                flagTimers.push(setTimeout(() => flagHostFinalize(rid, idx), wait));
+            }
+            // 마감 후 1.8초 뒤 다음 판
+            const nextKey = `next_${rid}_${idx}`;
+            if (data.flagRoundDone && !flagScheduled.has(nextKey)) {
+                flagScheduled.add(nextKey);
+                const wait = Math.max(0, (data.flagDoneAt || 0) + 1800 - getServerNow());
+                flagTimers.push(setTimeout(() => flagHostNext(rid, idx), wait));
+            }
+            // 봇: 85% 확률로 정답
+            if (!data.flagRoundDone) {
+                playerIds.filter((id) => players[id]?.isBot && !answers[id]).forEach((botId) => {
+                    const botKey = `${currentRoomCode}_${rid}_${idx}_${botId}`;
+                    if (flagBotHandled.has(botKey)) return;
+                    flagBotHandled.add(botKey);
+                    const action = Math.random() < 0.85 ? seq[idx] : newgRand(4);
+                    const wait = Math.max(0, (data.flagStartAt || 0) - getServerNow()) + botDelay(450, 2000);
+                    setTimeout(() => commitFlagAnswer(botId, rid, idx, action), wait);
+                });
+            }
+        }
+        applyFlagPhaseUI();
+    }
+
+    // ---------------------------------------------------------------
+    // 🕵️ 사라진 그림 찾기: 5개 그림을 외우고, 사라진 하나를 가장 늦게 맞힌 사람이 패배
+    // ---------------------------------------------------------------
+    const VANISH_MEMO_MS = 5000; // 외우는 시간
+    const VANISH_POOL = [
+        ['🍎', '사과'], ['🍌', '바나나'], ['🍇', '포도'], ['🍓', '딸기'], ['🍑', '복숭아'], ['🍉', '수박'], ['🍊', '귤'], ['🍋', '레몬'], ['🍍', '파인애플'], ['🍒', '체리'],
+        ['🐶', '강아지'], ['🐱', '고양이'], ['🐰', '토끼'], ['🦊', '여우'], ['🐻', '곰'], ['🐼', '판다'], ['🐸', '개구리'], ['🐧', '펭귄'], ['🐘', '코끼리'], ['🦁', '사자'], ['🐵', '원숭이'], ['🐷', '돼지'],
+        ['⚽', '축구공'], ['🎸', '기타'], ['📷', '카메라'], ['⏰', '시계'], ['🔑', '열쇠'], ['🎈', '풍선'], ['🚗', '자동차'], ['☂️', '우산'], ['🎁', '선물'], ['📱', '휴대폰'], ['🔔', '종'], ['🕶️', '선글라스'],
+        ['🥕', '당근'], ['🌽', '옥수수'], ['🍅', '토마토'], ['🍆', '가지'], ['🥦', '브로콜리'], ['🧅', '양파'], ['🥔', '감자'], ['🍄', '버섯'], ['🥒', '오이'], ['🌶️', '고추']
+    ];
+    const VANISH_NAME = Object.fromEntries(VANISH_POOL);
+
+    function buildVanishRound() {
+        const pool = shuffleArray(VANISH_POOL.map((p) => p[0]));
+        const items = pool.slice(0, 5);
+        const hidden = newgRand(5);
+        const choices = shuffleArray([items[hidden], ...pool.slice(5, 8)]);
+        return { items, hidden, choices };
+    }
+
+    let vanishSeenRoundKey = null;
+    let vanishLastArgs = null;
+    let vanishTick = null;
+    let vanishPhase = '';
+    let vanishLatestSolved = {};
+    let vanishLatestLoserId = null;
+    let vanishLockUntil = 0;
+    let vanishPenaltyInterval = null;
+    let vanishSubmittingRoundKey = null;
+    let vanishLeaveCheckKey = null;
+    const vanishWrongChoices = new Set();
+    const vanishBotHandled = new Set();
+
+    function clearVanishPenalty() {
+        if (vanishPenaltyInterval) { clearInterval(vanishPenaltyInterval); vanishPenaltyInterval = null; }
+        vanishLockUntil = 0;
+        const box = document.getElementById('vanish-penalty-box');
+        if (box) box.style.display = 'none';
+    }
+
+    function vanishStopLocal() {
+        clearVanishPenalty();
+        if (vanishTick) { clearInterval(vanishTick); vanishTick = null; }
+        vanishSeenRoundKey = null; vanishLastArgs = null; vanishPhase = '';
+        vanishLatestSolved = {}; vanishLatestLoserId = null;
+        vanishSubmittingRoundKey = null; vanishLeaveCheckKey = null;
+        vanishWrongChoices.clear();
+    }
+
+    function vanishGetPhase(data) {
+        const now = getServerNow();
+        if (data.vanishLoserId) return 'result';
+        if (now < (data.vanishShowAt || 0)) return 'prep';
+        if (now < (data.vanishRevealAt || 0)) return 'memo';
+        return 'quiz';
+    }
+
+    function refreshVanishButtons() {
+        const locked = vanishPhase !== 'quiz' || !!vanishLatestLoserId || !!vanishLatestSolved[myId]
+            || (vanishSeenRoundKey !== null && vanishSubmittingRoundKey === vanishSeenRoundKey) || Date.now() < vanishLockUntil;
+        document.querySelectorAll('#vanish-choices-box button').forEach((btn) => {
+            btn.disabled = locked || vanishWrongChoices.has(btn.dataset.choice);
+        });
+    }
+
+    function startVanishPenalty(ms = NEWG_PENALTY_MS) {
+        clearVanishPenalty();
+        vanishLockUntil = Date.now() + ms;
+        const box = document.getElementById('vanish-penalty-box');
+        const secEl = document.getElementById('vanish-penalty-sec');
+        if (box) box.style.display = 'block';
+        const tick = () => {
+            const remain = vanishLockUntil - Date.now();
+            if (remain <= 0) { clearVanishPenalty(); refreshVanishButtons(); return; }
+            if (secEl) secEl.textContent = (remain / 1000).toFixed(1);
+        };
+        tick();
+        vanishPenaltyInterval = setInterval(tick, 100);
+        refreshVanishButtons();
+    }
+
+    function finalizeVanishLoserIfReady(room) {
+        const solved = room.vanishSolved || {};
+        const pIds = Object.keys(room.players || {});
+        const solvedIds = pIds.filter((id) => !!solved[id]);
+        if (pIds.length >= 2 && solvedIds.length >= pIds.length - 1) {
+            let loserId = pIds.find((id) => !solved[id]);
+            if (!loserId) loserId = solvedIds.sort((a, b) => (solved[b]?.at || 0) - (solved[a]?.at || 0))[0];
+            room.vanishLoserId = loserId;
+            room.roomLastLoserId = loserId;
+            room.roomLoserPendingChoice = true;
+            return true;
+        }
+        return false;
+    }
+
+    async function finishVanishOnLeave(roundKey) {
+        if (!currentRoomCode) return;
+        await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+            if (!room || room.status !== 'playing' || room.selectedGame !== 'vanish') return undefined;
+            if (room.vanishRoundKey !== roundKey || room.vanishLoserId) return undefined;
+            return finalizeVanishLoserIfReady(room) ? room : undefined;
+        }, { applyLocally: false }).catch((err) => { console.error('vanish leave-finish failed:', err); vanishLeaveCheckKey = null; });
+    }
+
+    async function commitVanishSolve(playerId, roundKey) {
+        if (!currentRoomCode) return false;
+        try {
+            const res = await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+                if (!room || room.status !== 'playing' || room.selectedGame !== 'vanish') return undefined;
+                if (room.vanishRoundKey !== roundKey || room.vanishLoserId) return undefined;
+                if (getServerNow() < (room.vanishRevealAt || 0)) return undefined;
+                const solved = room.vanishSolved || {};
+                if (solved[playerId]) return undefined;
+                solved[playerId] = { at: getServerNow() };
+                room.vanishSolved = solved;
+                finalizeVanishLoserIfReady(room);
+                return room;
+            }, { applyLocally: false });
+            return !!(res && res.committed);
+        } catch (err) {
+            console.error('vanish commit failed:', err);
+            if (playerId === myId && vanishSeenRoundKey === roundKey && !vanishLatestSolved[myId] && !vanishLatestLoserId) {
+                vanishSubmittingRoundKey = null;
+                refreshVanishButtons();
+            }
+            return false;
+        }
+    }
+
+    function handleVanishChoice(emoji, btnEl) {
+        if (!vanishLastArgs || btnEl.disabled) return;
+        const data = vanishLastArgs[0];
+        if (vanishPhase !== 'quiz' || Date.now() < vanishLockUntil) return;
+        const answer = (data.vanishItems || [])[data.vanishHidden];
+        if (emoji === answer) {
+            vanishSubmittingRoundKey = vanishSeenRoundKey;
+            clearVanishPenalty();
+            btnEl.classList.add('correct');
+            refreshVanishButtons();
+            commitVanishSolve(myId, vanishSeenRoundKey);
+        } else {
+            vanishWrongChoices.add(emoji);
+            btnEl.classList.add('wrong', 'wrong-animation');
+            setTimeout(() => btnEl.classList.remove('wrong-animation'), 450);
+            if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+            startVanishPenalty();
+        }
+    }
+
+    function renderVanishRow(items, hidden, mode) {
+        const row = document.getElementById('vanish-row');
+        row.innerHTML = '';
+        items.forEach((emoji, i) => {
+            const slot = document.createElement('div');
+            slot.className = 'vanish-slot';
+            if (i === hidden && mode === 'quiz') { slot.classList.add('hole'); slot.textContent = '❓'; }
+            else { slot.textContent = emoji; if (i === hidden && mode === 'result') slot.classList.add('answer'); }
+            row.appendChild(slot);
+        });
+    }
+
+    function applyVanishPhaseUI() {
+        if (!vanishLastArgs) return;
+        const data = vanishLastArgs[0];
+        const items = data.vanishItems || [];
+        const phase = vanishGetPhase(data);
+        const textEl = document.getElementById('vanish-phase-text');
+        const rowEl = document.getElementById('vanish-row');
+        const choicesBox = document.getElementById('vanish-choices-box');
+        if (phase !== vanishPhase) {
+            vanishPhase = phase;
+            if (phase === 'memo') renderVanishRow(items, data.vanishHidden, 'memo');
+            else if (phase === 'quiz') renderVanishRow(items, data.vanishHidden, 'quiz');
+            else if (phase === 'result') renderVanishRow(items, data.vanishHidden, 'result');
+            else rowEl.innerHTML = '';
+            choicesBox.style.display = (phase === 'quiz' || phase === 'result') ? 'grid' : 'none';
+        }
+        if (phase === 'prep') textEl.textContent = '👀 곧 그림이 나와요! 집중!';
+        else if (phase === 'memo') textEl.textContent = `🧠 외우세요! ${Math.max(1, Math.ceil(((data.vanishRevealAt || 0) - getServerNow()) / 1000))}초`;
+        else if (phase === 'quiz') textEl.textContent = '❓ 사라진 그림은 무엇일까요?';
+        else textEl.textContent = '🏁 종료!';
+        refreshVanishButtons();
+    }
+
+    function renderVanishScreen(data, players, playerIds) {
+        const items = data.vanishItems || [];
+        if (!items.length) return;
+        vanishLastArgs = [data, players, playerIds];
+        const solved = data.vanishSolved || {};
+        vanishLatestSolved = solved;
+        vanishLatestLoserId = data.vanishLoserId || null;
+
+        if (vanishSeenRoundKey !== data.vanishRoundKey) {
+            vanishSeenRoundKey = data.vanishRoundKey;
+            vanishSubmittingRoundKey = null;
+            vanishLeaveCheckKey = null;
+            vanishWrongChoices.clear();
+            vanishPhase = '';
+            clearVanishPenalty();
+            hideBoomOverlay();
+            const box = document.getElementById('vanish-choices-box');
+            box.innerHTML = '';
+            (data.vanishChoices || []).forEach((emoji) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'idiom-choice-btn vanish-choice';
+                btn.textContent = emoji;
+                btn.dataset.choice = emoji;
+                btn.onclick = () => handleVanishChoice(emoji, btn);
+                box.appendChild(btn);
+            });
+        }
+        if (!vanishTick) vanishTick = setInterval(applyVanishPhaseUI, 200);
+
+        const liveEl = document.getElementById('vanish-live-players');
+        liveEl.innerHTML = '';
+        const rankOrder = Object.entries(solved)
+            .filter(([id]) => !!players[id])
+            .sort(([, x], [, y]) => (x.at || 0) - (y.at || 0))
+            .map(([id]) => id);
+        playerIds.forEach((id) => {
+            const rankIdx = rankOrder.indexOf(id);
+            const isSolved = rankIdx !== -1;
+            const isLoser = data.vanishLoserId === id;
+            const text = isLoser ? '💥 꼴찌 탈락!' : (isSolved ? `${rankIdx + 1}등 정답! 🎉` : '찾는 중.. 🕵️');
+            newgLiveRow(liveEl, players[id].nickname, text, isSolved ? 'success' : 'waiting');
+        });
+
+        const expBox = document.getElementById('vanish-explosion-box');
+        if (data.vanishLoserId) {
+            clearVanishPenalty();
+            const loserNick = players[data.vanishLoserId]?.nickname || '참가자';
+            const answer = items[data.vanishHidden];
+            expBox.innerHTML = __epSanitizeHtml(`⌛ 게임 종료! ⌛<br><span style="color:var(--accent-color); font-size:21px;">🚨 ${escapeHtml(loserNick)}님 꼴찌 당첨! 🚨</span><div style="font-size:14px; color:#EAEAEA; margin-top:6px;">사라진 그림: <strong>${escapeHtml(answer)} ${escapeHtml(VANISH_NAME[answer] || '')}</strong></div>`);
+            expBox.style.display = 'block';
+            triggerExplosionEffect({ key: `vanish_${data.vanishRoundKey}_${data.vanishLoserId}`, title: '💥 탈락! 💥', message: `${loserNick}님 꼴찌 벌칙 당첨!`, duration: 0 });
+        } else {
+            expBox.style.display = 'none';
+            if (isHost) {
+                const unsolved = playerIds.filter((id) => !solved[id]);
+                if (playerIds.length >= 2 && unsolved.length <= 1) {
+                    const leaveKey = `${data.vanishRoundKey}_${playerIds.join(',')}_${rankOrder.length}`;
+                    if (vanishLeaveCheckKey !== leaveKey) {
+                        vanishLeaveCheckKey = leaveKey;
+                        finishVanishOnLeave(data.vanishRoundKey);
+                    }
+                }
+                playerIds.filter((id) => players[id]?.isBot && !solved[id]).forEach((botId) => {
+                    const key = `${currentRoomCode}_${data.vanishRoundKey}_${botId}`;
+                    if (!vanishBotHandled.has(key)) {
+                        vanishBotHandled.add(key);
+                        const wait = Math.max(0, (data.vanishRevealAt || 0) - getServerNow()) + botDelay(1500, 5000);
+                        setTimeout(() => commitVanishSolve(botId, data.vanishRoundKey), wait);
+                    }
+                });
+            }
+        }
+        applyVanishPhaseUI();
+    }
 
     /* ==================== 👀 눈치게임 (온라인 멀티 + 봇 지원) ==================== */
     let nunchiBotScheduleKey = null;
