@@ -2447,7 +2447,8 @@
     function getHalliBotFlipKey(data) {
       return `${data.hgRoundKey}_flip_${data.hgFlipSeq || 0}_${data.hgTurnStart || 0}`;
     }
-    // --- 숫자야구 (술래 숫자 맞히기) ---
+    // --- src/games/baseball.js ---
+    // 숫자야구 (술래 숫자 맞히기)
     // 점수: 숫자+자리 일치 = 스트라이크(s), 숫자만 일치 = 볼(b), 나머지 = 아웃(o)
     function nbScore(secret, guess) {
       let s = 0;

@@ -3,9 +3,8 @@ export const ALLOWED_DELEGATE_FNS = Object.freeze(
     'openImageModal',
     'changeDutchStatus',
     'rummiAppendToGroup',
-    'rummiToggleTile',
-    'bbPickZone',
-    'bbPickOpt'
+    'rummiToggleTableTile',
+    'rummiToggleTile'
   ])
 );
 

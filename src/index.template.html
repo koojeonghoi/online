@@ -394,6 +394,8 @@
         .hg-tile { background: #151518; border: 2px solid #2D2D34; border-radius: 12px; padding: 8px 6px; text-align: center; transition: border-color 0.15s; }
         .hg-tile.turn { border-color: var(--accent-color); }
         .hg-tile.loser { border-color: var(--danger-color); }
+        .hg-tile.drinker { border-color: var(--danger-color); background: #5a1d1d; animation: hgDrinkBlink 0.5s ease-in-out 6; }
+        @keyframes hgDrinkBlink { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,70,70,0); } 50% { box-shadow: 0 0 14px 4px rgba(255,70,70,0.9); } }
         .hg-name { font-size: 12px; font-weight: 700; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .hg-card { margin: 6px auto; width: 90px; height: 72px; border-radius: 10px; background: #fff; border: 3px solid #ccc; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 1px; font-size: 18px; line-height: 1.1; }
         .hg-card.empty { background: #1c1c20; border-style: dashed; border-color: #3A3A42; color: #55606d; font-size: 14px; }
@@ -410,7 +412,7 @@
         @keyframes hgFxLife { 0% { opacity: 0; } 8% { opacity: 1; } 72% { opacity: 1; } 100% { opacity: 0; } }
         @keyframes hgFxPop { 0% { transform: scale(0.2) rotate(-25deg); } 100% { transform: scale(1) rotate(0deg); } }
         @keyframes hgShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-8px); } 80% { transform: translateX(8px); } }
-        #game-halli-screen.shake { animation: hgShake 0.45s; }
+        #game-halli-screen.shake, #game-yut-screen.shake, #game-baseball-screen.shake { animation: hgShake 0.45s; }
         #btn-hg-ring { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; background-color: var(--danger-color); color: #fff; font-size: 22px; padding: 22px 16px; margin: 4px 0 8px; }
         #btn-hg-ring:disabled, #btn-hg-flip:disabled { opacity: 0.5; }
 
@@ -595,7 +597,51 @@
         .idiom-choice-btn.wrong { background-color: #3A1616 !important; border-color: var(--danger-color) !important; color: #FF9E9E !important; opacity: 0.7 !important; }
         .idiom-choice-btn.wrong-animation { background-color: var(--danger-color) !important; color: #fff !important; opacity: 1 !important; animation: shake 0.2s ease-in-out 2; }
 
-        /* 👀 눈치게임 · 🀄 루미큐브 · ⚾ 종이야구 신규 3종 스타일 */
+        /* 🧩 규칙찾기 · 🚩 청기백기 · 🕵️ 사라진 그림 찾기 */
+        .rule-choices { display: grid; gap: 10px; margin-bottom: 12px; }
+        .rule-choices.grid2 { grid-template-columns: 1fr 1fr; }
+        .rule-choices.grid3 { grid-template-columns: 1fr 1fr 1fr; }
+        .rule-choices.grid5 { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+        .rule-choices .rule-cell { padding: 10px 0; font-size: 22px; }
+        .rule-choices.emoji .idiom-choice-btn { font-size: 26px; }
+        .rule-wait { background: #1a1a1e; border: 1px dashed #3A3A42; border-radius: 12px; padding: 26px 10px; font-size: 18px; font-weight: 800; color: #8E9AA8; margin-bottom: 12px; }
+        .flag-stage { display: flex; justify-content: center; margin: 4px 0 6px; background: radial-gradient(ellipse at 50% 100%, #24304a 0%, #17171b 70%); border: 1px solid #2D2D34; border-radius: 16px; padding: 6px 0 0; overflow: hidden; }
+        .flag-ref { width: 100%; max-width: 340px; height: auto; display: block; }
+        .flag-ref .ref-arm { transition: transform 0.2s cubic-bezier(.3,1.5,.5,1); }
+        .flag-ref .ref-arm.up { transform: rotate(65deg); }
+        .flag-ref .ref-arm.down { transform: rotate(-65deg); }
+        .flag-ref .flag-cloth-svg { transform-box: fill-box; transform-origin: 50% 0%; animation: flagWave 0.9s ease-in-out infinite alternate; }
+        .flag-ref #flag-arm-r .flag-cloth-svg { animation-delay: -0.45s; }
+        @keyframes flagWave { from { transform: skewX(5deg) scaleY(1); } to { transform: skewX(-5deg) scaleY(0.92); } }
+        .flag-ref .ref-body { transition: transform 0.2s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
+        .flag-ref.go .ref-body { transform: translateY(-3px); }
+        .flag-cmd { font-size: 28px; font-weight: 900; text-align: center; min-height: 42px; margin: 4px 0; }
+        .flag-cmd.blue { color: #5C9DFF; }
+        .flag-cmd.white { color: #FFFFFF; }
+        .flag-cmd.wait { color: #8E9AA8; }
+        .flag-cmd.go { color: var(--accent-color); animation: flagGoPop 0.25s ease-out; }
+        @keyframes flagGoPop { from { transform: scale(1.35); } to { transform: scale(1); } }
+        .flag-sub { font-size: 13px; color: #8E9AA8; font-weight: 700; min-height: 18px; margin-bottom: 12px; }
+        .flag-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+        .flag-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 6px; font-size: 16px; font-weight: 800; background-color: #252529; color: #fff; border: 2px solid #3A3A42; border-radius: 14px; cursor: pointer; margin: 0; transition: transform 0.08s; }
+        .flag-btn:active:not(:disabled) { transform: scale(0.95); }
+        .flag-btn .fb-ico { width: 40px; height: 40px; flex: 0 0 auto; }
+        .flag-btn .fb-arrow { font-size: 22px; line-height: 1; }
+        .flag-btn.blue { border-color: #2979FF; background: linear-gradient(180deg, #1d2a45, #202024); }
+        .flag-btn.blue .fb-ico { color: #2F7BFF; }
+        .flag-btn.white { border-color: #EAEAEA; background: linear-gradient(180deg, #34343a, #222226); }
+        .flag-btn.white .fb-ico { color: #F7F8FA; }
+        .flag-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .flag-btn.picked { opacity: 1; box-shadow: 0 0 0 3px rgba(255,255,255,0.35) inset; }
+        .flag-btn.right { background: var(--success-bg); border-color: var(--success-color); color: var(--success-color); opacity: 1; }
+        .flag-btn.wrong { background: rgba(255,82,82,0.15); border-color: var(--danger-color); color: var(--danger-color); opacity: 1; }
+        .vanish-row { display: flex; justify-content: center; gap: 8px; margin: 10px 0 14px; min-height: 52px; }
+        .vanish-slot { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; font-size: 30px; background: #1a1a1e; border: 2px solid #3A3A42; border-radius: 12px; box-sizing: border-box; }
+        .vanish-slot.hole { border-style: dashed; border-color: var(--accent-color); }
+        .vanish-slot.answer { border-color: var(--success-color); background: var(--success-bg); }
+        .vanish-choice { font-size: 30px !important; }
+
+        /* 👀 눈치게임 · 🀄 루미큐브 · ⚾ 숫자야구 신규 3종 스타일 */
         .nunchi-stage-box {
             background: #1a1a1e; border: 2px solid var(--primary-color); border-radius: 14px;
             padding: 16px 12px; margin-bottom: 12px; text-align: center;
@@ -657,34 +703,25 @@
         .rummi-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
         .rummi-btn-row button { margin: 0; padding: 10px 6px; font-size: 13px; }
 
-        .bb-scoreboard {
-            width: 100%; border-collapse: collapse; font-size: 12px; text-align: center;
-            background: #151820; border-radius: 10px; overflow: hidden; margin-bottom: 8px;
+        .nb-info { text-align: center; font-size: 13px; font-weight: 800; color: #e5e7eb; margin-bottom: 8px; }
+        .nb-slots { display: flex; justify-content: center; gap: 8px; margin: 6px 0 10px; }
+        .nb-slot {
+            width: 46px; height: 54px; line-height: 54px; text-align: center; font-size: 26px; font-weight: 900;
+            background: #1b2130; color: var(--accent-color); border: 2px solid #3a3a44; border-radius: 10px;
         }
-        .bb-scoreboard th, .bb-scoreboard td { padding: 6px 4px; border-bottom: 1px solid #262e3d; }
-        .bb-scoreboard th { color: #9ca3af; background: #1b2130; }
-        .bb-scoreboard .tot { font-weight: 900; color: var(--accent-color); }
-        .bb-diamond-box {
-            background: #10261b; border: 1px solid #224433; border-radius: 12px;
-            padding: 12px 10px; margin-bottom: 8px; text-align: center;
-        }
-        .bb-bases-row { display: flex; justify-content: center; gap: 18px; margin: 8px 0; font-size: 13px; font-weight: 800; }
-        .bb-base-chip { padding: 5px 10px; border-radius: 8px; background: #1b3629; border: 1px solid #2e5943; color: #9ca3af; }
-        .bb-base-chip.on { background: var(--accent-color); color: #121214; border-color: #fff; }
-        .bb-bso { display: flex; justify-content: space-around; font-size: 13px; font-weight: 800; margin-top: 6px; color: #e5e7eb; }
-        .bb-zone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 240px; margin: 8px auto; }
-        .bb-zone-btn {
-            padding: 10px 4px; margin: 0; font-size: 12px; font-weight: 800;
+        .nb-pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 320px; margin: 0 auto 8px; }
+        .nb-pad button {
+            margin: 0; padding: 12px 0; font-size: 18px; font-weight: 900;
             background: #23232a; color: #e5e7eb; border: 1px solid #3a3a44; border-radius: 8px;
         }
-        .bb-zone-btn.selected { background: var(--primary-color); color: #121214; border-color: #fff; }
-        .bb-opt-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
-        .bb-opt-btn { width: auto; margin: 0; padding: 7px 10px; font-size: 12px; background: #25252d; color: #fff; border: 1px solid #3a3a44; border-radius: 8px; }
-        .bb-opt-btn.selected { background: var(--accent-color); color: #121214; border-color: #fff; }
-        .bb-log-box {
-            max-height: 92px; overflow-y: auto; background: #141418; border: 1px solid #2c2c34;
-            border-radius: 10px; padding: 7px 9px; font-size: 12px; text-align: left; color: #d1d5db; margin-top: 8px;
+        .nb-pad button:disabled { opacity: 0.3; }
+        .nb-log-box {
+            max-height: 240px; overflow-y: auto; background: #141418; border: 1px solid #2c2c34;
+            border-radius: 10px; padding: 7px 9px; font-size: 13px; text-align: left; color: #d1d5db; margin-top: 8px;
         }
+        .nb-log-row { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid #22222a; }
+        .nb-log-row:last-child { border-bottom: none; }
+        .nb-score { font-weight: 900; color: #86efac; white-space: nowrap; }
     </style>
 </head>
 <body>
@@ -765,7 +802,10 @@
             <button class="tab-btn" id="tab-idiom" onclick="selectGameMode('idiom')">📜 사자성어·속담</button>
             <button class="tab-btn" id="tab-nunchi" onclick="selectGameMode('nunchi')">👀 눈치게임</button>
             <button class="tab-btn" id="tab-rummikub" onclick="selectGameMode('rummikub')">🀄 루미큐브</button>
-            <button class="tab-btn" id="tab-baseball" onclick="selectGameMode('baseball')">⚾ 종이야구</button>
+            <button class="tab-btn" id="tab-baseball" onclick="selectGameMode('baseball')">⚾ 숫자야구</button>
+            <button class="tab-btn" id="tab-rule" onclick="selectGameMode('rule')">🧩 규칙찾기</button>
+            <button class="tab-btn" id="tab-flag" onclick="selectGameMode('flag')">🚩 청기백기</button>
+            <button class="tab-btn" id="tab-vanish" onclick="selectGameMode('vanish')">🕵️ 사라진 그림</button>
         </div>
         <h3 ontouchstart="startOnlineCheatPress()" ontouchend="cancelOnlineCheatPress()" onmousedown="startOnlineCheatPress()" onmouseup="cancelOnlineCheatPress()" onmouseleave="cancelOnlineCheatPress()">참여자 목록 (<span id="player-count">0</span>명)</h3>
         <div id="onlineCheatPanel" style="display:none; margin:0 0 12px; padding:12px; border-radius:10px; background:#151518; border:1px dashed #3A3A42; text-align:left;">
@@ -884,22 +924,48 @@
             <label for="rummikub-meld-select" style="display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--accent-color); font-size:14px; font-weight:700;">
                 <span>🀄 최초 등록 기준 점수</span>
                 <select id="rummikub-meld-select" style="background:#252529; color:#fff; border:1px solid #3A3A42; border-radius:8px; padding:8px 10px; font-weight:700;">
-                    <option value="30" selected>30점 (공식 규칙)</option>
-                    <option value="20">20점 (빠른 게임)</option>
+                    <option value="20" selected>20점 (기본)</option>
+                    <option value="30">30점 (공식 규칙)</option>
                 </select>
             </label>
+            <label for="rummikub-rounds-select" style="display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--accent-color); font-size:14px; font-weight:700; margin-top:10px;">
+                <span>🔁 몇 판 할까요?</span>
+                <select id="rummikub-rounds-select" style="background:#252529; color:#fff; border:1px solid #3A3A42; border-radius:8px; padding:8px 10px; font-weight:700;">
+                    <option value="1" selected>1판</option>
+                    <option value="2">2판</option>
+                    <option value="3">3판</option>
+                    <option value="5">5판</option>
+                </select>
+            </label>
+            <div style="font-size:11px; color:#8E9AA8; margin-top:7px;">여러 판이면 판마다 꼴찌가 벌칙! 마지막 판 패자가 다음 게임을 고르게 돼요.</div>
             <div style="font-size:11px; color:#8E9AA8; margin-top:7px;">먼저 타일을 모두 털면 승리! 종료 시 남은 타일 점수 합계가 가장 높은 사람이 벌칙 당첨!</div>
+            <div style="font-size:11px; color:#8E9AA8; margin-top:7px;">최초 등록 후에는 테이블에 깔린 타일(다른 사람 조합 포함)을 가져와 재배치할 수 있어요. 턴 종료 때 모든 조합이 유효해야 하고, 내 타일을 1장 이상 내려놓아야 해요.</div>
         </div>
         <div id="baseball-settings" style="display:none; background:#151518; border:1px solid #2D2D34; border-radius:10px; padding:12px; margin:10px 0 12px; text-align:left;">
-            <label for="baseball-innings-select" style="display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--accent-color); font-size:14px; font-weight:700;">
-                <span>⚾ 경기 이닝 수</span>
-                <select id="baseball-innings-select" style="background:#252529; color:#fff; border:1px solid #3A3A42; border-radius:8px; padding:8px 10px; font-weight:700;">
-                    <option value="1">1이닝 (초고속 벌칙전)</option>
-                    <option value="3" selected>3이닝 (기본)</option>
-                    <option value="5">5이닝</option>
+            <label for="baseball-digits-select" style="display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--accent-color); font-size:14px; font-weight:700;">
+                <span>🔢 숫자 자릿수</span>
+                <select id="baseball-digits-select" style="background:#252529; color:#fff; border:1px solid #3A3A42; border-radius:8px; padding:8px 10px; font-weight:700;">
+                    <option value="3">3자리</option>
+                    <option value="4" selected>4자리 (기본)</option>
                 </select>
             </label>
-            <div style="font-size:11px; color:#8E9AA8; margin-top:7px;">청팀 vs 백팀 타순 교대 심리전! 투수와 타자가 3×3 코스를 동시에 고르고, 진 팀이 벌칙에 당첨됩니다.</div>
+            <label for="baseball-tries-select" style="display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--accent-color); font-size:14px; font-weight:700; margin-top:10px;">
+                <span>🎯 맞출 수 있는 횟수 (전체)</span>
+                <select id="baseball-tries-select" style="background:#252529; color:#fff; border:1px solid #3A3A42; border-radius:8px; padding:8px 10px; font-weight:700;">
+                    <option value="5">5회</option>
+                    <option value="7">7회</option>
+                    <option value="10" selected>10회 (기본)</option>
+                    <option value="12">12회</option>
+                </select>
+            </label>
+            <label for="baseball-out-select" style="display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--accent-color); font-size:14px; font-weight:700; margin-top:10px;">
+                <span>🚫 아웃 개수 표시</span>
+                <select id="baseball-out-select" style="background:#252529; color:#fff; border:1px solid #3A3A42; border-radius:8px; padding:8px 10px; font-weight:700;">
+                    <option value="show" selected>보이기 (기본)</option>
+                    <option value="hide">숨기기</option>
+                </select>
+            </label>
+            <div style="font-size:11px; color:#8E9AA8; margin-top:7px;">술래 1명이 숨긴 숫자를 나머지가 돌아가며 맞혀요. 기회 안에 맞히면 술래가, 못 맞히면 술래 빼고 전원이 마셔요! (추천: 3자리 7회 · 4자리 10회)</div>
         </div>
         <button id="btn-start-game">게임 시작</button>
         <p id="wait-message" style="color: #8E9AA8; font-size: 14px;">방장이 게임을 시작하기를 기다리는 중...</p>
@@ -1266,7 +1332,7 @@
         <div class="quiz-container" style="border-color: var(--accent-color); background: var(--success-bg); padding: 10px; margin: 0 8px 8px; text-align: left;">
             <div style="font-size: 12px; color: #8E9AA8; line-height: 1.6;">
                 랜덤으로 뽑힌 출제자가 <b>1분 동안 제시어를 그림으로</b> 그려요 (글자·숫자 금지). 나머지는 그림을 보며 <b>정답을 입력</b>해요 — 다른 사람의 답은 안 보여요!<br>
-                · 못 맞힌 사람은 🍺 / <b>아무도 못 맞히면 출제자만 🍺</b> / 전원이 맞히면 아무도 안 마셔요
+                · 못 맞힌 사람은 🍺 / <b>아무도 못 맞히면 출제자만 🍺</b> / 전원이 맞히면 <b>가장 늦게 맞힌 꼴찌만 🍺</b>
             </div>
         </div>
         <div id="sketch-status" style="font-size: 15px; font-weight: 700; color: #fff; margin: 0 8px 4px; min-height: 22px;">불러오는 중...</div>
@@ -1465,6 +1531,121 @@
         <button id="btn-back-lobby-idiom" class="secondary btn-back-lobby" style="margin-top: 10px;">대기실로 돌아가기</button>
     </div>
 
+    <!-- 🧩 규칙찾기 게임 스크린 -->
+    <div id="game-rule-screen" class="screen">
+        <h2>🧩 규칙찾기 <span id="rule-progress" style="font-size:14px; color:#8E9AA8;"></span></h2>
+        <div id="rule-wait-box" class="rule-wait" style="display: none;">⏳ 준비...</div>
+        <div id="rule-play-box">
+            <div class="quiz-container" style="border-color: var(--accent-color); background: #1a1a1e;">
+                <span id="rule-type-badge" class="idiom-pill">🔢 숫자의 규칙</span>
+                <div id="rule-question-display" class="idiom-question">문제를 불러오는 중...</div>
+            </div>
+            <div id="rule-penalty-box" class="idiom-penalty-box" style="display: none;">
+                🚫 오답! <span id="rule-penalty-sec">3.0</span>초 동안 선택할 수 없습니다.
+            </div>
+            <div id="rule-choices-box" class="rule-choices grid2"></div>
+            <div id="rule-status" style="min-height: 20px; font-size: 13px; font-weight: 700; color: var(--success-color); margin-bottom: 8px;"></div>
+        </div>
+        <div id="rule-explosion-box" class="role-box liar" style="display: none; font-size: 17px; margin-bottom: 12px;"></div>
+        <div class="score-board" style="margin-bottom: 15px;">
+            <div style="font-size: 13px; color: #8E9AA8; margin-bottom: 6px; font-weight: bold;">📊 실시간 현황 (누적 시간이 길면 꼴찌)</div>
+            <div id="rule-live-players"></div>
+        </div>
+        <button id="btn-back-lobby-rule" class="secondary btn-back-lobby" style="margin-top: 10px;">대기실로 돌아가기</button>
+    </div>
+
+    <!-- 🚩 청기백기 게임 스크린 -->
+    <div id="game-flag-screen" class="screen">
+        <h2>🚩 청기백기 <span id="flag-progress" style="font-size:14px; color:#8E9AA8;"></span></h2>
+        <div class="flag-stage">
+            <svg id="flag-ref" class="flag-ref" viewBox="0 0 320 240" aria-label="깃발 진행자">
+                <defs>
+                    <linearGradient id="fgBlueGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#4C9BFF"/><stop offset="0.55" stop-color="#1E6BFF"/><stop offset="1" stop-color="#0F47C2"/>
+                    </linearGradient>
+                    <linearGradient id="fgWhiteGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#F1F3F7"/><stop offset="1" stop-color="#C9D0DB"/>
+                    </linearGradient>
+                    <symbol id="fg-mini" viewBox="0 0 40 40">
+                        <line x1="9" y1="37" x2="9" y2="5" stroke="#C8A165" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="9" cy="4" r="2.6" fill="#FFD54F"/>
+                        <path d="M10 6 C17 2 24 10 35 6 L35 22 C24 26 17 18 10 22 Z" fill="currentColor" stroke="rgba(0,0,0,0.35)" stroke-width="1"/>
+                    </symbol>
+                    <g id="fg-arm-art">
+                        <line x1="-40" y1="0" x2="-112" y2="0" stroke="#8A5A28" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="-40" y1="-0.8" x2="-112" y2="-0.8" stroke="#E2B77A" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="-115" cy="0" r="5" fill="#FFD54F" stroke="#C99A06" stroke-width="1.5"/>
+                        <line x1="0" y1="0" x2="-18" y2="0" stroke="#FFB627" stroke-width="15" stroke-linecap="round"/>
+                        <line x1="-16" y1="0" x2="-40" y2="0" stroke="#FFD7B5" stroke-width="10" stroke-linecap="round"/>
+                        <circle cx="-43" cy="0" r="7.5" fill="#FFCBA0"/>
+                    </g>
+                </defs>
+                <ellipse cx="160" cy="226" rx="62" ry="8" fill="rgba(0,0,0,0.35)"/>
+                <g class="ref-body">
+                    <rect x="143" y="170" width="14" height="46" rx="5" fill="#2B3A55"/>
+                    <rect x="163" y="170" width="14" height="46" rx="5" fill="#2B3A55"/>
+                    <ellipse cx="148" cy="218" rx="10" ry="5" fill="#222"/>
+                    <ellipse cx="172" cy="218" rx="10" ry="5" fill="#222"/>
+                    <path d="M134 118 Q134 108 146 108 L174 108 Q186 108 186 118 L182 178 L138 178 Z" fill="#FFB627"/>
+                    <path d="M150 108 L160 122 L170 108 Z" fill="#FFFFFF"/>
+                    <rect x="138" y="166" width="44" height="7" fill="#E08E00"/>
+                    <rect x="155" y="96" width="10" height="14" fill="#FFCBA0"/>
+                    <circle cx="160" cy="80" r="24" fill="#FFD7B5"/>
+                    <path d="M136 78 Q138 54 160 54 Q182 54 184 78 Q176 66 160 66 Q144 66 136 78 Z" fill="#3A2A1E"/>
+                    <rect x="136" y="66" width="48" height="6" rx="3" fill="#E53935"/>
+                    <circle cx="151" cy="82" r="2.8" fill="#2B2B2B"/>
+                    <circle cx="169" cy="82" r="2.8" fill="#2B2B2B"/>
+                    <circle cx="146" cy="90" r="3.5" fill="#FF9E9E" opacity="0.6"/>
+                    <circle cx="174" cy="90" r="3.5" fill="#FF9E9E" opacity="0.6"/>
+                    <path d="M153 92 Q160 98 167 92" stroke="#8A4B2E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(140,118)">
+                    <g id="flag-arm-l" class="ref-arm">
+                        <path id="flag-cloth-l" class="flag-cloth-svg" d="M-64 2 L-111 2 L-111 38 C-99 44 -88 31 -77 37 C-72 40 -68 39 -64 37 Z" fill="url(#fgBlueGrad)" stroke="rgba(0,0,0,0.35)" stroke-width="1.2"/>
+                        <use href="#fg-arm-art"/>
+                    </g>
+                </g>
+                <g transform="translate(180,118) scale(-1,1)">
+                    <g id="flag-arm-r" class="ref-arm">
+                        <path id="flag-cloth-r" class="flag-cloth-svg" d="M-64 2 L-111 2 L-111 38 C-99 44 -88 31 -77 37 C-72 40 -68 39 -64 37 Z" fill="url(#fgWhiteGrad)" stroke="rgba(0,0,0,0.35)" stroke-width="1.2"/>
+                        <use href="#fg-arm-art"/>
+                    </g>
+                </g>
+            </svg>
+        </div>
+        <div id="flag-cmd" class="flag-cmd wait">⏳ 준비...</div>
+        <div id="flag-sub" class="flag-sub"></div>
+        <div id="flag-btns" class="flag-btns">
+            <button type="button" class="flag-btn blue" data-action="0" onclick="window.pressFlagAction(0)" aria-label="청기 올려"><svg class="fb-ico"><use href="#fg-mini"/></svg><span class="fb-arrow">▲</span><span>올려</span></button>
+            <button type="button" class="flag-btn white" data-action="2" onclick="window.pressFlagAction(2)" aria-label="백기 올려"><svg class="fb-ico"><use href="#fg-mini"/></svg><span class="fb-arrow">▲</span><span>올려</span></button>
+            <button type="button" class="flag-btn blue" data-action="1" onclick="window.pressFlagAction(1)" aria-label="청기 내려"><svg class="fb-ico"><use href="#fg-mini"/></svg><span class="fb-arrow">▼</span><span>내려</span></button>
+            <button type="button" class="flag-btn white" data-action="3" onclick="window.pressFlagAction(3)" aria-label="백기 내려"><svg class="fb-ico"><use href="#fg-mini"/></svg><span class="fb-arrow">▼</span><span>내려</span></button>
+        </div>
+        <div id="flag-explosion-box" class="role-box liar" style="display: none; font-size: 17px; margin-bottom: 12px;"></div>
+        <div class="score-board" style="margin-bottom: 15px;">
+            <div style="font-size: 13px; color: #8E9AA8; margin-bottom: 6px; font-weight: bold;">📊 점수 현황 (빠른 순서대로 점수, 합계 최저점이 꼴찌)</div>
+            <div id="flag-live-players"></div>
+        </div>
+        <button id="btn-back-lobby-flag" class="secondary btn-back-lobby" style="margin-top: 10px;">대기실로 돌아가기</button>
+    </div>
+
+    <!-- 🕵️ 사라진 그림 찾기 게임 스크린 -->
+    <div id="game-vanish-screen" class="screen">
+        <h2>🕵️ 사라진 그림 찾기</h2>
+        <div id="vanish-phase-text" style="font-size: 17px; font-weight: 800; color: var(--accent-color); margin-bottom: 4px;"></div>
+        <div id="vanish-row" class="vanish-row"></div>
+        <div id="vanish-penalty-box" class="idiom-penalty-box" style="display: none;">
+            🚫 오답! <span id="vanish-penalty-sec">3.0</span>초 동안 선택할 수 없습니다.
+        </div>
+        <div id="vanish-explosion-box" class="role-box liar" style="display: none; font-size: 17px; margin-bottom: 12px;"></div>
+        <div id="vanish-choices-box" class="idiom-choices" style="display: none;"></div>
+        <div class="score-board" style="margin-bottom: 15px;">
+            <div style="font-size: 13px; color: #8E9AA8; margin-bottom: 6px; font-weight: bold;">📊 실시간 현황</div>
+            <div id="vanish-live-players"></div>
+        </div>
+        <button id="btn-back-lobby-vanish" class="secondary btn-back-lobby" style="margin-top: 10px;">대기실로 돌아가기</button>
+    </div>
+
     <!-- 👀 눈치게임 스크린 -->
     <div id="game-nunchi-screen" class="screen">
         <h2>👀 눈치게임</h2>
@@ -1493,9 +1674,10 @@
             <span id="rummi-meld-info" style="color:var(--accent-color); font-weight:700;">최초 등록: 미완료</span>
         </div>
         <div id="rummi-pbar" class="rummi-pbar"></div>
-        <div style="font-size:12px; color:#8E9AA8; text-align:left; margin-bottom:4px;">테이블 (내 타일 선택 후 기존 조합 탭 → 붙이기) <span id="rummi-turn-pts" style="float:right; color:var(--accent-color);"></span></div>
+        <div style="font-size:12px; color:#8E9AA8; text-align:left; margin-bottom:4px;">테이블 (내 타일 선택 후 조합 탭 → 붙이기 / 테이블 타일 탭 → 가져오기) <span id="rummi-turn-pts" style="float:right; color:var(--accent-color);"></span></div>
         <div id="rummi-board" class="rummi-board"></div>
         <div id="rummi-result-box" class="role-box liar" style="display:none; font-size:15px; margin-bottom:8px;"></div>
+        <button type="button" id="btn-rummi-next-round" style="display:none; background:var(--accent-color); color:#121214; margin-bottom:8px;" onclick="window.rummiNextRound()">▶ 다음 판 시작</button>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <span style="font-size:12.5px; font-weight:700;">내 타일 (<span id="rummi-my-count">0</span>장)</span>
             <div style="display:flex; gap:4px;">
@@ -1515,29 +1697,33 @@
         <button id="btn-back-lobby-rummikub" class="secondary btn-back-lobby" style="margin-top:10px;">대기실로 돌아가기</button>
     </div>
 
-    <!-- ⚾ 종이야구 스크린 -->
+    <!-- ⚾ 숫자야구 스크린 -->
     <div id="game-baseball-screen" class="screen">
-        <h2>⚾ 종이야구 (술자리 팀전)</h2>
-        <table id="bb-scoreboard" class="bb-scoreboard"></table>
-        <div class="bb-diamond-box">
-            <div id="bb-inning-title" style="font-size:14px; font-weight:800; color:var(--accent-color);">1회초</div>
-            <div id="bb-matchup-text" style="font-size:12.5px; color:#d1d5db; margin-top:3px;">타자 vs 투수</div>
-            <div class="bb-bases-row">
-                <span id="bb-base-3" class="bb-base-chip">3루</span>
-                <span id="bb-base-2" class="bb-base-chip">2루</span>
-                <span id="bb-base-1" class="bb-base-chip">1루</span>
+        <h2>⚾ 숫자야구 (술래 맞히기)</h2>
+        <div id="nb-role-box" class="role-box liar" style="font-size:15px; margin-bottom:8px;"></div>
+        <div id="nb-info" class="nb-info"></div>
+        <div id="nb-result-box" class="role-box liar" style="display:none; font-size:15px; margin-bottom:8px;"></div>
+        <div id="nb-input-area" class="quiz-container" style="padding:10px; margin-bottom:8px;">
+            <div id="nb-guide" style="font-size:13px; font-weight:700; color:var(--primary-color); text-align:center;"></div>
+            <div id="nb-slots" class="nb-slots"></div>
+            <div id="nb-pad" class="nb-pad">
+                <button type="button" data-d="1" onclick="window.nbPress(1)">1</button>
+                <button type="button" data-d="2" onclick="window.nbPress(2)">2</button>
+                <button type="button" data-d="3" onclick="window.nbPress(3)">3</button>
+                <button type="button" data-d="4" onclick="window.nbPress(4)">4</button>
+                <button type="button" data-d="5" onclick="window.nbPress(5)">5</button>
+                <button type="button" data-d="6" onclick="window.nbPress(6)">6</button>
+                <button type="button" data-d="7" onclick="window.nbPress(7)">7</button>
+                <button type="button" data-d="8" onclick="window.nbPress(8)">8</button>
+                <button type="button" data-d="9" onclick="window.nbPress(9)">9</button>
+                <button type="button" data-d="0" onclick="window.nbPress(0)">0</button>
             </div>
-            <div id="bb-bso" class="bb-bso">B 0 · S 0 · O 0</div>
-            <div id="bb-last-play" style="font-size:13px; font-weight:700; color:#86efac; margin-top:6px;">경기 시작!</div>
+            <div style="display:flex; gap:8px;">
+                <button type="button" id="btn-nb-clear" class="secondary" style="margin:0; flex:1;" onclick="window.nbPress('back')">⌫ 지우기</button>
+                <button type="button" id="btn-nb-submit" style="margin:0; flex:2;" onclick="window.submitNumberBaseball()">추리 제출</button>
+            </div>
         </div>
-        <div id="bb-result-box" class="role-box liar" style="display:none; font-size:15px; margin-bottom:8px;"></div>
-        <div id="bb-control-area" class="quiz-container" style="padding:10px; margin-bottom:8px;">
-            <div id="bb-role-guide" style="font-size:13px; font-weight:700; color:var(--primary-color);">코스 선택</div>
-            <div id="bb-zone-grid" class="bb-zone-grid"></div>
-            <div id="bb-opt-row" class="bb-opt-row"></div>
-            <button type="button" id="btn-bb-submit" onclick="window.submitBaseballOnline()" style="margin-top:6px;">선택 완료</button>
-        </div>
-        <div id="bb-log-box" class="bb-log-box"></div>
+        <div id="nb-log-box" class="nb-log-box"></div>
         <button id="btn-back-lobby-baseball" class="secondary btn-back-lobby" style="margin-top:10px;">대기실로 돌아가기</button>
     </div>
 </div>
@@ -1590,9 +1776,10 @@
         getHalliBotFlipKey
     } from './src/games/halli.js';
     import {
+        nbScore,
         buildBaseballInitState,
-        getBaseballRoles,
-        resolveBaseballPitch
+        getNbTurnId,
+        nbBotGuess
     } from './src/games/baseball.js';
     import {
         RUMMI_COLORS,
@@ -1601,7 +1788,8 @@
         checkRummiLateMeldEnd,
         calcRummiHandPenalty,
         canActOnRummiTurn,
-        applyRummiDrawPass
+        applyRummiDrawPass,
+        rummiFinishRound
     } from './src/games/rummikub.js';
 
     initClickDelegate(document, window);
@@ -2211,6 +2399,8 @@
     const SW_MAX_SEC = 120;
     let swActiveRoundKey = null, swLastData = null, swRunning = false, swStartPerf = 0, swRAF = null, swElapsedMs = 0;
     let swResultTriggeredKey = null;
+    let timingLoserTriggeredKey = null;
+    let speedFingerLoserTriggeredKey = null;
     let swSelectedShowTime = true;
     const swBotSubmitHandled = new Set();
     // 🍻 랜덤 마시기: 대기실로 돌아가지 않고 걸린 사람이 바로 다음 타이머를 정하는 방식이라
@@ -3539,19 +3729,27 @@
 
     // 한 모금이 걸린 순간의 전체 화면 이펙트 (터치는 막지 않음). 면제된 사람(가장 빨리 친 사람)에게는 초록 "안전!"
     function hgShowFx(ev, nick) {
-        let cls = 'drink', emoji, title, sub, ms = 2400;
+        let cls = 'drink', emoji, title, sub, ms = 2400, mine = false;
         if (ev.type === 'win' && ev.who === myId) { cls = 'safe'; emoji = '🔔'; title = '내가 제일 빨랐다!'; sub = '못 누른 사람(제일 늦은 사람)이 마셔요 🍺'; }
         else if (ev.type === 'win') { cls = 'urgent'; emoji = '🔔'; title = '눌러!!'; sub = `${nick(ev.who)}님이 먼저 쳤어요`; ms = 1300; }
-        else if (ev.type === 'drink') { emoji = '🍺'; title = '한 모금!'; sub = ev.reason === 'miss' ? '종을 못 눌렀어요' : '제일 늦게 눌렀어요'; }
-        else if (ev.type === 'wrong') { emoji = '🚨'; title = '오답! 한 모금!'; sub = `-${HG_WRONG_PENALTY}점 · 나만 마셔요 🍺`; }
-        else { emoji = '😱'; title = '전원 한 모금!'; sub = `${HG_FRUITS[ev.fruit]} 5개를 아무도 못 쳤어요`; }
+        else if (ev.type === 'drink') {
+            const names = Object.values(ev.who || {});
+            emoji = '🍺'; title = names.includes(myId) ? '내가 마신다! 🍺' : `${names.map(nick).join(', ')}님 한 모금!`;
+            sub = ev.reason === 'miss' ? '종을 못 눌렀어요' : '제일 늦게 눌렀어요';
+            mine = names.includes(myId);
+        }
+        else if (ev.type === 'wrong') {
+            emoji = '🚨'; mine = ev.who === myId;
+            title = mine ? '오답! 내가 마신다! 🍺' : `${nick(ev.who)}님 오답! 한 모금!`; sub = `-${HG_WRONG_PENALTY}점 · 혼자 마셔요 🍺`;
+        }
+        else { mine = true; emoji = '😱'; title = '전원 한 모금!'; sub = `${HG_FRUITS[ev.fruit]} 5개를 아무도 못 쳤어요`; }
         document.querySelectorAll('.hg-fx').forEach((el) => el.remove());
         const fx = document.createElement('div');
         fx.className = `hg-fx ${cls}`;
         fx.innerHTML = __epSanitizeHtml(`<div class="hg-fx-emoji">${escapeHtml(emoji)}</div><div class="hg-fx-title">${escapeHtml(title)}</div><div class="hg-fx-sub">${escapeHtml(sub)}</div>`);
         document.body.appendChild(fx);
         setTimeout(() => fx.remove(), ms);
-        if (cls === 'drink') {
+        if (cls === 'drink' && mine) { // 흔들림·진동은 마시는 본인에게만
             const scr = document.getElementById('game-halli-screen');
             scr.classList.remove('shake'); void scr.offsetWidth; scr.classList.add('shake');
             setTimeout(() => scr.classList.remove('shake'), 500);
@@ -3620,15 +3818,23 @@
             status = curId === myId ? '🃏 내 차례! 카드를 뒤집으세요' : `⏳ <b>${nickHtml(curId)}</b>님이 뒤집는 중`;
         }
 
+        // 방금 한 모금이 걸린 사람들 (카드판에서 4초간 빨갛게 깜빡임)
+        const drinkSet = new Set();
+        if (ev && now - ev.at < 4000) {
+            if (ev.type === 'drink') Object.values(ev.who || {}).forEach((id) => drinkSet.add(id));
+            else if (ev.type === 'wrong') drinkSet.add(ev.who);
+            else if (ev.type === 'miss') order.forEach((id) => drinkSet.add(id));
+        }
+
         // 플레이어별 카드판
         const tiles = order.map((id) => {
             const c = tops[id];
             const card = c
                 ? `<div class="hg-card" style="border-color:${HG_COLORS[Math.floor(c / 10)]};">${HG_FRUITS[Math.floor(c / 10)].repeat(c % 10)}</div>`
                 : '<div class="hg-card empty">-</div>';
-            const cls = 'hg-tile' + (phase === 'play' && id === curId ? ' turn' : '') + (loserSet.has(id) ? ' loser' : '');
+            const cls = 'hg-tile' + (phase === 'play' && id === curId ? ' turn' : '') + (loserSet.has(id) ? ' loser' : '') + (drinkSet.has(id) ? ' drinker' : '');
             const sc = score[id] || 0;
-            return `<div class="${cls}"><div class="hg-name">${phase === 'play' && id === curId ? '👉 ' : ''}${nickHtml(id)}${id === myId ? ' (나)' : ''}</div>${card}<div class="hg-meta">🃏 ${hgDeckLen(d, id)}장 남음 · ⭐ ${sc}</div></div>`;
+            return `<div class="${cls}"><div class="hg-name">${drinkSet.has(id) ? '🍺 ' : ''}${phase === 'play' && id === curId ? '👉 ' : ''}${nickHtml(id)}${id === myId ? ' (나)' : ''}</div>${card}<div class="hg-meta">🃏 ${hgDeckLen(d, id)}장 남음 · ⭐ ${sc}</div></div>`;
         }).join('');
         const html = `${status}\u0001${tiles}\u0001${d.hgTable || 0}`;
         if (html !== hgLastHtml) {
@@ -3660,9 +3866,7 @@
         }
         if (ev && ev.seq !== hgFxSeq) {
             hgFxSeq = ev.seq;
-            const mine = ev.type === 'wrong' && ev.who === myId; // 오답은 친 본인 화면에만 이펙트
-            const iLose = ev.type === 'drink' && Object.values(ev.who).includes(myId); // 한 모금은 걸린 사람 화면에만
-            if ((ev.type === 'win' || ev.type === 'miss' || mine || iLose) && now - ev.at < 2500) hgShowFx(ev, nick);
+            if (now - ev.at < 2500) hgShowFx(ev, nick); // 누가 마시는지 모두가 알 수 있게 전원 화면에 표시
         }
 
         // 내 버튼
@@ -3695,7 +3899,6 @@
     // 중앙(17)에 지나가는 중이면 가던 방향 그대로, 중앙에 "딱 멈췄다가" 출발하면 도착 쪽(20)으로 질러감.
     const YUT_FINISH = 99, YUT_A1 = 16, YUT_C = 17, YUT_A2 = 18, YUT_B1 = 19, YUT_B2 = 20;
     const YUT_TURNS = 8;           // 각자 이 턴 수를 쓰면 종료 (윷·모·잡기 보너스 던지기는 턴으로 안 침)
-    const YUT_IDLE_MS = 8000;      // 내 차례에 이 시간 동안 안 던지면 자동으로 던져짐
     const YUT_ROLL_MS = 850;       // 윷가락 굴리는 연출 시간 (이 동안 결과/말 이동 공개를 미룸)
     const YUT_PENALTY_TILES = 4;   // 벌칙 칸 개수 (판마다 랜덤)
     const YUT_NAMES = { 1: '도', 2: '개', 3: '걸', 4: '윷', 5: '모' };
@@ -3715,7 +3918,7 @@
         m[YUT_FINISH] = [hi, hi];
         return m;
     })();
-    let yutLastRaw = null, yutViewData = null, yutRAF = null, yutActiveRoundKey = null, yutShownSeq = null, yutRevealAt = 0;
+    let yutLastRaw = null, yutViewData = null, yutRAF = null, yutActiveRoundKey = null, yutShownSeq = null, yutRevealAt = 0, yutFxSeq = null;
     let yutLastPollAt = 0, yutLastPressAt = 0, yutDoneKey = null, yutPieceEls = {};
     let yutLastStatusHtml = '', yutLastBoxHtml = '', yutLastListHtml = '', yutLastSticks = '';
     const yutBotHandled = new Set();
@@ -3827,7 +4030,7 @@
         return true;
     }
 
-    // 시간이 지나면서 저절로 일어나야 하는 일(자리 비운 차례 건너뛰기 / 장시간 무응답 자동 던지기)
+    // 시간이 지나면서 저절로 일어나야 하는 일(자리 비운 차례 건너뛰기) — 던지기는 버튼을 눌렀을 때만 진행
     function yutStep(room, at) {
         if (room.yutPhase !== 'play') return false;
         const order = room.yutTurnOrder || [], players = room.players || {};
@@ -3836,13 +4039,13 @@
             if (!yutEndTurn(room, cur, at)) yutFinish(room, at, null);
             return true;
         }
-        if (at - (room.yutTurnStart ?? at) > YUT_IDLE_MS) return yutThrow(room, cur, at);
         return false;
     }
 
     function yutStopLocal() {
         if (yutRAF) cancelAnimationFrame(yutRAF);
-        yutRAF = null; yutLastRaw = null; yutViewData = null; yutActiveRoundKey = null; yutShownSeq = null; yutRevealAt = 0;
+        yutRAF = null; yutLastRaw = null; yutViewData = null; yutActiveRoundKey = null; yutShownSeq = null; yutRevealAt = 0; yutFxSeq = null;
+        document.querySelectorAll('.hg-fx').forEach((el) => el.remove());
         yutDoneKey = null; yutPieceEls = {};
         yutLastStatusHtml = ''; yutLastBoxHtml = ''; yutLastListHtml = ''; yutLastSticks = '';
     }
@@ -3963,6 +4166,39 @@
             box.querySelectorAll('.yut-stick').forEach((el, i) => {
                 el.className = 'yut-stick' + (faces ? (faces[i] ? ' flat' : ' back') : '');
             });
+        }
+
+        // 잡힘 / 벌칙 칸: 결과가 공개되는 순간 전원 화면에 크게 표시 (잡힌 사람·걸린 사람은 흔들림+진동)
+        if (last && revealed && yutFxSeq !== last.seq) {
+            yutFxSeq = last.seq;
+            if (now - last.at < 4000) {
+                const caps = Object.values(last.captured || {});
+                const showFx = (cls, emoji, title, sub, shake) => {
+                    document.querySelectorAll('.hg-fx').forEach((el) => el.remove());
+                    const fx = document.createElement('div');
+                    fx.className = `hg-fx ${cls}`;
+                    fx.innerHTML = __epSanitizeHtml(`<div class="hg-fx-emoji">${escapeHtml(emoji)}</div><div class="hg-fx-title">${escapeHtml(title)}</div><div class="hg-fx-sub">${escapeHtml(sub)}</div>`);
+                    document.body.appendChild(fx);
+                    setTimeout(() => fx.remove(), 2400);
+                    if (shake) {
+                        screenEl.classList.remove('shake'); void screenEl.offsetWidth; screenEl.classList.add('shake');
+                        setTimeout(() => screenEl.classList.remove('shake'), 500);
+                        if (navigator.vibrate) navigator.vibrate([200, 80, 200]);
+                    }
+                };
+                if (caps.length) {
+                    const iAmCaught = caps.includes(myId);
+                    showFx(iAmCaught ? 'drink' : 'urgent', '⚔️',
+                        iAmCaught ? '내가 잡혔다!' : `${caps.map(nick).join(', ')}님 잡혔다!`,
+                        `${nick(last.who)}님이 잡았어요 · 출발점으로!`, iAmCaught);
+                }
+                if (last.penalty) {
+                    const pen = () => showFx('drink', '🍺',
+                        last.who === myId ? '내가 벌칙 칸!' : `${nick(last.who)}님 벌칙 칸!`,
+                        last.penalty, last.who === myId);
+                    if (caps.length) setTimeout(pen, 2500); else pen();
+                }
+            }
         }
 
         // 최근 던지기 결과 (공개된 뒤에만)
@@ -4307,7 +4543,7 @@
     //   모든 화면이 방 전체를 다시 그리게 되고, 다른 사람의 답이 모든 기기에 내려가 버린다. (답은 결과 확인 때만 한 번 읽음)
     // · 제시어는 방에 해시로만 저장하고 평문은 출제자 화면에만 둔다. 정답 판정은 입력 글자의 부분 문자열 해시와 비교한다.
     //   (코드에 단어 목록이 있어서 완전한 보안은 아님 — 개발자 도구로 슬쩍 보는 것을 막는 정도)
-    // · 출제자는 랜덤(사람 중). 아무도 못 맞히면 출제자만, 일부만 맞히면 못 맞힌 사람이 마신다. 전원 정답이면 아무도 안 마신다.
+    // · 출제자는 랜덤(사람 중). 아무도 못 맞히면 출제자만, 일부만 맞히면 못 맞힌 사람이, 전원 정답이면 가장 늦게 맞힌 꼴찌가 마신다.
     const SKETCH_DRAW_MS = 60000;          // 그리는 시간
     const SKETCH_REVIEW_MS = 20000;        // 결과 확인(정답 인정) 시간
     const SKETCH_PREP_MAX_MS = 90000;      // 출제자가 이 시간 안에 시작하지 않으면 무효
@@ -4423,7 +4659,14 @@
         if (voidReason) reason = voidReason;
         else if (guessers.length === 0) reason = 'void';
         else if (guessers.filter((id) => solved[id]).length === 0) { losers = players[drawer] ? [drawer] : []; reason = 'nobody'; } // 아무도 못 맞힘 → 출제자만
-        else { losers = guessers.filter((id) => !solved[id]); reason = losers.length ? 'miss' : 'all'; }
+        else {
+            losers = guessers.filter((id) => !solved[id]);
+            if (losers.length) reason = 'miss';
+            else if (guessers.length >= 2) { // 전원 정답 → 가장 늦게 맞힌 꼴찌가 벌주
+                const last = guessers.reduce((a, b) => (solved[b] > solved[a] ? b : a), guessers[0]);
+                losers = [last]; reason = 'last';
+            } else reason = 'all'; // 맞히는 사람이 1명뿐이면 꼴찌 가리기가 무의미 → 벌주 없음
+        }
         room.sketchPhase = 'done'; room.sketchLoserIds = losers; room.sketchReason = reason; room.sketchResultKey = at;
         const ids = Object.keys(players);
         room.roomLastLoserId = losers.length ? losers[Math.floor(Math.random() * losers.length)] : (players[drawer] ? drawer : ids[Math.floor(Math.random() * ids.length)]);
@@ -4798,7 +5041,7 @@
         else if (phase === 'review') status = amDrawer ? '🔍 억울한 오답이 있으면 "정답 인정"을 눌러주세요' : '🔍 결과를 확인하는 중...';
         else {
             const r = d.sketchReason, names = loserIds.map(nickHtml).join(', ');
-            status = r === 'nobody' ? `😵 아무도 못 맞혔어요! <b>${names}</b>님이 마셔요` : (r === 'miss' ? `🍺 못 맞힌 <b>${names}</b>님이 마셔요` : (r === 'all' ? '🎉 전원 정답! 아무도 안 마셔요' : '출제자 문제로 이번 판은 무효예요'));
+            status = r === 'nobody' ? `😵 아무도 못 맞혔어요! <b>${names}</b>님이 마셔요` : (r === 'miss' ? `🍺 못 맞힌 <b>${names}</b>님이 마셔요` : (r === 'last' ? `🐢 전원 정답! 가장 늦게 맞힌 <b>${names}</b>님이 마셔요` : (r === 'all' ? '🎉 정답! 아무도 안 마셔요' : '출제자 문제로 이번 판은 무효예요')));
         }
         sketchSetHtml('sketch-status', status);
 
@@ -4872,7 +5115,7 @@
             let result = '';
             if (phase === 'done') {
                 const r = d.sketchReason, names = loserIds.map(nickHtml).join(', ');
-                const reasonText = r === 'nobody' ? '아무도 못 맞혀서 출제자만 마셔요' : (r === 'miss' ? '못 맞힌 사람이 마셔요' : (r === 'all' ? '전원 정답!' : '무효'));
+                const reasonText = r === 'nobody' ? '아무도 못 맞혀서 출제자만 마셔요' : (r === 'miss' ? '못 맞힌 사람이 마셔요' : (r === 'last' ? '전원 정답 — 가장 늦게 맞힌 꼴찌가 마셔요' : (r === 'all' ? '정답!' : '무효')));
                 result = `<div class="sketch-result-line">🍺 마시는 사람: <b>${names || '없음'}</b></div><div style="font-size:12px; color:#8E9AA8;">${reasonText}</div>`;
             }
             sketchSetHtml('sketch-result-box', result);
@@ -4891,8 +5134,8 @@
                 const names = loserIds.map(nick).join(', '), r = d.sketchReason, w = d.sketchWordReveal ? ` (정답: ${d.sketchWordReveal})` : '';
                 triggerExplosionEffect({
                     key,
-                    title: r === 'all' ? '🎉 전원 정답!' : (r === 'void' ? '🎨 무효' : '🎨 그림 맞추기 종료!'),
-                    message: r === 'nobody' ? `아무도 못 맞혔어요! ${names}님 벌칙!${w}` : (r === 'miss' ? `못 맞힌 ${names}님 벌칙!${w}` : (r === 'all' ? '아무도 마시지 않아요!' : '출제자 문제로 무효예요')),
+                    title: r === 'all' ? '🎉 정답!' : (r === 'void' ? '🎨 무효' : (r === 'last' ? '🐢 꼴찌 벌주!' : '🎨 그림 맞추기 종료!')),
+                    message: r === 'nobody' ? `아무도 못 맞혔어요! ${names}님 벌칙!${w}` : (r === 'miss' ? `못 맞힌 ${names}님 벌칙!${w}` : (r === 'last' ? `전원 정답! 가장 늦게 맞힌 ${names}님 벌칙!${w}` : (r === 'all' ? '아무도 마시지 않아요!' : '출제자 문제로 무효예요'))),
                     duration: 0
                 });
             }
@@ -5004,10 +5247,24 @@
         return Number.isFinite(n) ? n : 0;
     }
 
+    let lastShownScreenId = null;
+    function scrollPageToTop() {
+        window.scrollTo(0, 0);
+        if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+    }
     function showScreen(screenId) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         const targetScreen = document.getElementById(screenId);
         if (targetScreen) targetScreen.classList.add('active');
+        // 대기실에서 스크롤을 내린 채 게임이 시작되면 새 화면이 아래로 내려가 있던 문제:
+        // 다른 화면으로 바뀔 때만 맨 위로 올림 (같은 화면의 실시간 갱신 중에는 건드리지 않음)
+        if (lastShownScreenId !== screenId) {
+            lastShownScreenId = screenId;
+            scrollPageToTop();
+            requestAnimationFrame(scrollPageToTop);
+        }
         // 그림 맞추기는 그림판을 최대한 크게 쓰기 위해 바깥/카드 여백을 줄이고 카드 폭을 넓힘
         const wide = screenId === 'game-sketch-screen';
         document.body.classList.toggle('sketch-wide', wide);
@@ -5279,6 +5536,12 @@
             }
             if (data.status !== 'playing' || data.selectedGame !== 'idiom') {
                 clearIdiomPenalty();
+            }
+            if (data.status !== 'playing' || data.selectedGame !== 'rule') {
+                clearRulePenalty();
+            }
+            if (data.status !== 'playing' || data.selectedGame !== 'vanish') {
+                clearVanishPenalty();
             }
 
             if(data.status === 'playing') {
@@ -5568,12 +5831,23 @@
                     }
                     if (myResult) { stopTimingLoop(); drawTimingBar(myResult.value, target, true); }
 
+                    // 전원이 STOP을 눌렀으면 목표에서 가장 먼 사람(오차 최대)이 패자 -> 다음 게임 선택권 부여
+                    // (누가 계산해도 같은 값이므로 방장 여부와 상관없이 기록 — 방장이 앱을 잠깐 나가 있어도 누락되지 않게)
+                    const timingAll = playerIds.length > 0 && playerIds.every((id) => results[id] !== undefined);
+                    if (timingAll) {
+                        const tKey = `${data.timingStartTime || ''}`;
+                        if (timingLoserTriggeredKey !== tKey) {
+                            timingLoserTriggeredKey = tKey;
+                            const worstId = playerIds.reduce((a, b) => (results[b].error > results[a].error ? b : a));
+                            update(ref(db, `rooms/${currentRoomCode}`), { roomLastLoserId: worstId, roomLoserPendingChoice: true });
+                        }
+                    }
                     const listEl = document.getElementById('timing-score-list');
                     const sorted = Object.keys(results).map(id => ({ nickname: players[id]?.nickname || '참가자', value: results[id].value, error: results[id].error })).sort((a,b) => a.error - b.error);
                     listEl.innerHTML = sorted.length === 0 ? '대기 중...' : '';
                     sorted.forEach((s, idx) => {
                         const row = document.createElement('div'); row.className = 'score-row';
-                        row.innerHTML = __epSanitizeHtml(`<span>${idx===0?'🥇':'👤'} ${escapeHtml(s.nickname)}</span><span style="color:var(--success-color);">${s.value.toFixed(2)} (오차 ${s.error.toFixed(2)})</span>`);
+                        row.innerHTML = __epSanitizeHtml(`<span>${idx===0?'🥇':((timingAll && idx===sorted.length-1)?'🍺':'👤')} ${escapeHtml(s.nickname)}</span><span style="color:var(--success-color);">${s.value.toFixed(2)} (오차 ${s.error.toFixed(2)})</span>`);
                         listEl.appendChild(row);
                     });
 
@@ -5877,6 +6151,7 @@
                     const swBtn = document.getElementById('btn-sw-main');
                     if (swActiveRoundKey !== roundKey) {
                         swActiveRoundKey = roundKey;
+                        scrollPageToTop();
                         if (swRAF) cancelAnimationFrame(swRAF);
                         swRunning = false; swElapsedMs = 0;
                         swBtn.disabled = false; swBtn.innerText = '▶️ 시작'; swBtn.style.backgroundColor = '';
@@ -6042,6 +6317,18 @@
                     showScreen('game-baseball-screen');
                     renderBaseballScreen(data, players, playerIds);
                 }
+                else if (data.selectedGame === 'rule') {
+                    showScreen('game-rule-screen');
+                    renderRuleScreen(data, players, playerIds);
+                }
+                else if (data.selectedGame === 'flag') {
+                    showScreen('game-flag-screen');
+                    renderFlagScreen(data, players, playerIds);
+                }
+                else if (data.selectedGame === 'vanish') {
+                    showScreen('game-vanish-screen');
+                    renderVanishScreen(data, players, playerIds);
+                }
                 else if (data.selectedGame === 'roulette') {
                     showScreen('game-roulette-screen');
                     const slotCount = data.rouletteSlotCount || 6;
@@ -6153,6 +6440,14 @@
                     let loserRow = null;
                     if (hasFalseStart) loserRow = rows.find(r => r.sortVal === -1);
                     else if (allResponded) loserRow = rows.reduce((a,b) => (b.sortVal > a.sortVal ? b : a));
+                    // 패자가 정해지면 다음 게임 선택권 부여 (계산 결과가 모두 같으므로 방장 여부와 무관하게 기록)
+                    if (loserRow) {
+                        const sfKey = `${signalTime || ''}`;
+                        if (speedFingerLoserTriggeredKey !== sfKey) {
+                            speedFingerLoserTriggeredKey = sfKey;
+                            update(ref(db, `rooms/${currentRoomCode}`), { roomLastLoserId: loserRow.id, roomLoserPendingChoice: true });
+                        }
+                    }
 
                     rows.sort((a,b) => { if(a.sortVal===-1) return -1; if(b.sortVal===-1) return 1; return a.sortVal-b.sortVal; });
                     const sfListEl = document.getElementById('speedFingerResultList');
@@ -6746,6 +7041,9 @@
                 sketchStopLocal();
                 opBombStopLocal();
                 idiomStopLocal();
+                ruleStopLocal();
+                flagStopLocal();
+                vanishStopLocal();
                 if (isHost && sketchLiveDirty) { sketchLiveDirty = false; remove(ref(db, `sketchLive/${currentRoomCode}`)).catch(() => {}); } // 지난 판 그림/답 정리
                 clearTimeout(speedFingerSignalTimer); speedFingerRoundKey = null;
                 document.getElementById('dutch-user-board').style.display = 'none';
@@ -8475,20 +8773,64 @@
                     nunchiResultKey: null
                 });
             } else if (gameId === 'rummikub') {
-                const minMeld = parseInt(document.getElementById('rummikub-meld-select')?.value || '30', 10);
+                const minMeld = parseInt(document.getElementById('rummikub-meld-select')?.value || '20', 10);
                 const initState = buildRummikubInitState(pIds, minMeld);
+                const rummiRounds = parseInt(document.getElementById('rummikub-rounds-select')?.value || '1', 10);
+                initState.round = 1;
+                initState.totalRounds = Math.min(10, Math.max(1, rummiRounds || 1));
+                initState.roundLosers = [];
                 update(rRef, {
                     status: 'playing',
                     rummikubRoundKey: getServerNow(),
                     rummikubState: initState
                 });
-            } else if (gameId === 'baseball') {
-                const maxInn = parseInt(document.getElementById('baseball-innings-select')?.value || '3', 10);
-                const initBb = buildBaseballInitState(pIds, maxInn);
+} else if (gameId === 'baseball') {
+                const nbDigits = parseInt(document.getElementById('baseball-digits-select')?.value || '4', 10);
+                const nbTries = parseInt(document.getElementById('baseball-tries-select')?.value || '10', 10);
+                const initNb = buildBaseballInitState(pIds, nbDigits, nbTries);
+                initNb.showOut = (document.getElementById('baseball-out-select')?.value || 'show') !== 'hide';
                 update(rRef, {
                     status: 'playing',
                     baseballRoundKey: getServerNow(),
-                    baseballState: initBb
+                    baseballState: initNb
+                });
+            } else if (gameId === 'rule') {
+                update(rRef, {
+                    status: 'playing',
+                    ruleRoundKey: getServerNow(),
+                    rulePuzzles: buildRulePuzzles(),
+                    ruleRound: 0,
+                    ruleRoundStart: getServerNow() + 2500,
+                    ruleTimes: null,
+                    ruleLoserId: null
+                });
+            } else if (gameId === 'flag') {
+                update(rRef, {
+                    status: 'playing',
+                    flagRoundKey: getServerNow(),
+                    flagSeq: Array.from({ length: FLAG_ROUNDS }, () => newgRand(4)),
+                    flagRound: 0,
+                    flagStartAt: getServerNow() + 3200 + Math.floor(Math.random() * 1200),
+                    flagRoundDone: false,
+                    flagAnswers: null,
+                    flagScores: null,
+                    flagTimes: null,
+                    flagLastPts: null,
+                    flagDoneAt: null,
+                    flagLoserId: null
+                });
+            } else if (gameId === 'vanish') {
+                const vr = buildVanishRound();
+                update(rRef, {
+                    status: 'playing',
+                    vanishRoundKey: getServerNow(),
+                    vanishItems: vr.items,
+                    vanishHidden: vr.hidden,
+                    vanishChoices: vr.choices,
+                    vanishShowAt: getServerNow() + 1500,
+                    vanishRevealAt: getServerNow() + 1500 + VANISH_MEMO_MS,
+                    vanishSolved: null,
+                    vanishLoserId: null
                 });
             }
         });
@@ -8560,11 +8902,924 @@
                 idiomRoundKey: null, idiomPuzzle: null, idiomSolved: null, idiomLoserId: null,
                 nunchiRoundKey: null, nunchiWindowMs: null, nunchiNextNum: null, nunchiShouts: null, nunchiLoserIds: null, nunchiReason: null, nunchiResultKey: null,
                 rummikubRoundKey: null, rummikubState: null,
-                baseballRoundKey: null, baseballState: null
+                baseballRoundKey: null, baseballState: null,
+                ruleRoundKey: null, rulePuzzles: null, ruleRound: null, ruleRoundStart: null, ruleTimes: null, ruleLoserId: null,
+                flagRoundKey: null, flagSeq: null, flagRound: null, flagStartAt: null, flagRoundDone: null, flagAnswers: null, flagScores: null, flagTimes: null, flagLastPts: null, flagDoneAt: null, flagLoserId: null,
+                vanishRoundKey: null, vanishItems: null, vanishHidden: null, vanishChoices: null, vanishShowAt: null, vanishRevealAt: null, vanishSolved: null, vanishLoserId: null
                 // roomLastLoserId는 일부러 지우지 않음: 대기실에서 직전 패배자가 이번 판 게임을 고를 수 있도록 유지
             });
         });
     });
+
+    /* ==================== 🧩 규칙찾기 · 🚩 청기백기 · 🕵️ 사라진 그림 찾기 ==================== */
+    const NEWG_PENALTY_MS = 3000; // 오답 시 다시 누를 수 없는 시간 (사자성어 게임과 동일)
+    function newgSec(ms) { return (Math.max(0, Number(ms) || 0) / 1000).toFixed(1); }
+    function newgRand(n) { return Math.floor(Math.random() * n); }
+    function newgPick(arr) { return arr[newgRand(arr.length)]; }
+    function newgUniqueChoices(answer, candidates, size = 4) {
+        const out = [answer];
+        for (const c of shuffleArray(candidates)) {
+            if (out.length >= size) break;
+            if (!out.includes(c)) out.push(c);
+        }
+        return shuffleArray(out);
+    }
+    function newgLiveRow(container, nickname, badgeText, badgeClass) {
+        const row = document.createElement('div');
+        row.className = 'score-row';
+        row.innerHTML = __epSanitizeHtml(`<span>👤 ${escapeHtml(nickname)}</span><span class="status-badge ${badgeClass}">${escapeHtml(badgeText)}</span>`);
+        container.appendChild(row);
+    }
+
+    // ---------------------------------------------------------------
+    // 🧩 규칙찾기: 5문제(숫자/글자/그림 규칙, 다른 단어, 다른 글자)를 풀고 누적 시간이 가장 긴 사람이 패배
+    // ---------------------------------------------------------------
+    const RULE_ROUNDS = 5;
+    const RULE_CAP_MS = 15000; // 한 문제 제한 시간 (못 풀면 이 시간으로 계산)
+    const RULE_WORD_GROUPS = {
+        '가전제품': ['냉장고', '세탁기', '에어컨', '청소기', '전자레인지', '건조기', '공기청정기', '선풍기'],
+        '동물': ['강아지', '고양이', '토끼', '사자', '코끼리', '기린', '펭귄', '거북이'],
+        '과일': ['사과', '바나나', '포도', '딸기', '수박', '복숭아', '귤', '참외'],
+        '채소': ['당근', '양파', '감자', '오이', '호박', '배추', '시금치', '고추'],
+        '탈것': ['자동차', '기차', '비행기', '자전거', '버스', '오토바이', '지하철', '헬리콥터'],
+        '악기': ['피아노', '기타', '바이올린', '드럼', '플루트', '첼로', '트럼펫', '하모니카'],
+        '나라': ['한국', '일본', '중국', '미국', '프랑스', '영국', '독일', '호주'],
+        '직업': ['의사', '경찰', '소방관', '요리사', '선생님', '가수', '농부', '변호사'],
+        '스포츠': ['축구', '야구', '농구', '배구', '테니스', '골프', '수영', '탁구']
+    };
+    const RULE_CHAR_PAIRS = [['러', '려'], ['6', '9'], ['b', 'd'], ['p', 'q'], ['己', '已'], ['日', '曰'], ['末', '未'], ['든', '듣'], ['0', 'O'], ['m', 'n'], ['대', '태'], ['귀', '커'], ['ㅁ', 'ㅂ'], ['눈', '군']];
+    const RULE_LETTER_LISTS = ['ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'.split(''), '가나다라마바사아자차카타파하'.split(''), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+    const RULE_EMOJI_SET = ['🍎', '🍌', '🍇', '🐶', '🐱', '⭐', '🔷', '🔶', '❤️', '🌙', '🍀', '🔔'];
+
+    function ruleBuildNumber() {
+        const kind = newgRand(7);
+        let seq = [];
+        if (kind === 0) { // 등차 (1,3,5,7,9)
+            const d = 2 + newgRand(8), s = 1 + newgRand(15);
+            seq = [0, 1, 2, 3, 4].map((i) => s + d * i);
+        } else if (kind === 1) { // 등비 (2,4,8,16,32)
+            const r = 2 + newgRand(2), s = 1 + newgRand(3);
+            seq = [0, 1, 2, 3, 4].map((i) => s * Math.pow(r, i));
+        } else if (kind === 2) { // 번갈아 더하기 (+a, +b, +a, +b)
+            const a = 1 + newgRand(5), b = a + 1 + newgRand(5);
+            seq = [1 + newgRand(10)];
+            for (let i = 0; i < 4; i++) seq.push(seq[i] + (i % 2 === 0 ? a : b));
+        } else if (kind === 3) { // 증가폭이 커짐 (+1, +2, +3, +4)
+            const g = 1 + newgRand(2);
+            seq = [1 + newgRand(10)];
+            for (let i = 0; i < 4; i++) seq.push(seq[i] + g * (i + 1));
+        } else if (kind === 4) { // 제곱수
+            const k = 1 + newgRand(4);
+            seq = [0, 1, 2, 3, 4].map((i) => (i + k) * (i + k));
+        } else if (kind === 5) { // 앞 두 수의 합
+            seq = [1 + newgRand(4), 1 + newgRand(4)];
+            while (seq.length < 5) seq.push(seq[seq.length - 1] + seq[seq.length - 2]);
+        } else { // 줄어드는 수열
+            const d = 2 + newgRand(7), s = 30 + newgRand(30);
+            seq = [0, 1, 2, 3, 4].map((i) => s - d * i);
+        }
+        const blank = 1 + newgRand(4);
+        const ans = String(seq[blank]);
+        const near = [-3, -2, -1, 1, 2, 3, 5, 10].map((o) => seq[blank] + o).filter((v) => v >= 0).map(String);
+        return { type: 'num', title: '🔢 숫자의 규칙', items: seq.map((v, i) => (i === blank ? '?' : String(v))), answer: ans, choices: newgUniqueChoices(ans, near) };
+    }
+
+    function ruleBuildLetter() {
+        const list = newgPick(RULE_LETTER_LISTS);
+        const step = list.length > 20 ? 1 + newgRand(3) : 1 + newgRand(2);
+        const start = newgRand(list.length - step * 4);
+        const pos = [0, 1, 2, 3, 4].map((i) => start + step * i);
+        const blank = 1 + newgRand(4);
+        const ansPos = pos[blank];
+        const ans = list[ansPos];
+        const near = [-2, -1, 1, 2, 3].map((o) => list[ansPos + o]).filter(Boolean);
+        return { type: 'letter', title: '🔤 글자의 규칙', items: pos.map((p, i) => (i === blank ? '?' : list[p])), answer: ans, choices: newgUniqueChoices(ans, near) };
+    }
+
+    function ruleBuildEmoji() {
+        const syms = shuffleArray(RULE_EMOJI_SET).slice(0, 4);
+        const pat = newgPick([[0, 1], [0, 1, 2], [0, 0, 1], [0, 1, 1], [0, 1, 2, 1]]);
+        const seq = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => syms[pat[i % pat.length]]);
+        const blank = pat.length + newgRand(8 - pat.length);
+        const ans = seq[blank];
+        return { type: 'emoji', title: '🔁 그림의 규칙', items: seq.map((v, i) => (i === blank ? '?' : v)), answer: ans, choices: newgUniqueChoices(ans, syms.concat(RULE_EMOJI_SET)) };
+    }
+
+    function ruleBuildWord() {
+        const names = shuffleArray(Object.keys(RULE_WORD_GROUPS));
+        const mainWords = shuffleArray(RULE_WORD_GROUPS[names[0]]).slice(0, 5);
+        const oddWord = newgPick(RULE_WORD_GROUPS[names[1]]);
+        const all = shuffleArray([...mainWords, oddWord]);
+        return { type: 'word', title: '🔎 종류가 다른 단어', items: all, answer: oddWord, choices: all };
+    }
+
+    function ruleBuildGrid() {
+        const [a, b] = shuffleArray(newgPick(RULE_CHAR_PAIRS));
+        const oddIdx = newgRand(20);
+        const cells = Array.from({ length: 20 }, (_, i) => (i === oddIdx ? b : a));
+        return { type: 'grid', title: '👁️ 하나만 다른 글자', cells, answer: String(oddIdx), choices: cells.map((_, i) => String(i)) };
+    }
+
+    function buildRulePuzzles() {
+        return shuffleArray([ruleBuildNumber, ruleBuildLetter, ruleBuildEmoji, ruleBuildWord, ruleBuildGrid]).map((fn) => fn());
+    }
+
+    let ruleSeenKey = null;
+    let ruleCurRoundKey = null;
+    let ruleCurrentPuzzle = null;
+    let ruleLastArgs = null;
+    let ruleTick = null;
+    let ruleLockUntil = 0;
+    let rulePenaltyInterval = null;
+    let ruleSubmitKey = null;
+    let ruleHostCheckKey = null;
+    let ruleForceTimers = [];
+    const ruleWrongChoices = new Set();
+    const ruleBotHandled = new Set();
+    const ruleForceScheduled = new Set();
+
+    function clearRulePenalty() {
+        if (rulePenaltyInterval) { clearInterval(rulePenaltyInterval); rulePenaltyInterval = null; }
+        ruleLockUntil = 0;
+        const box = document.getElementById('rule-penalty-box');
+        if (box) box.style.display = 'none';
+    }
+
+    function ruleStopLocal() {
+        clearRulePenalty();
+        if (ruleTick) { clearInterval(ruleTick); ruleTick = null; }
+        ruleForceTimers.forEach((t) => clearTimeout(t));
+        ruleForceTimers = [];
+        ruleSeenKey = null; ruleCurRoundKey = null; ruleCurrentPuzzle = null; ruleLastArgs = null;
+        ruleSubmitKey = null; ruleHostCheckKey = null;
+        ruleWrongChoices.clear();
+    }
+
+    function ruleIsLocked() {
+        if (!ruleLastArgs) return true;
+        const data = ruleLastArgs[0];
+        const idx = Number(data.ruleRound) || 0;
+        const myDone = !!(data.ruleTimes && data.ruleTimes[myId] && data.ruleTimes[myId]['r' + idx] != null);
+        const waiting = getServerNow() < (data.ruleRoundStart || 0);
+        return !!(data.ruleLoserId || myDone || waiting || ruleSubmitKey === ruleSeenKey || Date.now() < ruleLockUntil);
+    }
+
+    function refreshRuleButtons() {
+        const locked = ruleIsLocked();
+        document.querySelectorAll('#rule-choices-box button').forEach((btn) => {
+            btn.disabled = locked || ruleWrongChoices.has(btn.dataset.choice);
+        });
+    }
+
+    function startRulePenalty(ms = NEWG_PENALTY_MS) {
+        clearRulePenalty();
+        ruleLockUntil = Date.now() + ms;
+        const box = document.getElementById('rule-penalty-box');
+        const secEl = document.getElementById('rule-penalty-sec');
+        if (box) box.style.display = 'block';
+        const tick = () => {
+            const remain = ruleLockUntil - Date.now();
+            if (remain <= 0) { clearRulePenalty(); refreshRuleButtons(); return; }
+            if (secEl) secEl.textContent = (remain / 1000).toFixed(1);
+        };
+        tick();
+        rulePenaltyInterval = setInterval(tick, 100);
+        refreshRuleButtons();
+    }
+
+    // 현재 문제를 끝내고 다음 문제로(또는 마지막이면 패배자 확정). force=true면 못 푼 사람은 제한시간으로 처리
+    function ruleAdvance(room, force) {
+        const idx = Number(room.ruleRound) || 0;
+        const key = 'r' + idx;
+        const pIds = Object.keys(room.players || {});
+        if (!pIds.length) return false;
+        const times = room.ruleTimes || {};
+        const allDone = pIds.every((id) => times[id] && times[id][key] != null);
+        if (!allDone && !force) return false;
+        pIds.forEach((id) => {
+            const t = times[id] || {};
+            if (t[key] == null) t[key] = RULE_CAP_MS;
+            times[id] = t;
+        });
+        room.ruleTimes = times;
+        if (idx >= RULE_ROUNDS - 1) {
+            const totals = pIds.map((id) => ({ id, total: Object.values(times[id]).reduce((a, b) => a + Number(b || 0), 0) }));
+            totals.sort((a, b) => (b.total - a.total) || (a.id < b.id ? 1 : -1));
+            room.ruleLoserId = totals[0].id;
+            room.roomLastLoserId = totals[0].id;
+            room.roomLoserPendingChoice = true;
+        } else {
+            room.ruleRound = idx + 1;
+            room.ruleRoundStart = getServerNow() + 1500;
+        }
+        return true;
+    }
+
+    async function commitRuleSolve(playerId, roundKey, idx) {
+        if (!currentRoomCode) return false;
+        try {
+            const res = await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+                if (!room || room.status !== 'playing' || room.selectedGame !== 'rule') return undefined;
+                if (room.ruleRoundKey !== roundKey || (Number(room.ruleRound) || 0) !== idx || room.ruleLoserId) return undefined;
+                if (getServerNow() < (room.ruleRoundStart || 0)) return undefined;
+                const times = room.ruleTimes || {};
+                const t = times[playerId] || {};
+                if (t['r' + idx] != null) return undefined;
+                t['r' + idx] = Math.max(0, getServerNow() - (room.ruleRoundStart || 0));
+                times[playerId] = t;
+                room.ruleTimes = times;
+                ruleAdvance(room, false);
+                return room;
+            }, { applyLocally: false });
+            return !!(res && res.committed);
+        } catch (err) {
+            console.error('rule commit failed:', err);
+            if (playerId === myId) { ruleSubmitKey = null; refreshRuleButtons(); }
+            return false;
+        }
+    }
+
+    async function ruleHostAdvance(roundKey, idx, force) {
+        if (!currentRoomCode) return;
+        await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+            if (!room || room.status !== 'playing' || room.selectedGame !== 'rule') return undefined;
+            if (room.ruleRoundKey !== roundKey || (Number(room.ruleRound) || 0) !== idx || room.ruleLoserId) return undefined;
+            return ruleAdvance(room, force) ? room : undefined;
+        }, { applyLocally: false }).catch((err) => { console.error('rule advance failed:', err); ruleHostCheckKey = null; });
+    }
+
+    function handleRuleChoice(choice, btnEl) {
+        if (!ruleCurrentPuzzle || ruleIsLocked()) return;
+        if (String(choice) === String(ruleCurrentPuzzle.answer)) {
+            ruleSubmitKey = ruleSeenKey;
+            clearRulePenalty();
+            btnEl.classList.add('correct');
+            refreshRuleButtons();
+            commitRuleSolve(myId, ruleCurRoundKey, Number(ruleLastArgs[0].ruleRound) || 0);
+        } else {
+            ruleWrongChoices.add(String(choice));
+            btnEl.classList.add('wrong', 'wrong-animation');
+            setTimeout(() => btnEl.classList.remove('wrong-animation'), 450);
+            if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+            startRulePenalty();
+        }
+    }
+
+    // 시간 흐름에 따른 화면 전환(문제 준비 → 문제 공개)은 서버 시간 기준으로 주기적으로 갱신
+    function applyRulePhaseUI() {
+        if (!ruleLastArgs) return;
+        const data = ruleLastArgs[0];
+        const idx = Number(data.ruleRound) || 0;
+        const remain = (data.ruleRoundStart || 0) - getServerNow();
+        const waiting = remain > 0 && !data.ruleLoserId;
+        const waitBox = document.getElementById('rule-wait-box');
+        const playBox = document.getElementById('rule-play-box');
+        if (waitBox) {
+            waitBox.style.display = waiting ? 'block' : 'none';
+            waitBox.textContent = `⏳ 문제 ${idx + 1} 준비... ${Math.ceil(Math.max(0, remain) / 1000)}`;
+        }
+        if (playBox) playBox.style.display = waiting ? 'none' : 'block';
+        refreshRuleButtons();
+    }
+
+    function renderRuleScreen(data, players, playerIds) {
+        const puzzles = data.rulePuzzles || [];
+        const idx = Number(data.ruleRound) || 0;
+        const puzzle = puzzles[idx];
+        if (!puzzle) return;
+        ruleLastArgs = [data, players, playerIds];
+        ruleCurRoundKey = data.ruleRoundKey;
+        const times = data.ruleTimes || {};
+        const key = 'r' + idx;
+
+        const seenKey = `${data.ruleRoundKey}_${idx}`;
+        if (ruleSeenKey !== seenKey) {
+            ruleSeenKey = seenKey;
+            ruleCurrentPuzzle = puzzle;
+            ruleSubmitKey = null;
+            ruleWrongChoices.clear();
+            clearRulePenalty();
+            hideBoomOverlay();
+            document.getElementById('rule-progress').textContent = `문제 ${idx + 1} / ${RULE_ROUNDS}`;
+            document.getElementById('rule-type-badge').textContent = puzzle.title;
+            const q = document.getElementById('rule-question-display');
+            if (puzzle.type === 'grid') q.textContent = '20개 중 혼자 다른 글자를 눌러요!';
+            else if (puzzle.type === 'word') q.textContent = '나머지와 종류가 다른 단어는?';
+            else q.innerHTML = __epSanitizeHtml((puzzle.items || []).map((it) => (it === '?' ? '<span class="idiom-blank">?</span>' : escapeHtml(it))).join(puzzle.type === 'emoji' ? ' ' : ', '));
+            const box = document.getElementById('rule-choices-box');
+            box.innerHTML = '';
+            box.className = 'rule-choices ' + (puzzle.type === 'grid' ? 'grid5' : puzzle.type === 'word' ? 'grid3' : 'grid2') + (puzzle.type === 'emoji' ? ' emoji' : '');
+            (puzzle.choices || []).forEach((choice) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'idiom-choice-btn' + (puzzle.type === 'grid' ? ' rule-cell' : '');
+                btn.textContent = puzzle.type === 'grid' ? puzzle.cells[Number(choice)] : choice;
+                btn.dataset.choice = String(choice);
+                btn.onclick = () => handleRuleChoice(choice, btn);
+                box.appendChild(btn);
+            });
+        }
+        if (!ruleTick) ruleTick = setInterval(applyRulePhaseUI, 200);
+
+        // 실시간 현황
+        const liveEl = document.getElementById('rule-live-players');
+        liveEl.innerHTML = '';
+        const totalOf = (id) => Object.values(times[id] || {}).reduce((a, b) => a + Number(b || 0), 0);
+        playerIds.forEach((id) => {
+            const doneNow = times[id] && times[id][key] != null;
+            const isLoser = data.ruleLoserId === id;
+            const text = isLoser ? '💥 꼴찌!' : (doneNow ? `✅ ${newgSec(times[id][key])}초 · 누적 ${newgSec(totalOf(id))}초` : `푸는 중.. 🧩 · 누적 ${newgSec(totalOf(id))}초`);
+            newgLiveRow(liveEl, players[id].nickname, text, doneNow ? 'success' : 'waiting');
+        });
+
+        const expBox = document.getElementById('rule-explosion-box');
+        const statusEl = document.getElementById('rule-status');
+        if (data.ruleLoserId) {
+            statusEl.textContent = '';
+            const loserNick = players[data.ruleLoserId]?.nickname || '참가자';
+            const ranking = playerIds.slice().sort((a, b) => totalOf(a) - totalOf(b));
+            const rows = ranking.map((id, i) => `${i + 1}. ${escapeHtml(players[id].nickname)} ${newgSec(totalOf(id))}초`).join('<br>');
+            expBox.innerHTML = __epSanitizeHtml(`🧩 규칙찾기 종료! 🧩<br><span style="color:var(--accent-color); font-size:21px;">🚨 ${escapeHtml(loserNick)}님 꼴찌 당첨! 🚨</span><div style="font-size:14px; color:#EAEAEA; margin-top:8px; line-height:1.6;">${rows}</div>`);
+            expBox.style.display = 'block';
+            triggerExplosionEffect({ key: `rule_${data.ruleRoundKey}_${data.ruleLoserId}`, title: '💥 탈락! 💥', message: `${loserNick}님 꼴찌 벌칙 당첨!`, duration: 0 });
+            return;
+        }
+        expBox.style.display = 'none';
+        const myDone = times[myId] && times[myId][key] != null;
+        statusEl.textContent = myDone ? '✅ 정답! 다른 사람을 기다리는 중...' : '';
+
+        if (isHost) {
+            // 모두 끝났는데 아직 안 넘어갔다면(예: 중간에 나간 사람) 넘기기
+            const checkKey = `${data.ruleRoundKey}_${idx}_${playerIds.join(',')}_${playerIds.filter((id) => times[id] && times[id][key] != null).length}`;
+            if (playerIds.every((id) => times[id] && times[id][key] != null) && ruleHostCheckKey !== checkKey) {
+                ruleHostCheckKey = checkKey;
+                ruleHostAdvance(data.ruleRoundKey, idx, false);
+            }
+            // 제한 시간이 지나면 강제로 다음 문제로
+            const forceKey = `${data.ruleRoundKey}_${idx}`;
+            if (!ruleForceScheduled.has(forceKey)) {
+                ruleForceScheduled.add(forceKey);
+                const wait = Math.max(0, (data.ruleRoundStart || 0) + RULE_CAP_MS - getServerNow()) + 200;
+                ruleForceTimers.push(setTimeout(() => ruleHostAdvance(data.ruleRoundKey, idx, true), wait));
+            }
+            playerIds.filter((id) => players[id]?.isBot && !(times[id] && times[id][key] != null)).forEach((botId) => {
+                const botKey = `${currentRoomCode}_${data.ruleRoundKey}_${idx}_${botId}`;
+                if (!ruleBotHandled.has(botKey)) {
+                    ruleBotHandled.add(botKey);
+                    const wait = Math.max(0, (data.ruleRoundStart || 0) - getServerNow()) + botDelay(2500, 8000);
+                    setTimeout(() => commitRuleSolve(botId, data.ruleRoundKey, idx), wait);
+                }
+            });
+        }
+        applyRulePhaseUI();
+    }
+
+    // ---------------------------------------------------------------
+    // 🚩 청기백기: 진행자가 깃발을 올리거나 내리면(글자 없이 그림으로만) 보고 맞는 버튼을 빠르게 누름.
+    //    판마다 청기/백기를 드는 손이 바뀔 수 있음. 빠른 순서대로 점수, 5판 합계 최저점이 패배
+    // ---------------------------------------------------------------
+    const FLAG_ROUNDS = 5;
+    const FLAG_TIMEOUT_MS = 4000;
+    const FLAG_ACTIONS = [
+        { label: '청기 올려', color: 'blue', flag: 'blue', up: true },
+        { label: '청기 내려', color: 'blue', flag: 'blue', up: false },
+        { label: '백기 올려', color: 'white', flag: 'white', up: true },
+        { label: '백기 내려', color: 'white', flag: 'white', up: false }
+    ];
+
+    let flagSeenKey = null;
+    let flagLastArgs = null;
+    let flagTick = null;
+    let flagMyKey = null;
+    let flagHostCheckKey = null;
+    let flagTimers = [];
+    const flagScheduled = new Set();
+    const flagBotHandled = new Set();
+
+    let flagMyPick = null;
+
+    // 판마다 진행자가 청기/백기를 어느 손에 들지 바뀜 (모든 참가자에게 동일하게 결정됨)
+    function flagIsSwapped(data, idx) {
+        const k = Math.floor((Number(data.flagRoundKey) || 0) / 7);
+        return ((k + idx * 3 + idx * idx) % 2) === 1;
+    }
+
+    // 진행자 포즈: blueState/whiteState = 'up' | 'down' | null(중립)
+    function flagRefPose(blueState, whiteState, swapped) {
+        const armL = document.getElementById('flag-arm-l');
+        const armR = document.getElementById('flag-arm-r');
+        const clothL = document.getElementById('flag-cloth-l');
+        const clothR = document.getElementById('flag-cloth-r');
+        if (!armL || !armR) return;
+        const lState = swapped ? whiteState : blueState;
+        const rState = swapped ? blueState : whiteState;
+        [[armL, lState], [armR, rState]].forEach(([arm, st]) => {
+            arm.classList.toggle('up', st === 'up');
+            arm.classList.toggle('down', st === 'down');
+        });
+        const lFill = swapped ? 'url(#fgWhiteGrad)' : 'url(#fgBlueGrad)';
+        const rFill = swapped ? 'url(#fgBlueGrad)' : 'url(#fgWhiteGrad)';
+        if (clothL && clothL.getAttribute('fill') !== lFill) clothL.setAttribute('fill', lFill);
+        if (clothR && clothR.getAttribute('fill') !== rFill) clothR.setAttribute('fill', rFill);
+        const ref = document.getElementById('flag-ref');
+        if (ref) ref.classList.toggle('go', !!(blueState || whiteState));
+    }
+
+    function flagStopLocal() {
+        if (flagTick) { clearInterval(flagTick); flagTick = null; }
+        flagTimers.forEach((t) => clearTimeout(t));
+        flagTimers = [];
+        flagSeenKey = null; flagLastArgs = null; flagMyKey = null; flagMyPick = null; flagHostCheckKey = null;
+    }
+
+    function finalizeFlagRound(room) {
+        const idx = Number(room.flagRound) || 0;
+        const seq = room.flagSeq || [];
+        const pIds = Object.keys(room.players || {});
+        const n = pIds.length;
+        const ans = (room.flagAnswers || {})['r' + idx] || {};
+        const startAt = room.flagStartAt || 0;
+        const oks = pIds.filter((id) => ans[id] && ans[id].a === seq[idx])
+            .sort((x, y) => (ans[x].at - ans[y].at) || (x < y ? -1 : 1));
+        const scores = room.flagScores || {};
+        const times = room.flagTimes || {};
+        const last = {};
+        pIds.forEach((id) => {
+            const rank = oks.indexOf(id);
+            let pts = 0, ms = FLAG_TIMEOUT_MS;
+            if (rank !== -1) { pts = n - rank; ms = Math.max(0, ans[id].at - startAt); }
+            scores[id] = (scores[id] || 0) + pts;
+            times[id] = (times[id] || 0) + ms;
+            last[id] = { pts, ok: rank !== -1 };
+        });
+        room.flagScores = scores;
+        room.flagTimes = times;
+        room.flagLastPts = last;
+        room.flagRoundDone = true;
+        room.flagDoneAt = getServerNow();
+        if (idx >= FLAG_ROUNDS - 1) {
+            const sorted = pIds.slice().sort((x, y) => ((scores[x] || 0) - (scores[y] || 0)) || ((times[y] || 0) - (times[x] || 0)) || (x < y ? -1 : 1));
+            room.flagLoserId = sorted[0];
+            room.roomLastLoserId = sorted[0];
+            room.roomLoserPendingChoice = true;
+        }
+    }
+
+    async function commitFlagAnswer(playerId, roundKey, idx, action) {
+        if (!currentRoomCode) return false;
+        try {
+            const res = await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+                if (!room || room.status !== 'playing' || room.selectedGame !== 'flag') return undefined;
+                if (room.flagRoundKey !== roundKey || (Number(room.flagRound) || 0) !== idx || room.flagRoundDone || room.flagLoserId) return undefined;
+                if (getServerNow() < (room.flagStartAt || 0)) return undefined;
+                const answers = room.flagAnswers || {};
+                const cur = answers['r' + idx] || {};
+                if (cur[playerId]) return undefined;
+                cur[playerId] = { a: action, at: getServerNow() };
+                answers['r' + idx] = cur;
+                room.flagAnswers = answers;
+                const pIds = Object.keys(room.players || {});
+                if (pIds.every((id) => cur[id])) finalizeFlagRound(room);
+                return room;
+            }, { applyLocally: false });
+            return !!(res && res.committed);
+        } catch (err) {
+            console.error('flag commit failed:', err);
+            if (playerId === myId) flagMyKey = null;
+            return false;
+        }
+    }
+
+    async function flagHostFinalize(roundKey, idx) {
+        if (!currentRoomCode) return;
+        await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+            if (!room || room.status !== 'playing' || room.selectedGame !== 'flag') return undefined;
+            if (room.flagRoundKey !== roundKey || (Number(room.flagRound) || 0) !== idx || room.flagRoundDone || room.flagLoserId) return undefined;
+            finalizeFlagRound(room);
+            return room;
+        }, { applyLocally: false }).catch((err) => console.error('flag finalize failed:', err));
+    }
+
+    async function flagHostNext(roundKey, idx) {
+        if (!currentRoomCode) return;
+        await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+            if (!room || room.status !== 'playing' || room.selectedGame !== 'flag') return undefined;
+            if (room.flagRoundKey !== roundKey || (Number(room.flagRound) || 0) !== idx || !room.flagRoundDone || room.flagLoserId) return undefined;
+            room.flagRound = idx + 1;
+            room.flagRoundDone = false;
+            room.flagLastPts = null;
+            room.flagDoneAt = null;
+            room.flagStartAt = getServerNow() + 800 + Math.floor(Math.random() * 1400);
+            return room;
+        }, { applyLocally: false }).catch((err) => console.error('flag next failed:', err));
+    }
+
+    window.pressFlagAction = function(action) {
+        if (!flagLastArgs) return;
+        const data = flagLastArgs[0];
+        const idx = Number(data.flagRound) || 0;
+        const key = `${data.flagRoundKey}_${idx}`;
+        const running = getServerNow() >= (data.flagStartAt || 0) && !data.flagRoundDone && !data.flagLoserId;
+        if (!running || flagMyKey === key) return;
+        flagMyKey = key;
+        flagMyPick = action;
+        if (navigator.vibrate) navigator.vibrate(30);
+        applyFlagPhaseUI();
+        commitFlagAnswer(myId, data.flagRoundKey, idx, action);
+    };
+
+    function applyFlagPhaseUI() {
+        if (!flagLastArgs) return;
+        const [data, players] = flagLastArgs;
+        const idx = Number(data.flagRound) || 0;
+        const seq = data.flagSeq || [];
+        const act = FLAG_ACTIONS[seq[idx]];
+        if (!act) return;
+        const key = `${data.flagRoundKey}_${idx}`;
+        const remain = (data.flagStartAt || 0) - getServerNow();
+        const over = !!data.flagLoserId;
+        const waiting = remain > 0 && !data.flagRoundDone;
+        const running = !waiting && !data.flagRoundDone && !over;
+        const cmdEl = document.getElementById('flag-cmd');
+        const subEl = document.getElementById('flag-sub');
+        const swapped = flagIsSwapped(data, idx);
+        if (waiting) {
+            flagRefPose(null, null, swapped);
+            cmdEl.className = 'flag-cmd wait';
+            cmdEl.textContent = idx === 0 ? `⏳ ${Math.ceil(remain / 1000)}` : '⏳ 준비...';
+            subEl.textContent = '👀 진행자의 깃발을 잘 보세요! (손이 바뀔 수도 있어요)';
+        } else {
+            flagRefPose(act.flag === 'blue' ? (act.up ? 'up' : 'down') : null,
+                act.flag === 'white' ? (act.up ? 'up' : 'down') : null, swapped);
+            if (running) {
+                if (!cmdEl.classList.contains('go')) {
+                    cmdEl.className = 'flag-cmd go';
+                    cmdEl.textContent = '❗ 지금!';
+                }
+                subEl.textContent = flagMyKey === key ? '✔ 입력 완료! 다른 사람을 기다리는 중...' : '움직인 깃발을 보고 똑같이 눌러요! 틀리면 0점!';
+            } else {
+                cmdEl.className = 'flag-cmd ' + act.color;
+                cmdEl.textContent = `정답: ${act.color === 'blue' ? '🔵' : '⚪'} ${act.label}`;
+                const last = data.flagLastPts || {};
+                const best = Object.keys(last).filter((id) => last[id].ok).sort((a, b) => last[b].pts - last[a].pts)[0];
+                subEl.textContent = best ? `🏁 이번 판 1등: ${players[best]?.nickname || '참가자'}` : '😵 아무도 못 맞혔어요!';
+            }
+        }
+        document.querySelectorAll('#flag-btns button').forEach((btn) => {
+            const a = Number(btn.dataset.action);
+            const revealed = data.flagRoundDone || over;
+            const mine = flagMyKey === key && flagMyPick === a;
+            btn.disabled = !running || flagMyKey === key;
+            btn.classList.toggle('picked', mine && !revealed);
+            btn.classList.toggle('right', revealed && a === seq[idx]);
+            btn.classList.toggle('wrong', revealed && mine && a !== seq[idx]);
+        });
+    }
+
+    function renderFlagScreen(data, players, playerIds) {
+        const idx = Number(data.flagRound) || 0;
+        const seq = data.flagSeq || [];
+        if (!FLAG_ACTIONS[seq[idx]]) return;
+        flagLastArgs = [data, players, playerIds];
+        const key = `${data.flagRoundKey}_${idx}`;
+        if (flagSeenKey !== key) {
+            flagSeenKey = key;
+            flagMyKey = null;
+            flagMyPick = null;
+            flagRefPose(null, null, flagIsSwapped(data, idx));
+            hideBoomOverlay();
+            document.getElementById('flag-progress').textContent = `${idx + 1} / ${FLAG_ROUNDS} 판`;
+        }
+        if (!flagTick) flagTick = setInterval(applyFlagPhaseUI, 200);
+
+        const scores = data.flagScores || {};
+        const answers = (data.flagAnswers || {})['r' + idx] || {};
+        const last = data.flagLastPts || {};
+        const liveEl = document.getElementById('flag-live-players');
+        liveEl.innerHTML = '';
+        playerIds.forEach((id) => {
+            let text, cls = 'waiting';
+            if (data.flagRoundDone) {
+                const r = last[id];
+                text = r ? (r.ok ? `✅ +${r.pts}` : '❌ +0') : '-';
+                cls = r && r.ok ? 'success' : 'waiting';
+            } else {
+                text = answers[id] ? '✔ 입력 완료' : '대기 중..';
+                cls = answers[id] ? 'success' : 'waiting';
+            }
+            newgLiveRow(liveEl, players[id].nickname, `${text} · 합계 ${scores[id] || 0}점`, cls);
+        });
+
+        const expBox = document.getElementById('flag-explosion-box');
+        if (data.flagLoserId) {
+            const loserNick = players[data.flagLoserId]?.nickname || '참가자';
+            const ranking = playerIds.slice().sort((a, b) => ((scores[b] || 0) - (scores[a] || 0)) || ((data.flagTimes?.[a] || 0) - (data.flagTimes?.[b] || 0)));
+            const rows = ranking.map((id, i) => `${i + 1}. ${escapeHtml(players[id].nickname)} ${scores[id] || 0}점`).join('<br>');
+            expBox.innerHTML = __epSanitizeHtml(`🚩 청기백기 종료! 🚩<br><span style="color:var(--accent-color); font-size:21px;">🚨 ${escapeHtml(loserNick)}님 꼴찌 당첨! 🚨</span><div style="font-size:14px; color:#EAEAEA; margin-top:8px; line-height:1.6;">${rows}</div>`);
+            expBox.style.display = 'block';
+            triggerExplosionEffect({ key: `flag_${data.flagRoundKey}_${data.flagLoserId}`, title: '💥 탈락! 💥', message: `${loserNick}님 꼴찌 벌칙 당첨!`, duration: 0 });
+            applyFlagPhaseUI();
+            return;
+        }
+        expBox.style.display = 'none';
+
+        if (isHost) {
+            const rid = data.flagRoundKey;
+            // 전원이 눌렀는데 아직 마감 전이라면(예: 중간에 나간 사람) 마감
+            const checkKey = `${rid}_${idx}_${playerIds.join(',')}_${Object.keys(answers).length}`;
+            if (!data.flagRoundDone && playerIds.every((id) => answers[id]) && flagHostCheckKey !== checkKey) {
+                flagHostCheckKey = checkKey;
+                flagHostFinalize(rid, idx);
+            }
+            // 시간 초과 마감
+            const endKey = `end_${rid}_${idx}`;
+            if (!data.flagRoundDone && !flagScheduled.has(endKey)) {
+                flagScheduled.add(endKey);
+                const wait = Math.max(0, (data.flagStartAt || 0) + FLAG_TIMEOUT_MS - getServerNow()) + 150;
+                flagTimers.push(setTimeout(() => flagHostFinalize(rid, idx), wait));
+            }
+            // 마감 후 1.8초 뒤 다음 판
+            const nextKey = `next_${rid}_${idx}`;
+            if (data.flagRoundDone && !flagScheduled.has(nextKey)) {
+                flagScheduled.add(nextKey);
+                const wait = Math.max(0, (data.flagDoneAt || 0) + 1800 - getServerNow());
+                flagTimers.push(setTimeout(() => flagHostNext(rid, idx), wait));
+            }
+            // 봇: 85% 확률로 정답
+            if (!data.flagRoundDone) {
+                playerIds.filter((id) => players[id]?.isBot && !answers[id]).forEach((botId) => {
+                    const botKey = `${currentRoomCode}_${rid}_${idx}_${botId}`;
+                    if (flagBotHandled.has(botKey)) return;
+                    flagBotHandled.add(botKey);
+                    const action = Math.random() < 0.85 ? seq[idx] : newgRand(4);
+                    const wait = Math.max(0, (data.flagStartAt || 0) - getServerNow()) + botDelay(450, 2000);
+                    setTimeout(() => commitFlagAnswer(botId, rid, idx, action), wait);
+                });
+            }
+        }
+        applyFlagPhaseUI();
+    }
+
+    // ---------------------------------------------------------------
+    // 🕵️ 사라진 그림 찾기: 5개 그림을 외우고, 사라진 하나를 가장 늦게 맞힌 사람이 패배
+    // ---------------------------------------------------------------
+    const VANISH_MEMO_MS = 5000; // 외우는 시간
+    const VANISH_POOL = [
+        ['🍎', '사과'], ['🍌', '바나나'], ['🍇', '포도'], ['🍓', '딸기'], ['🍑', '복숭아'], ['🍉', '수박'], ['🍊', '귤'], ['🍋', '레몬'], ['🍍', '파인애플'], ['🍒', '체리'],
+        ['🐶', '강아지'], ['🐱', '고양이'], ['🐰', '토끼'], ['🦊', '여우'], ['🐻', '곰'], ['🐼', '판다'], ['🐸', '개구리'], ['🐧', '펭귄'], ['🐘', '코끼리'], ['🦁', '사자'], ['🐵', '원숭이'], ['🐷', '돼지'],
+        ['⚽', '축구공'], ['🎸', '기타'], ['📷', '카메라'], ['⏰', '시계'], ['🔑', '열쇠'], ['🎈', '풍선'], ['🚗', '자동차'], ['☂️', '우산'], ['🎁', '선물'], ['📱', '휴대폰'], ['🔔', '종'], ['🕶️', '선글라스'],
+        ['🥕', '당근'], ['🌽', '옥수수'], ['🍅', '토마토'], ['🍆', '가지'], ['🥦', '브로콜리'], ['🧅', '양파'], ['🥔', '감자'], ['🍄', '버섯'], ['🥒', '오이'], ['🌶️', '고추']
+    ];
+    const VANISH_NAME = Object.fromEntries(VANISH_POOL);
+
+    function buildVanishRound() {
+        const pool = shuffleArray(VANISH_POOL.map((p) => p[0]));
+        const items = pool.slice(0, 5);
+        const hidden = newgRand(5);
+        const choices = shuffleArray([items[hidden], ...pool.slice(5, 8)]);
+        return { items, hidden, choices };
+    }
+
+    let vanishSeenRoundKey = null;
+    let vanishLastArgs = null;
+    let vanishTick = null;
+    let vanishPhase = '';
+    let vanishLatestSolved = {};
+    let vanishLatestLoserId = null;
+    let vanishLockUntil = 0;
+    let vanishPenaltyInterval = null;
+    let vanishSubmittingRoundKey = null;
+    let vanishLeaveCheckKey = null;
+    const vanishWrongChoices = new Set();
+    const vanishBotHandled = new Set();
+
+    function clearVanishPenalty() {
+        if (vanishPenaltyInterval) { clearInterval(vanishPenaltyInterval); vanishPenaltyInterval = null; }
+        vanishLockUntil = 0;
+        const box = document.getElementById('vanish-penalty-box');
+        if (box) box.style.display = 'none';
+    }
+
+    function vanishStopLocal() {
+        clearVanishPenalty();
+        if (vanishTick) { clearInterval(vanishTick); vanishTick = null; }
+        vanishSeenRoundKey = null; vanishLastArgs = null; vanishPhase = '';
+        vanishLatestSolved = {}; vanishLatestLoserId = null;
+        vanishSubmittingRoundKey = null; vanishLeaveCheckKey = null;
+        vanishWrongChoices.clear();
+    }
+
+    function vanishGetPhase(data) {
+        const now = getServerNow();
+        if (data.vanishLoserId) return 'result';
+        if (now < (data.vanishShowAt || 0)) return 'prep';
+        if (now < (data.vanishRevealAt || 0)) return 'memo';
+        return 'quiz';
+    }
+
+    function refreshVanishButtons() {
+        const locked = vanishPhase !== 'quiz' || !!vanishLatestLoserId || !!vanishLatestSolved[myId]
+            || (vanishSeenRoundKey !== null && vanishSubmittingRoundKey === vanishSeenRoundKey) || Date.now() < vanishLockUntil;
+        document.querySelectorAll('#vanish-choices-box button').forEach((btn) => {
+            btn.disabled = locked || vanishWrongChoices.has(btn.dataset.choice);
+        });
+    }
+
+    function startVanishPenalty(ms = NEWG_PENALTY_MS) {
+        clearVanishPenalty();
+        vanishLockUntil = Date.now() + ms;
+        const box = document.getElementById('vanish-penalty-box');
+        const secEl = document.getElementById('vanish-penalty-sec');
+        if (box) box.style.display = 'block';
+        const tick = () => {
+            const remain = vanishLockUntil - Date.now();
+            if (remain <= 0) { clearVanishPenalty(); refreshVanishButtons(); return; }
+            if (secEl) secEl.textContent = (remain / 1000).toFixed(1);
+        };
+        tick();
+        vanishPenaltyInterval = setInterval(tick, 100);
+        refreshVanishButtons();
+    }
+
+    function finalizeVanishLoserIfReady(room) {
+        const solved = room.vanishSolved || {};
+        const pIds = Object.keys(room.players || {});
+        const solvedIds = pIds.filter((id) => !!solved[id]);
+        if (pIds.length >= 2 && solvedIds.length >= pIds.length - 1) {
+            let loserId = pIds.find((id) => !solved[id]);
+            if (!loserId) loserId = solvedIds.sort((a, b) => (solved[b]?.at || 0) - (solved[a]?.at || 0))[0];
+            room.vanishLoserId = loserId;
+            room.roomLastLoserId = loserId;
+            room.roomLoserPendingChoice = true;
+            return true;
+        }
+        return false;
+    }
+
+    async function finishVanishOnLeave(roundKey) {
+        if (!currentRoomCode) return;
+        await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+            if (!room || room.status !== 'playing' || room.selectedGame !== 'vanish') return undefined;
+            if (room.vanishRoundKey !== roundKey || room.vanishLoserId) return undefined;
+            return finalizeVanishLoserIfReady(room) ? room : undefined;
+        }, { applyLocally: false }).catch((err) => { console.error('vanish leave-finish failed:', err); vanishLeaveCheckKey = null; });
+    }
+
+    async function commitVanishSolve(playerId, roundKey) {
+        if (!currentRoomCode) return false;
+        try {
+            const res = await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+                if (!room || room.status !== 'playing' || room.selectedGame !== 'vanish') return undefined;
+                if (room.vanishRoundKey !== roundKey || room.vanishLoserId) return undefined;
+                if (getServerNow() < (room.vanishRevealAt || 0)) return undefined;
+                const solved = room.vanishSolved || {};
+                if (solved[playerId]) return undefined;
+                solved[playerId] = { at: getServerNow() };
+                room.vanishSolved = solved;
+                finalizeVanishLoserIfReady(room);
+                return room;
+            }, { applyLocally: false });
+            return !!(res && res.committed);
+        } catch (err) {
+            console.error('vanish commit failed:', err);
+            if (playerId === myId && vanishSeenRoundKey === roundKey && !vanishLatestSolved[myId] && !vanishLatestLoserId) {
+                vanishSubmittingRoundKey = null;
+                refreshVanishButtons();
+            }
+            return false;
+        }
+    }
+
+    function handleVanishChoice(emoji, btnEl) {
+        if (!vanishLastArgs || btnEl.disabled) return;
+        const data = vanishLastArgs[0];
+        if (vanishPhase !== 'quiz' || Date.now() < vanishLockUntil) return;
+        const answer = (data.vanishItems || [])[data.vanishHidden];
+        if (emoji === answer) {
+            vanishSubmittingRoundKey = vanishSeenRoundKey;
+            clearVanishPenalty();
+            btnEl.classList.add('correct');
+            refreshVanishButtons();
+            commitVanishSolve(myId, vanishSeenRoundKey);
+        } else {
+            vanishWrongChoices.add(emoji);
+            btnEl.classList.add('wrong', 'wrong-animation');
+            setTimeout(() => btnEl.classList.remove('wrong-animation'), 450);
+            if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+            startVanishPenalty();
+        }
+    }
+
+    function renderVanishRow(items, hidden, mode) {
+        const row = document.getElementById('vanish-row');
+        row.innerHTML = '';
+        items.forEach((emoji, i) => {
+            const slot = document.createElement('div');
+            slot.className = 'vanish-slot';
+            if (i === hidden && mode === 'quiz') { slot.classList.add('hole'); slot.textContent = '❓'; }
+            else { slot.textContent = emoji; if (i === hidden && mode === 'result') slot.classList.add('answer'); }
+            row.appendChild(slot);
+        });
+    }
+
+    function applyVanishPhaseUI() {
+        if (!vanishLastArgs) return;
+        const data = vanishLastArgs[0];
+        const items = data.vanishItems || [];
+        const phase = vanishGetPhase(data);
+        const textEl = document.getElementById('vanish-phase-text');
+        const rowEl = document.getElementById('vanish-row');
+        const choicesBox = document.getElementById('vanish-choices-box');
+        if (phase !== vanishPhase) {
+            vanishPhase = phase;
+            if (phase === 'memo') renderVanishRow(items, data.vanishHidden, 'memo');
+            else if (phase === 'quiz') renderVanishRow(items, data.vanishHidden, 'quiz');
+            else if (phase === 'result') renderVanishRow(items, data.vanishHidden, 'result');
+            else rowEl.innerHTML = '';
+            choicesBox.style.display = (phase === 'quiz' || phase === 'result') ? 'grid' : 'none';
+        }
+        if (phase === 'prep') textEl.textContent = '👀 곧 그림이 나와요! 집중!';
+        else if (phase === 'memo') textEl.textContent = `🧠 외우세요! ${Math.max(1, Math.ceil(((data.vanishRevealAt || 0) - getServerNow()) / 1000))}초`;
+        else if (phase === 'quiz') textEl.textContent = '❓ 사라진 그림은 무엇일까요?';
+        else textEl.textContent = '🏁 종료!';
+        refreshVanishButtons();
+    }
+
+    function renderVanishScreen(data, players, playerIds) {
+        const items = data.vanishItems || [];
+        if (!items.length) return;
+        vanishLastArgs = [data, players, playerIds];
+        const solved = data.vanishSolved || {};
+        vanishLatestSolved = solved;
+        vanishLatestLoserId = data.vanishLoserId || null;
+
+        if (vanishSeenRoundKey !== data.vanishRoundKey) {
+            vanishSeenRoundKey = data.vanishRoundKey;
+            vanishSubmittingRoundKey = null;
+            vanishLeaveCheckKey = null;
+            vanishWrongChoices.clear();
+            vanishPhase = '';
+            clearVanishPenalty();
+            hideBoomOverlay();
+            const box = document.getElementById('vanish-choices-box');
+            box.innerHTML = '';
+            (data.vanishChoices || []).forEach((emoji) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'idiom-choice-btn vanish-choice';
+                btn.textContent = emoji;
+                btn.dataset.choice = emoji;
+                btn.onclick = () => handleVanishChoice(emoji, btn);
+                box.appendChild(btn);
+            });
+        }
+        if (!vanishTick) vanishTick = setInterval(applyVanishPhaseUI, 200);
+
+        const liveEl = document.getElementById('vanish-live-players');
+        liveEl.innerHTML = '';
+        const rankOrder = Object.entries(solved)
+            .filter(([id]) => !!players[id])
+            .sort(([, x], [, y]) => (x.at || 0) - (y.at || 0))
+            .map(([id]) => id);
+        playerIds.forEach((id) => {
+            const rankIdx = rankOrder.indexOf(id);
+            const isSolved = rankIdx !== -1;
+            const isLoser = data.vanishLoserId === id;
+            const text = isLoser ? '💥 꼴찌 탈락!' : (isSolved ? `${rankIdx + 1}등 정답! 🎉` : '찾는 중.. 🕵️');
+            newgLiveRow(liveEl, players[id].nickname, text, isSolved ? 'success' : 'waiting');
+        });
+
+        const expBox = document.getElementById('vanish-explosion-box');
+        if (data.vanishLoserId) {
+            clearVanishPenalty();
+            const loserNick = players[data.vanishLoserId]?.nickname || '참가자';
+            const answer = items[data.vanishHidden];
+            expBox.innerHTML = __epSanitizeHtml(`⌛ 게임 종료! ⌛<br><span style="color:var(--accent-color); font-size:21px;">🚨 ${escapeHtml(loserNick)}님 꼴찌 당첨! 🚨</span><div style="font-size:14px; color:#EAEAEA; margin-top:6px;">사라진 그림: <strong>${escapeHtml(answer)} ${escapeHtml(VANISH_NAME[answer] || '')}</strong></div>`);
+            expBox.style.display = 'block';
+            triggerExplosionEffect({ key: `vanish_${data.vanishRoundKey}_${data.vanishLoserId}`, title: '💥 탈락! 💥', message: `${loserNick}님 꼴찌 벌칙 당첨!`, duration: 0 });
+        } else {
+            expBox.style.display = 'none';
+            if (isHost) {
+                const unsolved = playerIds.filter((id) => !solved[id]);
+                if (playerIds.length >= 2 && unsolved.length <= 1) {
+                    const leaveKey = `${data.vanishRoundKey}_${playerIds.join(',')}_${rankOrder.length}`;
+                    if (vanishLeaveCheckKey !== leaveKey) {
+                        vanishLeaveCheckKey = leaveKey;
+                        finishVanishOnLeave(data.vanishRoundKey);
+                    }
+                }
+                playerIds.filter((id) => players[id]?.isBot && !solved[id]).forEach((botId) => {
+                    const key = `${currentRoomCode}_${data.vanishRoundKey}_${botId}`;
+                    if (!vanishBotHandled.has(key)) {
+                        vanishBotHandled.add(key);
+                        const wait = Math.max(0, (data.vanishRevealAt || 0) - getServerNow()) + botDelay(1500, 5000);
+                        setTimeout(() => commitVanishSolve(botId, data.vanishRoundKey), wait);
+                    }
+                });
+            }
+        }
+        applyVanishPhaseUI();
+    }
 
     /* ==================== 👀 눈치게임 (온라인 멀티 + 봇 지원) ==================== */
     let nunchiBotScheduleKey = null;
@@ -8704,6 +9959,10 @@
         const curPid = turnOrder[st.turnIdx || 0];
         const isMyTurn = !st.winnerId && curPid === myId;
         const turnKey = `${data.rummikubRoundKey}_${st.turnSeq || 0}`;
+        const rummiRoundNo = st.round || 1;
+        const rummiRoundTotal = st.totalRounds || 1;
+        const rummiMulti = rummiRoundTotal > 1;
+        const rummiMoreRounds = rummiRoundNo < rummiRoundTotal;
 
         if (rummiLocalRoundKey !== data.rummikubRoundKey || rummiLocalTurnKey !== turnKey) {
             rummiLocalRoundKey = data.rummikubRoundKey;
@@ -8716,8 +9975,8 @@
 
         const deckLen = (st.deck || []).length;
         const myMelded = !!(st.melded && st.melded[myId]);
-        document.getElementById('rummi-deck-info').innerText = `더미: ${deckLen}장`;
-        document.getElementById('rummi-meld-info').innerText = myMelded ? '최초 등록 완료 ✅' : `최초 등록: ${st.minMeld || 30}점↑ 필요`;
+        document.getElementById('rummi-deck-info').innerText = `${rummiMulti ? `${rummiRoundNo}/${rummiRoundTotal}판 · ` : ''}더미: ${deckLen}장`;
+        document.getElementById('rummi-meld-info').innerText = myMelded ? '최초 등록 완료 ✅' : `최초 등록: ${st.minMeld || 20}점↑ 필요`;
         document.getElementById('rummi-turn-pts').innerText = isMyTurn ? `이번 턴 ${rummiDraftPts}점` : `${players[curPid]?.nickname || ''} 차례`;
 
         document.getElementById('rummi-pbar').innerHTML = __epSanitizeHtml(turnOrder.map((pid, idx) => {
@@ -8731,19 +9990,26 @@
             const wNick = players[st.winnerId]?.nickname || '승자';
             const lNick = players[st.loserId]?.nickname || '패배자';
             resBox.style.display = 'block';
-            resBox.innerHTML = __epSanitizeHtml(st.endReason === 'lateMeld'
-                ? `🐢 최초 등록(${st.minMeld || 30}점↑) 꼴찌 · 🍺 벌칙: <b>${escapeHtml(lNick)}</b>`
+            const rummiBanner = rummiMulti ? `<div style="font-size:12px; color:#8E9AA8; margin-bottom:4px;">${rummiRoundNo}/${rummiRoundTotal}판 결과</div>` : '';
+            const rummiTally = (rummiMulti && (st.roundLosers || []).length)
+                ? `<div style="font-size:12px; color:#8E9AA8; margin-top:6px;">${(st.roundLosers || []).map((id, i) => `${i + 1}판 ${escapeHtml(players[id]?.nickname || '참가자')}`).join(' · ')}</div>`
+                : '';
+            const rummiNextHint = rummiMoreRounds ? `<div style="font-size:12px; color:#8E9AA8; margin-top:6px;">다음 판은 방장이나 이번 판 패자가 시작해요</div>` : '';
+            resBox.innerHTML = __epSanitizeHtml(rummiBanner + (st.endReason === 'lateMeld'
+                ? `🐢 최초 등록(${st.minMeld || 20}점↑) 꼴찌 · 🍺 벌칙: <b>${escapeHtml(lNick)}</b>`
                 : st.endReason === 'deckEmpty'
                     ? `🃏 더미 소진 종료 · 🏆 승자: <b>${escapeHtml(wNick)}</b> · 🍺 벌칙: <b>${escapeHtml(lNick)}</b>`
-                    : `🏆 승자: <b>${escapeHtml(wNick)}</b> · 🍺 벌칙(최고 잔여점수): <b>${escapeHtml(lNick)}</b>`);
+                    : `🏆 승자: <b>${escapeHtml(wNick)}</b> · 🍺 벌칙(최고 잔여점수): <b>${escapeHtml(lNick)}</b>`) + rummiTally + rummiNextHint);
             triggerExplosionEffect({
                 key: `rummi_${data.rummikubRoundKey}`,
-                title: '🀄 루미큐브 종료!',
+                title: rummiMulti ? `🀄 ${rummiRoundNo}/${rummiRoundTotal}판 종료!` : '🀄 루미큐브 종료!',
                 message: st.endReason === 'lateMeld' ? `${lNick}님 최초 등록 꼴찌! 벌칙 당첨!` : `${lNick}님 벌칙 당첨!`
             });
         } else {
             resBox.style.display = 'none';
         }
+        const rummiNextBtn = document.getElementById('btn-rummi-next-round');
+        if (rummiNextBtn) rummiNextBtn.style.display = (st.winnerId && rummiMoreRounds && (isHost || st.loserId === myId)) ? 'block' : 'none';
 
         drawRummiLocalBoardAndRack(isMyTurn);
 
@@ -8767,7 +10033,7 @@
         } else {
             bEl.innerHTML = __epSanitizeHtml(board.map((g, gi) => `
                 <div class="rummi-group ${g.isNew ? 'staged' : ''}" data-ep-onclick-fn="rummiAppendToGroup" data-ep-onclick-args="${__epEscapeAttr(JSON.stringify([gi]))}">
-                    ${(g.tiles || []).map(t => `<div class="rummi-tile sm ${t.color}">${t.joker ? '★' : t.num}</div>`).join('')}
+                    ${(g.tiles || []).map(t => `<div class="rummi-tile sm ${t.color} ${rummiSelectedIds.has(t.id) ? 'selected' : ''}" data-ep-onclick-fn="rummiToggleTableTile" data-ep-onclick-args="${__epEscapeAttr(JSON.stringify([t.id]))}">${t.joker ? '★' : t.num}</div>`).join('')}
                 </div>
             `).join(''));
         }
@@ -8797,12 +10063,47 @@
         drawRummiLocalBoardAndRack(canActOnRummiTurn(rummiLastServerState, myId));
     };
 
+    // 선택된 타일(내 손 + 테이블)을 모아서 반환. 같은 조합(exceptGroup)에 이미 있는 테이블 타일은 제외
+    function rummiCollectPicked(exceptGroup) {
+        const fromHand = (rummiDraftHand || []).filter(t => rummiSelectedIds.has(t.id));
+        const fromBoard = [];
+        (rummiDraftBoard || []).forEach((g, gi) => {
+            if (gi === exceptGroup) return;
+            (g.tiles || []).forEach(t => { if (rummiSelectedIds.has(t.id)) fromBoard.push(t); });
+        });
+        return { fromHand, fromBoard, all: [...fromHand, ...fromBoard] };
+    }
+
+    // 선택된 테이블 타일을 조합에서 빼고, 3장 미만으로 남은 조합도 유지(턴 종료 때 유효성 검사). 빈 조합은 제거
+    function rummiRemoveBoardTiles(tiles, exceptGroup) {
+        if (!tiles.length) return;
+        const ids = new Set(tiles.map(t => t.id));
+        rummiDraftBoard.forEach((g, gi) => {
+            if (gi === exceptGroup) return;
+            const kept = (g.tiles || []).filter(t => !ids.has(t.id));
+            if (kept.length !== (g.tiles || []).length) { g.tiles = kept; g.isNew = true; }
+        });
+    }
+    function rummiPruneEmptyGroups() {
+        rummiDraftBoard = rummiDraftBoard.filter(g => (g.tiles || []).length > 0);
+    }
+
+    window.rummiToggleTableTile = function(tid) {
+        if (!canActOnRummiTurn(rummiLastServerState, myId)) return;
+        if (!(rummiLastServerState.melded && rummiLastServerState.melded[myId])) return alert('최초 등록 완료 후에 테이블 타일을 가져올 수 있습니다!');
+        if (rummiSelectedIds.has(tid)) rummiSelectedIds.delete(tid);
+        else rummiSelectedIds.add(tid);
+        drawRummiLocalBoardAndRack(true);
+    };
+
     window.rummiPlaceSelected = function() {
         if (!canActOnRummiTurn(rummiLastServerState, myId)) return;
-        const picked = (rummiDraftHand || []).filter(t => rummiSelectedIds.has(t.id));
-        const ev = evaluateRummiMeld(picked);
+        const picked = rummiCollectPicked(-1);
+        const ev = evaluateRummiMeld(picked.all);
         if (!ev.valid) return alert('유효한 런(같은 색 연속) 또는 그룹(같은 숫자 다른 색)이 아닙니다!');
+        rummiRemoveBoardTiles(picked.fromBoard, -1);
         rummiDraftBoard.push({ tiles: ev.sorted, isNew: true });
+        rummiPruneEmptyGroups();
         rummiDraftHand = rummiDraftHand.filter(t => !rummiSelectedIds.has(t.id));
         rummiSelectedIds.clear();
         rummiDraftPts += ev.points;
@@ -8813,14 +10114,18 @@
     window.rummiAppendToGroup = function(gIdx) {
         if (!canActOnRummiTurn(rummiLastServerState, myId) || rummiSelectedIds.size === 0) return;
         if (!(rummiLastServerState.melded && rummiLastServerState.melded[myId])) return alert('최초 등록 완료 후에 기존 조합에 붙일 수 있습니다!');
-        const picked = rummiDraftHand.filter(t => rummiSelectedIds.has(t.id));
-        const merged = [...(rummiDraftBoard[gIdx].tiles || []), ...picked];
+        const picked = rummiCollectPicked(gIdx);
+        if (picked.all.length === 0) return;
+        const merged = [...(rummiDraftBoard[gIdx].tiles || []), ...picked.all];
         const ev = evaluateRummiMeld(merged);
         if (!ev.valid) return alert('이 조합에 붙일 수 없는 타일입니다!');
         const prevPts = evaluateRummiMeld(rummiDraftBoard[gIdx].tiles).points;
+        rummiRemoveBoardTiles(picked.fromBoard, gIdx);
         rummiDraftBoard[gIdx].tiles = ev.sorted;
         rummiDraftBoard[gIdx].isNew = true;
-        rummiDraftHand = rummiDraftHand.filter(t => !rummiSelectedIds.has(t.id));
+        rummiPruneEmptyGroups();
+        const pickedHandIds = new Set(picked.fromHand.map(t => t.id));
+        rummiDraftHand = rummiDraftHand.filter(t => !pickedHandIds.has(t.id));
         rummiSelectedIds.clear();
         rummiDraftPts += Math.max(1, ev.points - prevPts);
         document.getElementById('rummi-turn-pts').innerText = `이번 턴 ${rummiDraftPts}점`;
@@ -8840,14 +10145,21 @@
     window.rummiCommitTurn = function() {
         if (!canActOnRummiTurn(rummiLastServerState, myId) || !currentRoomCode) return;
         const myMelded = !!(rummiLastServerState.melded && rummiLastServerState.melded[myId]);
-        const minMeld = rummiLastServerState.minMeld || 30;
+        const minMeld = rummiLastServerState.minMeld || 20;
         if (!myMelded && rummiDraftPts < minMeld) return alert(`최초 등록은 ${minMeld}점 이상이어야 합니다! (현재 ${rummiDraftPts}점)`);
+        const prevHandLen = ((rummiLastServerState.hands && rummiLastServerState.hands[myId]) || []).length;
+        if (rummiDraftHand.length >= prevHandLen) return alert('내 타일을 1장 이상 내려놓아야 턴을 끝낼 수 있어요!');
+        const badGroup = rummiDraftBoard.findIndex(g => !evaluateRummiMeld(g.tiles || []).valid);
+        if (badGroup >= 0) return alert('테이블에 유효하지 않은 조합이 있어요! (3장 미만이거나 규칙에 맞지 않음) 되돌리기로 처음부터 하거나 조합을 맞춰주세요.');
         const cleanBoard = rummiDraftBoard.map(g => ({ tiles: g.tiles }));
         runTransaction(ref(db, `rooms/${currentRoomCode}`), (roomData) => {
             const st = roomData?.rummikubState;
             if (!st || st.winnerId) return undefined;
             const order = st.turnOrder || [];
             if (order[st.turnIdx || 0] !== myId) return undefined;
+            const prevCount = (st.board || []).reduce((n, g) => n + ((g.tiles || []).length), 0) + ((st.hands && st.hands[myId]) || []).length;
+            const nextCount = cleanBoard.reduce((n, g) => n + g.tiles.length, 0) + rummiDraftHand.length;
+            if (prevCount !== nextCount || cleanBoard.some(g => !evaluateRummiMeld(g.tiles || []).valid)) return undefined;
             st.board = cleanBoard;
             st.hands = st.hands || {};
             st.hands[myId] = rummiDraftHand;
@@ -8855,22 +10167,38 @@
             st.melded[myId] = true;
             st.consecutivePasses = 0;
             if (rummiDraftHand.length === 0) {
-                st.winnerId = myId;
                 let maxPen = -1, loser = order[0];
                 order.forEach(pid => {
                     if (pid === myId) return;
                     const pen = calcRummiHandPenalty(st.hands[pid]);
                     if (pen > maxPen) { maxPen = pen; loser = pid; }
                 });
-                st.loserId = loser;
-                roomData.roomLastLoserId = loser;
-                roomData.roomLoserPendingChoice = true;
+                rummiFinishRound(roomData, st, myId, loser);
             } else if (!checkRummiLateMeldEnd(roomData, st, order, myId)) {
                 st.turnIdx = ((st.turnIdx || 0) + 1) % order.length;
                 st.turnSeq = (st.turnSeq || 0) + 1;
             }
             return roomData;
         }, { applyLocally: false }).catch((err) => console.error('rummi commit failed:', err));
+    };
+
+    // 다음 판 시작: 같은 참가자/같은 설정으로 새로 패를 나눠줌 (이미 시작됐으면 무시)
+    window.rummiNextRound = function() {
+        if (!currentRoomCode) return;
+        runTransaction(ref(db, `rooms/${currentRoomCode}`), (roomData) => {
+            const st = roomData?.rummikubState;
+            if (!st || !st.winnerId) return undefined;
+            if ((st.round || 1) >= (st.totalRounds || 1)) return undefined;
+            const order = (st.turnOrder || []).filter((pid) => roomData.players && roomData.players[pid]);
+            if (order.length < 2) return undefined;
+            const next = buildRummikubInitState(order, st.minMeld || 20);
+            next.round = (st.round || 1) + 1;
+            next.totalRounds = st.totalRounds || 1;
+            next.roundLosers = st.roundLosers || [];
+            roomData.rummikubState = next;
+            roomData.rummikubRoundKey = getServerNow();
+            return roomData;
+        }, { applyLocally: false }).catch((err) => console.error('rummi next round failed:', err));
     };
 
     window.rummiDrawPass = function() {
@@ -8914,7 +10242,7 @@
                     }
                 }
             }
-            const minMeld = st.minMeld || 30;
+            const minMeld = st.minMeld || 20;
             if ((!st.melded[botId] && pts >= minMeld) || (st.melded[botId] && found.length > 0)) {
                 st.melded[botId] = true;
                 st.consecutivePasses = 0;
@@ -8924,16 +10252,13 @@
                 return applyRummiDrawPass(roomData, botId);
             }
             if ((st.hands[botId] || []).length === 0) {
-                st.winnerId = botId;
                 let maxPen = -1, loser = order[0];
                 order.forEach(pid => {
                     if (pid === botId) return;
                     const pen = calcRummiHandPenalty(st.hands[pid]);
                     if (pen > maxPen) { maxPen = pen; loser = pid; }
                 });
-                st.loserId = loser;
-                roomData.roomLastLoserId = loser;
-                roomData.roomLoserPendingChoice = true;
+                rummiFinishRound(roomData, st, botId, loser);
             } else if (!checkRummiLateMeldEnd(roomData, st, order, botId)) {
                 st.turnIdx = ((st.turnIdx || 0) + 1) % order.length;
                 st.turnSeq = (st.turnSeq || 0) + 1;
@@ -8942,157 +10267,144 @@
         }, { applyLocally: false });
     }
 
-    /* ==================== ⚾ 종이야구 (술자리 팀전 타순 교대 + 봇 지원) ==================== */
-    const BB_ZONES = ['좌상', '중상', '우상', '좌중', '한가운데', '우중', '좌하', '중하', '우하'];
-    const BB_SWINGS = [
-        { id: 'contact', label: '컨택 스윙' },
-        { id: 'power', label: '풀스윙(장타)' },
-        { id: 'take', label: '기다리기' }
-    ];
-    const BB_PITCHES = [
-        { id: 'fast', label: '직구' },
-        { id: 'curve', label: '커브' },
-        { id: 'slider', label: '슬라이더' },
-        { id: 'ball', label: '유인구(볼)' }
-    ];
-    let bbSelectedZone = 4;
-    let bbSelectedOpt = 'contact';
-    let bbBotKey = null;
-    let bbLastState = null;
+/* ==================== ⚾ 숫자야구 (술래 1명 vs 나머지 협동, 횟수 제한) ==================== */
+    let nbInput = [];
+    let nbInputKey = null;
+    let nbBotKey = null;
+    let nbLastState = null;
+    let nbLastPlayers = null;
+
+    function nbCanInput() {
+        if (!nbLastState || nbLastState.result) return false;
+        return getNbTurnId(nbLastState, nbLastPlayers) === myId;
+    }
 
     function renderBaseballScreen(data, players, playerIds) {
         const st = data.baseballState;
         if (!st) return;
-        bbLastState = st;
-        const { batterId, pitcherId } = getBaseballRoles(st);
-        const maxInn = st.maxInnings || 3;
-        const scoresA = st.scoresA || [];
-        const scoresB = st.scoresB || [];
-        const sumA = scoresA.reduce((a, b) => a + (b || 0), 0);
-        const sumB = scoresB.reduce((a, b) => a + (b || 0), 0);
-        const cols = Array.from({ length: maxInn }, (_, i) => i + 1);
+        nbLastState = st;
+        nbLastPlayers = players;
+        const digits = st.digits || 3;
+        const maxTries = st.maxTries || 10;
+        const guesses = st.guesses || [];
+        const secret = Object.values(st.secret || {});
+        const targetNick = players[st.targetId]?.nickname || '술래';
+        const isTarget = myId === st.targetId;
+        const turnId = st.result ? null : getNbTurnId(st, players);
+        const nickOf = (id) => players[id]?.nickname || '참가자';
 
-        document.getElementById('bb-scoreboard').innerHTML = __epSanitizeHtml(`
-            <thead><tr><th>팀</th>${cols.map(c => `<th>${c}</th>`).join('')}<th class="tot">R</th></tr></thead>
-            <tbody>
-                <tr><td><b>청팀</b></td>${cols.map((_, i) => `<td>${scoresA[i] ?? '-'}</td>`).join('')}<td class="tot">${sumA}</td></tr>
-                <tr><td><b>백팀</b></td>${cols.map((_, i) => `<td>${scoresB[i] ?? '-'}</td>`).join('')}<td class="tot">${sumB}</td></tr>
-            </tbody>`);
+        // 차례가 바뀌면 입력 초기화
+        const inKey = `${data.baseballRoundKey}_${guesses.length}`;
+        if (nbInputKey !== inKey) { nbInputKey = inKey; nbInput = []; }
 
-        document.getElementById('bb-inning-title').innerText = st.winnerTeam ? '🏆 경기 종료' : `${st.inning}회${st.half === 'top' ? '초 (청팀 공격)' : '말 (백팀 공격)'}`;
-        document.getElementById('bb-matchup-text').innerText = `타자: ${players[batterId]?.nickname || '-'}  vs  투수: ${players[pitcherId]?.nickname || '-'}`;
-        const bases = st.bases || [false, false, false];
-        document.getElementById('bb-base-1').classList.toggle('on', !!bases[0]);
-        document.getElementById('bb-base-2').classList.toggle('on', !!bases[1]);
-        document.getElementById('bb-base-3').classList.toggle('on', !!bases[2]);
-        document.getElementById('bb-bso').innerText = `B ${st.balls || 0}  ·  S ${st.strikes || 0}  ·  O ${st.outs || 0}`;
-        document.getElementById('bb-last-play').innerText = st.lastPlay || '';
-        document.getElementById('bb-log-box').innerHTML = __epSanitizeHtml((st.logs || []).slice(0, 10).map(l => `<div style="padding:2px 0;">${escapeHtml(l)}</div>`).join(''));
+        document.getElementById('nb-role-box').innerHTML = __epSanitizeHtml(isTarget
+            ? `🎯 당신이 <b>술래</b>예요!<br>숨은 숫자: <b style="font-size:22px; letter-spacing:6px;">${secret.join('')}</b><br><span style="font-size:12px; color:#8E9AA8;">들키지 않게 표정 관리하세요 😏</span>`
+            : `🎯 술래: <b>${escapeHtml(targetNick)}</b><br><span style="font-size:13px;">${digits}자리 숫자를 맞혀서 술래를 잡으세요!</span>`);
+        document.getElementById('nb-info').innerHTML = __epSanitizeHtml(
+            `🔢 ${digits}자리 · 남은 기회 <b>${Math.max(0, maxTries - guesses.length)}/${maxTries}</b>`
+            + (turnId ? ` · 차례: <b>${escapeHtml(nickOf(turnId))}</b>` : ''));
 
-        const resBox = document.getElementById('bb-result-box');
-        const ctrl = document.getElementById('bb-control-area');
-        if (st.winnerTeam) {
-            const loseTeamLabel = st.winnerTeam === 'A' ? '백팀' : (st.winnerTeam === 'B' ? '청팀' : '무승부(양팀 원샷!)');
-            const loserNick = players[st.loserId]?.nickname || '';
+        // 기록 (최신이 위)
+        document.getElementById('nb-log-box').innerHTML = __epSanitizeHtml(guesses.length
+            ? guesses.map((x, i) => `<div class="nb-log-row"><span>${i + 1}. ${escapeHtml(nickOf(x.by))} <b>${Object.values(x.g).join(' ')}</b></span><span class="nb-score">${x.s}S ${x.b}B${st.showOut === false ? '' : ` ${x.o}O`}</span></div>`).reverse().join('')
+            : '<div style="color:#8E9AA8;">아직 추리 기록이 없어요</div>');
+
+        const resBox = document.getElementById('nb-result-box');
+        const inputArea = document.getElementById('nb-input-area');
+        if (st.result) {
+            inputArea.style.display = 'none';
             resBox.style.display = 'block';
-            resBox.innerHTML = __epSanitizeHtml(`🍺 벌칙 팀: <b>${escapeHtml(loseTeamLabel)}</b>${loserNick ? ` (대표: ${escapeHtml(loserNick)})` : ''}`);
-            ctrl.style.display = 'none';
-            triggerExplosionEffect({
-                key: `baseball_${data.baseballRoundKey}`,
-                title: '⚾ 경기 종료!',
-                message: `${loseTeamLabel} 벌칙 당첨!`
-            });
+            const answer = `<b>${secret.join('')}</b>`;
+            if (st.result === 'caught') {
+                resBox.innerHTML = __epSanitizeHtml(`🎉 ${guesses.length}번 만에 정답! 숫자는 ${answer}<br>🍺 술래 <b>${escapeHtml(targetNick)}</b>님이 마셔요!`);
+                triggerExplosionEffect({ key: `baseball_${data.baseballRoundKey}`, title: '⚾ 술래 검거!', message: `${targetNick}님 벌칙 당첨!` });
+            } else {
+                resBox.innerHTML = __epSanitizeHtml(`😈 ${maxTries}번 안에 못 맞혔어요! 숫자는 ${answer}<br>🍺 술래 <b>${escapeHtml(targetNick)}</b>님 빼고 전원이 마셔요!`);
+                triggerExplosionEffect({ key: `baseball_${data.baseballRoundKey}`, title: '⚾ 술래 탈출!', message: `${targetNick}님 빼고 전원 벌칙!` });
+            }
             return;
         }
         resBox.style.display = 'none';
-        ctrl.style.display = 'block';
+        inputArea.style.display = 'block';
 
-        const pending = st.pending || {};
-        const myRole = (myId === batterId) ? 'batter' : ((myId === pitcherId) ? 'pitcher' : 'spectator');
-        const alreadySubmitted = myRole !== 'spectator' && !!pending[myRole];
+        const myTurn = turnId === myId;
+        const guide = document.getElementById('nb-guide');
+        if (isTarget) guide.innerText = '😏 술래는 구경만! 다른 사람들이 추리 중이에요';
+        else if (myTurn) guide.innerText = `🙋 내 차례! 서로 다른 숫자 ${digits}개를 입력하세요`;
+        else guide.innerText = `⏳ ${nickOf(turnId)}님 차례예요`;
+        drawNbInput();
 
-        const guide = document.getElementById('bb-role-guide');
-        const submitBtn = document.getElementById('btn-bb-submit');
-        if (myRole === 'spectator') {
-            guide.innerText = '👀 관전 중 — 현재 타석 결과를 지켜보세요!';
-            document.getElementById('bb-zone-grid').innerHTML = '';
-            document.getElementById('bb-opt-row').innerHTML = '';
-            submitBtn.style.display = 'none';
-        } else {
-            submitBtn.style.display = 'block';
-            submitBtn.disabled = alreadySubmitted;
-            submitBtn.innerText = alreadySubmitted ? '상대방 선택 대기 중...' : (myRole === 'batter' ? '배트 스윙 결정!' : '투구 결정!');
-            guide.innerText = myRole === 'batter' ? '🎯 내 타석! 노릴 코스와 스윙을 고르세요' : '⚾ 내 투구! 던질 코스와 구종을 고르세요';
-            const opts = myRole === 'batter' ? BB_SWINGS : BB_PITCHES;
-            if (!opts.some(o => o.id === bbSelectedOpt)) bbSelectedOpt = opts[0].id;
-            drawBbControls(opts, alreadySubmitted);
-        }
-
-        // 호스트가 봇 선택 자동 입력 + 양측 입력 완료 시 판정
-        if (isHost) {
-            const key = `${data.baseballRoundKey}_${st.seq || 0}`;
-            if (bbBotKey !== key) {
-                const needBotBat = players[batterId]?.isBot && !pending.batter;
-                const needBotPit = players[pitcherId]?.isBot && !pending.pitcher;
-                if (needBotBat || needBotPit) {
-                    bbBotKey = key;
-                    setTimeout(() => {
-                        if (needBotBat) submitBaseballChoiceFor('batter', Math.floor(Math.random() * 9), BB_SWINGS[Math.floor(Math.random() * BB_SWINGS.length)].id, data.baseballRoundKey, st.seq || 0);
-                        if (needBotPit) submitBaseballChoiceFor('pitcher', Math.floor(Math.random() * 9), BB_PITCHES[Math.floor(Math.random() * BB_PITCHES.length)].id, data.baseballRoundKey, st.seq || 0);
-                    }, 850);
-                }
-            }
+        // 호스트가 봇 차례를 대신 진행
+        if (isHost && turnId && players[turnId]?.isBot && nbBotKey !== inKey) {
+            nbBotKey = inKey;
+            const len = guesses.length;
+            setTimeout(() => submitNumberBaseballFor(turnId, nbBotGuess(st), len, data.baseballRoundKey), 1200);
         }
     }
 
-    function drawBbControls(opts, disabled) {
-        document.getElementById('bb-zone-grid').innerHTML = __epSanitizeHtml(BB_ZONES.map((z, i) => `
-            <button type="button" class="bb-zone-btn ${bbSelectedZone === i ? 'selected' : ''}" ${disabled ? 'disabled' : ''} data-ep-onclick-fn="bbPickZone" data-ep-onclick-args="${__epEscapeAttr(JSON.stringify([i]))}">${z}</button>
-        `).join(''));
-        document.getElementById('bb-opt-row').innerHTML = __epSanitizeHtml(opts.map(o => `
-            <button type="button" class="bb-opt-btn ${bbSelectedOpt === o.id ? 'selected' : ''}" ${disabled ? 'disabled' : ''} data-ep-onclick-fn="bbPickOpt" data-ep-onclick-args="${__epEscapeAttr(JSON.stringify([String(o.id)]))}">${o.label}</button>
-        `).join(''));
+    function drawNbInput() {
+        const st = nbLastState;
+        if (!st) return;
+        const digits = st.digits || 3;
+        const can = nbCanInput();
+        document.getElementById('nb-slots').innerHTML = __epSanitizeHtml(
+            Array.from({ length: digits }, (_, i) => `<div class="nb-slot">${nbInput[i] ?? '·'}</div>`).join(''));
+        document.querySelectorAll('#nb-pad button[data-d]').forEach((btn) => {
+            btn.disabled = !can || nbInput.includes(Number(btn.dataset.d)) || nbInput.length >= digits;
+        });
+        document.getElementById('btn-nb-clear').disabled = !can || nbInput.length === 0;
+        document.getElementById('btn-nb-submit').disabled = !can || nbInput.length !== digits;
     }
 
-    window.bbPickZone = function(i) {
-        bbSelectedZone = i;
-        if (!bbLastState) return;
-        const { batterId } = getBaseballRoles(bbLastState);
-        drawBbControls(myId === batterId ? BB_SWINGS : BB_PITCHES, false);
+    window.nbPress = function(d) {
+        if (!nbCanInput()) return;
+        const digits = nbLastState.digits || 3;
+        if (d === 'back') nbInput.pop();
+        else if (!nbInput.includes(d) && nbInput.length < digits) nbInput.push(d);
+        drawNbInput();
     };
 
-    window.bbPickOpt = function(id) {
-        bbSelectedOpt = id;
-        if (!bbLastState) return;
-        const { batterId } = getBaseballRoles(bbLastState);
-        drawBbControls(myId === batterId ? BB_SWINGS : BB_PITCHES, false);
+    window.submitNumberBaseball = function() {
+        if (!nbCanInput()) return;
+        const digits = nbLastState.digits || 3;
+        if (nbInput.length !== digits) return;
+        const len = (nbLastState.guesses || []).length;
+        submitNumberBaseballFor(myId, nbInput.slice(), len, null);
+        nbInput = [];
+        drawNbInput();
     };
 
-    window.submitBaseballOnline = function() {
-        if (!bbLastState) return;
-        const { batterId, pitcherId } = getBaseballRoles(bbLastState);
-        const role = myId === batterId ? 'batter' : (myId === pitcherId ? 'pitcher' : null);
-        if (!role) return;
-        submitBaseballChoiceFor(role, bbSelectedZone, bbSelectedOpt, null, bbLastState.seq || 0);
-    };
-
-    function submitBaseballChoiceFor(role, zone, option, expectedRoundKey, expectedSeq) {
+    // 한 번의 추리를 기록하고 판정 (정답이면 술래 패배, 기회 소진이면 마지막 추리자에게 선택권)
+    function submitNumberBaseballFor(guesserId, guess, expectedLen, expectedRoundKey) {
         if (!currentRoomCode) return;
         runTransaction(ref(db, `rooms/${currentRoomCode}`), (roomData) => {
             if (!roomData || roomData.selectedGame !== 'baseball') return undefined;
             if (expectedRoundKey && roomData.baseballRoundKey !== expectedRoundKey) return undefined;
             const st = roomData.baseballState;
-            if (!st || st.winnerTeam || (st.seq || 0) !== expectedSeq) return undefined;
-            st.pending = st.pending || {};
-            if (st.pending[role]) return undefined;
-            st.pending[role] = { zone, option };
-
-            if (st.pending.batter && st.pending.pitcher) {
-                resolveBaseballPitch(roomData, st);
+            if (!st || st.result) return undefined;
+            const guesses = st.guesses || [];
+            if (guesses.length !== expectedLen) return undefined;
+            if (getNbTurnId(st, roomData.players) !== guesserId) return undefined;
+            const g = (guess || []).map(Number);
+            if (g.length !== st.digits || g.some((d) => !(d >= 0 && d <= 9)) || new Set(g).size !== g.length) return undefined;
+            const sc = nbScore(Object.values(st.secret), g);
+            guesses.push({ by: guesserId, g, s: sc.s, b: sc.b, o: sc.o });
+            st.guesses = guesses;
+            if (sc.s === st.digits) {
+                st.result = 'caught';
+                st.loserId = st.targetId;
+            } else if (guesses.length >= st.maxTries) {
+                st.result = 'escaped';
+                st.loserId = guesserId;
+            }
+            if (st.result) {
+                roomData.roomLastLoserId = st.loserId;
+                roomData.roomLoserPendingChoice = true;
             }
             return roomData;
-        }, { applyLocally: false }).catch((err) => console.error('baseball submit failed:', err));
+        }, { applyLocally: false }).catch((err) => console.error('number baseball submit failed:', err));
     }
+
 </script>
 
 <!-- ===== 소스 접근 방지용 (완전 차단은 아니고 일반 사용자의 접근을 어렵게 만드는 수준) ===== -->

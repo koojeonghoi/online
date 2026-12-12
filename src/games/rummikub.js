@@ -90,7 +90,7 @@ export function buildRummikubInitState(pIds, minMeld, rng = Math.random) {
     turnIdx: 0,
     turnSeq: 0,
     consecutivePasses: 0,
-    minMeld: minMeld || 30,
+    minMeld: minMeld || 20,
     winnerId: null,
     loserId: null
   };
@@ -106,16 +106,24 @@ export function canActOnRummiTurn(st, myId) {
   return order[st.turnIdx || 0] === myId;
 }
 
+// 한 판 종료 처리: 마지막 판일 때만 대기실 선택권(roomLastLoserId)을 패자에게 부여
+export function rummiFinishRound(roomData, st, winnerId, loserId, reason) {
+  st.winnerId = winnerId;
+  st.loserId = loserId;
+  if (reason) st.endReason = reason;
+  st.roundLosers = [...(st.roundLosers || []), loserId];
+  if ((st.round || 1) >= (st.totalRounds || 1)) {
+    roomData.roomLastLoserId = loserId;
+    roomData.roomLoserPendingChoice = true;
+  }
+}
+
 export function checkRummiLateMeldEnd(roomData, st, order, triggerId) {
   if (st.winnerId) return false;
   if (!order || order.length < 2) return false;
   const unmelded = order.filter((pid) => !(st.melded && st.melded[pid]));
   if (unmelded.length !== 1) return false;
-  st.winnerId = triggerId;
-  st.loserId = unmelded[0];
-  st.endReason = 'lateMeld';
-  roomData.roomLastLoserId = unmelded[0];
-  roomData.roomLoserPendingChoice = true;
+  rummiFinishRound(roomData, st, triggerId, unmelded[0], 'lateMeld');
   return true;
 }
 
@@ -150,11 +158,7 @@ export function applyRummiDrawPass(roomData, actorId) {
           loser = pid;
         }
       });
-      st.winnerId = winner;
-      st.loserId = loser;
-      st.endReason = 'deckEmpty';
-      roomData.roomLastLoserId = loser;
-      roomData.roomLoserPendingChoice = true;
+      rummiFinishRound(roomData, st, winner, loser, 'deckEmpty');
       st.turnSeq = (st.turnSeq || 0) + 1;
       return roomData;
     }

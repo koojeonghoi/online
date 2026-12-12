@@ -12,7 +12,7 @@ describe('Phase 3 index.html game logic and cleanup integration', () => {
     expect(templateHtml).toMatch(/from\s+['"]\.\/src\/games\/rummikub\.js['"]/);
     expect(templateHtml).toMatch(/from\s+['"]\.\/src\/games\/bingo\.js['"]/);
     expect(templateHtml).toMatch(/from\s+['"]\.\/src\/utils\/random\.js['"]/);
-    expect(html).toContain('function resolveBaseballPitch(');
+    expect(html).toContain('function nbScore(');
     expect(html).toContain('function applyRummiDrawPass(');
     expect(html).toContain('function applyBingoCall(');
   });
