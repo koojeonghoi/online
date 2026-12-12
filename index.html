@@ -605,23 +605,36 @@
         .rule-choices .rule-cell { padding: 10px 0; font-size: 22px; }
         .rule-choices.emoji .idiom-choice-btn { font-size: 26px; }
         .rule-wait { background: #1a1a1e; border: 1px dashed #3A3A42; border-radius: 12px; padding: 26px 10px; font-size: 18px; font-weight: 800; color: #8E9AA8; margin-bottom: 12px; }
-        .flag-stage { display: flex; justify-content: center; gap: 56px; height: 110px; margin: 8px 0 10px; }
-        .flag-pole { position: relative; width: 6px; height: 100px; background: #8E9AA8; border-radius: 3px; }
-        .flag-cloth { position: absolute; left: 6px; top: 0; width: 52px; height: 34px; border-radius: 3px; transition: transform 0.18s ease-out; }
-        .flag-pole.blue .flag-cloth { background: #2979FF; }
-        .flag-pole.white .flag-cloth { background: #F5F5F5; }
-        .flag-pole.down .flag-cloth { transform: translateY(62px); }
-        .flag-cmd { font-size: 30px; font-weight: 900; text-align: center; min-height: 46px; margin: 4px 0; }
+        .flag-stage { display: flex; justify-content: center; margin: 4px 0 6px; background: radial-gradient(ellipse at 50% 100%, #24304a 0%, #17171b 70%); border: 1px solid #2D2D34; border-radius: 16px; padding: 6px 0 0; overflow: hidden; }
+        .flag-ref { width: 100%; max-width: 340px; height: auto; display: block; }
+        .flag-ref .ref-arm { transition: transform 0.2s cubic-bezier(.3,1.5,.5,1); }
+        .flag-ref .ref-arm.up { transform: rotate(65deg); }
+        .flag-ref .ref-arm.down { transform: rotate(-65deg); }
+        .flag-ref .flag-cloth-svg { transform-box: fill-box; transform-origin: 50% 0%; animation: flagWave 0.9s ease-in-out infinite alternate; }
+        .flag-ref #flag-arm-r .flag-cloth-svg { animation-delay: -0.45s; }
+        @keyframes flagWave { from { transform: skewX(5deg) scaleY(1); } to { transform: skewX(-5deg) scaleY(0.92); } }
+        .flag-ref .ref-body { transition: transform 0.2s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
+        .flag-ref.go .ref-body { transform: translateY(-3px); }
+        .flag-cmd { font-size: 28px; font-weight: 900; text-align: center; min-height: 42px; margin: 4px 0; }
         .flag-cmd.blue { color: #5C9DFF; }
         .flag-cmd.white { color: #FFFFFF; }
         .flag-cmd.wait { color: #8E9AA8; }
+        .flag-cmd.go { color: var(--accent-color); animation: flagGoPop 0.25s ease-out; }
+        @keyframes flagGoPop { from { transform: scale(1.35); } to { transform: scale(1); } }
         .flag-sub { font-size: 13px; color: #8E9AA8; font-weight: 700; min-height: 18px; margin-bottom: 12px; }
         .flag-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-        .flag-btn { padding: 20px 6px; font-size: 17px; font-weight: 800; background-color: #252529; color: #fff; border: 2px solid #3A3A42; border-radius: 12px; cursor: pointer; margin: 0; }
-        .flag-btn.blue { border-color: #2979FF; }
-        .flag-btn.white { border-color: #EAEAEA; }
+        .flag-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 6px; font-size: 16px; font-weight: 800; background-color: #252529; color: #fff; border: 2px solid #3A3A42; border-radius: 14px; cursor: pointer; margin: 0; transition: transform 0.08s; }
+        .flag-btn:active:not(:disabled) { transform: scale(0.95); }
+        .flag-btn .fb-ico { width: 40px; height: 40px; flex: 0 0 auto; }
+        .flag-btn .fb-arrow { font-size: 22px; line-height: 1; }
+        .flag-btn.blue { border-color: #2979FF; background: linear-gradient(180deg, #1d2a45, #202024); }
+        .flag-btn.blue .fb-ico { color: #2F7BFF; }
+        .flag-btn.white { border-color: #EAEAEA; background: linear-gradient(180deg, #34343a, #222226); }
+        .flag-btn.white .fb-ico { color: #F7F8FA; }
         .flag-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-        .flag-btn.right { background-color: var(--success-bg); border-color: var(--success-color); color: var(--success-color); opacity: 1; }
+        .flag-btn.picked { opacity: 1; box-shadow: 0 0 0 3px rgba(255,255,255,0.35) inset; }
+        .flag-btn.right { background: var(--success-bg); border-color: var(--success-color); color: var(--success-color); opacity: 1; }
+        .flag-btn.wrong { background: rgba(255,82,82,0.15); border-color: var(--danger-color); color: var(--danger-color); opacity: 1; }
         .vanish-row { display: flex; justify-content: center; gap: 8px; margin: 10px 0 14px; min-height: 52px; }
         .vanish-slot { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; font-size: 30px; background: #1a1a1e; border: 2px solid #3A3A42; border-radius: 12px; box-sizing: border-box; }
         .vanish-slot.hole { border-style: dashed; border-color: var(--accent-color); }
@@ -1545,16 +1558,68 @@
     <div id="game-flag-screen" class="screen">
         <h2>🚩 청기백기 <span id="flag-progress" style="font-size:14px; color:#8E9AA8;"></span></h2>
         <div class="flag-stage">
-            <div id="flag-pole-blue" class="flag-pole blue down"><div class="flag-cloth"></div></div>
-            <div id="flag-pole-white" class="flag-pole white down"><div class="flag-cloth"></div></div>
+            <svg id="flag-ref" class="flag-ref" viewBox="0 0 320 240" aria-label="깃발 진행자">
+                <defs>
+                    <linearGradient id="fgBlueGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#4C9BFF"/><stop offset="0.55" stop-color="#1E6BFF"/><stop offset="1" stop-color="#0F47C2"/>
+                    </linearGradient>
+                    <linearGradient id="fgWhiteGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#F1F3F7"/><stop offset="1" stop-color="#C9D0DB"/>
+                    </linearGradient>
+                    <symbol id="fg-mini" viewBox="0 0 40 40">
+                        <line x1="9" y1="37" x2="9" y2="5" stroke="#C8A165" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="9" cy="4" r="2.6" fill="#FFD54F"/>
+                        <path d="M10 6 C17 2 24 10 35 6 L35 22 C24 26 17 18 10 22 Z" fill="currentColor" stroke="rgba(0,0,0,0.35)" stroke-width="1"/>
+                    </symbol>
+                    <g id="fg-arm-art">
+                        <line x1="-40" y1="0" x2="-112" y2="0" stroke="#8A5A28" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="-40" y1="-0.8" x2="-112" y2="-0.8" stroke="#E2B77A" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="-115" cy="0" r="5" fill="#FFD54F" stroke="#C99A06" stroke-width="1.5"/>
+                        <line x1="0" y1="0" x2="-18" y2="0" stroke="#FFB627" stroke-width="15" stroke-linecap="round"/>
+                        <line x1="-16" y1="0" x2="-40" y2="0" stroke="#FFD7B5" stroke-width="10" stroke-linecap="round"/>
+                        <circle cx="-43" cy="0" r="7.5" fill="#FFCBA0"/>
+                    </g>
+                </defs>
+                <ellipse cx="160" cy="226" rx="62" ry="8" fill="rgba(0,0,0,0.35)"/>
+                <g class="ref-body">
+                    <rect x="143" y="170" width="14" height="46" rx="5" fill="#2B3A55"/>
+                    <rect x="163" y="170" width="14" height="46" rx="5" fill="#2B3A55"/>
+                    <ellipse cx="148" cy="218" rx="10" ry="5" fill="#222"/>
+                    <ellipse cx="172" cy="218" rx="10" ry="5" fill="#222"/>
+                    <path d="M134 118 Q134 108 146 108 L174 108 Q186 108 186 118 L182 178 L138 178 Z" fill="#FFB627"/>
+                    <path d="M150 108 L160 122 L170 108 Z" fill="#FFFFFF"/>
+                    <rect x="138" y="166" width="44" height="7" fill="#E08E00"/>
+                    <rect x="155" y="96" width="10" height="14" fill="#FFCBA0"/>
+                    <circle cx="160" cy="80" r="24" fill="#FFD7B5"/>
+                    <path d="M136 78 Q138 54 160 54 Q182 54 184 78 Q176 66 160 66 Q144 66 136 78 Z" fill="#3A2A1E"/>
+                    <rect x="136" y="66" width="48" height="6" rx="3" fill="#E53935"/>
+                    <circle cx="151" cy="82" r="2.8" fill="#2B2B2B"/>
+                    <circle cx="169" cy="82" r="2.8" fill="#2B2B2B"/>
+                    <circle cx="146" cy="90" r="3.5" fill="#FF9E9E" opacity="0.6"/>
+                    <circle cx="174" cy="90" r="3.5" fill="#FF9E9E" opacity="0.6"/>
+                    <path d="M153 92 Q160 98 167 92" stroke="#8A4B2E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(140,118)">
+                    <g id="flag-arm-l" class="ref-arm">
+                        <path id="flag-cloth-l" class="flag-cloth-svg" d="M-64 2 L-111 2 L-111 38 C-99 44 -88 31 -77 37 C-72 40 -68 39 -64 37 Z" fill="url(#fgBlueGrad)" stroke="rgba(0,0,0,0.35)" stroke-width="1.2"/>
+                        <use href="#fg-arm-art"/>
+                    </g>
+                </g>
+                <g transform="translate(180,118) scale(-1,1)">
+                    <g id="flag-arm-r" class="ref-arm">
+                        <path id="flag-cloth-r" class="flag-cloth-svg" d="M-64 2 L-111 2 L-111 38 C-99 44 -88 31 -77 37 C-72 40 -68 39 -64 37 Z" fill="url(#fgWhiteGrad)" stroke="rgba(0,0,0,0.35)" stroke-width="1.2"/>
+                        <use href="#fg-arm-art"/>
+                    </g>
+                </g>
+            </svg>
         </div>
         <div id="flag-cmd" class="flag-cmd wait">⏳ 준비...</div>
         <div id="flag-sub" class="flag-sub"></div>
         <div id="flag-btns" class="flag-btns">
-            <button type="button" class="flag-btn blue" data-action="0" onclick="window.pressFlagAction(0)">🔵 청기 올려</button>
-            <button type="button" class="flag-btn blue" data-action="1" onclick="window.pressFlagAction(1)">🔵 청기 내려</button>
-            <button type="button" class="flag-btn white" data-action="2" onclick="window.pressFlagAction(2)">⚪ 백기 올려</button>
-            <button type="button" class="flag-btn white" data-action="3" onclick="window.pressFlagAction(3)">⚪ 백기 내려</button>
+            <button type="button" class="flag-btn blue" data-action="0" onclick="window.pressFlagAction(0)" aria-label="청기 올려"><svg class="fb-ico"><use href="#fg-mini"/></svg><span class="fb-arrow">▲</span><span>올려</span></button>
+            <button type="button" class="flag-btn white" data-action="2" onclick="window.pressFlagAction(2)" aria-label="백기 올려"><svg class="fb-ico"><use href="#fg-mini"/></svg><span class="fb-arrow">▲</span><span>올려</span></button>
+            <button type="button" class="flag-btn blue" data-action="1" onclick="window.pressFlagAction(1)" aria-label="청기 내려"><svg class="fb-ico"><use href="#fg-mini"/></svg><span class="fb-arrow">▼</span><span>내려</span></button>
+            <button type="button" class="flag-btn white" data-action="3" onclick="window.pressFlagAction(3)" aria-label="백기 내려"><svg class="fb-ico"><use href="#fg-mini"/></svg><span class="fb-arrow">▼</span><span>내려</span></button>
         </div>
         <div id="flag-explosion-box" class="role-box liar" style="display: none; font-size: 17px; margin-bottom: 12px;"></div>
         <div class="score-board" style="margin-bottom: 15px;">
@@ -10096,7 +10161,8 @@
     }
 
     // ---------------------------------------------------------------
-    // 🚩 청기백기: 5번의 명령에 빠르게 맞는 버튼을 누르면 빠른 순서대로 점수, 합계 최저점이 패배
+    // 🚩 청기백기: 진행자가 깃발을 올리거나 내리면(글자 없이 그림으로만) 보고 맞는 버튼을 빠르게 누름.
+    //    판마다 청기/백기를 드는 손이 바뀔 수 있음. 빠른 순서대로 점수, 5판 합계 최저점이 패배
     // ---------------------------------------------------------------
     const FLAG_ROUNDS = 5;
     const FLAG_TIMEOUT_MS = 4000;
@@ -10116,18 +10182,40 @@
     const flagScheduled = new Set();
     const flagBotHandled = new Set();
 
-    function flagSetFlags(blueUp, whiteUp) {
-        const b = document.getElementById('flag-pole-blue');
-        const w = document.getElementById('flag-pole-white');
-        if (b) b.classList.toggle('down', !blueUp);
-        if (w) w.classList.toggle('down', !whiteUp);
+    let flagMyPick = null;
+
+    // 판마다 진행자가 청기/백기를 어느 손에 들지 바뀜 (모든 참가자에게 동일하게 결정됨)
+    function flagIsSwapped(data, idx) {
+        const k = Math.floor((Number(data.flagRoundKey) || 0) / 7);
+        return ((k + idx * 3 + idx * idx) % 2) === 1;
+    }
+
+    // 진행자 포즈: blueState/whiteState = 'up' | 'down' | null(중립)
+    function flagRefPose(blueState, whiteState, swapped) {
+        const armL = document.getElementById('flag-arm-l');
+        const armR = document.getElementById('flag-arm-r');
+        const clothL = document.getElementById('flag-cloth-l');
+        const clothR = document.getElementById('flag-cloth-r');
+        if (!armL || !armR) return;
+        const lState = swapped ? whiteState : blueState;
+        const rState = swapped ? blueState : whiteState;
+        [[armL, lState], [armR, rState]].forEach(([arm, st]) => {
+            arm.classList.toggle('up', st === 'up');
+            arm.classList.toggle('down', st === 'down');
+        });
+        const lFill = swapped ? 'url(#fgWhiteGrad)' : 'url(#fgBlueGrad)';
+        const rFill = swapped ? 'url(#fgBlueGrad)' : 'url(#fgWhiteGrad)';
+        if (clothL && clothL.getAttribute('fill') !== lFill) clothL.setAttribute('fill', lFill);
+        if (clothR && clothR.getAttribute('fill') !== rFill) clothR.setAttribute('fill', rFill);
+        const ref = document.getElementById('flag-ref');
+        if (ref) ref.classList.toggle('go', !!(blueState || whiteState));
     }
 
     function flagStopLocal() {
         if (flagTick) { clearInterval(flagTick); flagTick = null; }
         flagTimers.forEach((t) => clearTimeout(t));
         flagTimers = [];
-        flagSeenKey = null; flagLastArgs = null; flagMyKey = null; flagHostCheckKey = null;
+        flagSeenKey = null; flagLastArgs = null; flagMyKey = null; flagMyPick = null; flagHostCheckKey = null;
     }
 
     function finalizeFlagRound(room) {
@@ -10220,13 +10308,7 @@
         const running = getServerNow() >= (data.flagStartAt || 0) && !data.flagRoundDone && !data.flagLoserId;
         if (!running || flagMyKey === key) return;
         flagMyKey = key;
-        const act = FLAG_ACTIONS[action];
-        if (act) {
-            const blue = document.getElementById('flag-pole-blue');
-            const white = document.getElementById('flag-pole-white');
-            if (act.flag === 'blue' && blue) blue.classList.toggle('down', !act.up);
-            if (act.flag === 'white' && white) white.classList.toggle('down', !act.up);
-        }
+        flagMyPick = action;
         if (navigator.vibrate) navigator.vibrate(30);
         applyFlagPhaseUI();
         commitFlagAnswer(myId, data.flagRoundKey, idx, action);
@@ -10246,16 +10328,24 @@
         const running = !waiting && !data.flagRoundDone && !over;
         const cmdEl = document.getElementById('flag-cmd');
         const subEl = document.getElementById('flag-sub');
+        const swapped = flagIsSwapped(data, idx);
         if (waiting) {
+            flagRefPose(null, null, swapped);
             cmdEl.className = 'flag-cmd wait';
             cmdEl.textContent = idx === 0 ? `⏳ ${Math.ceil(remain / 1000)}` : '⏳ 준비...';
-            subEl.textContent = '곧 명령이 나와요! 손가락 준비 ✋';
+            subEl.textContent = '👀 진행자의 깃발을 잘 보세요! (손이 바뀔 수도 있어요)';
         } else {
-            cmdEl.className = 'flag-cmd ' + act.color;
-            cmdEl.textContent = `${act.color === 'blue' ? '🔵' : '⚪'} ${act.label}!`;
+            flagRefPose(act.flag === 'blue' ? (act.up ? 'up' : 'down') : null,
+                act.flag === 'white' ? (act.up ? 'up' : 'down') : null, swapped);
             if (running) {
-                subEl.textContent = flagMyKey === key ? '✔ 입력 완료! 다른 사람을 기다리는 중...' : '빨리 눌러요! 틀리면 0점!';
+                if (!cmdEl.classList.contains('go')) {
+                    cmdEl.className = 'flag-cmd go';
+                    cmdEl.textContent = '❗ 지금!';
+                }
+                subEl.textContent = flagMyKey === key ? '✔ 입력 완료! 다른 사람을 기다리는 중...' : '움직인 깃발을 보고 똑같이 눌러요! 틀리면 0점!';
             } else {
+                cmdEl.className = 'flag-cmd ' + act.color;
+                cmdEl.textContent = `정답: ${act.color === 'blue' ? '🔵' : '⚪'} ${act.label}`;
                 const last = data.flagLastPts || {};
                 const best = Object.keys(last).filter((id) => last[id].ok).sort((a, b) => last[b].pts - last[a].pts)[0];
                 subEl.textContent = best ? `🏁 이번 판 1등: ${players[best]?.nickname || '참가자'}` : '😵 아무도 못 맞혔어요!';
@@ -10263,8 +10353,12 @@
         }
         document.querySelectorAll('#flag-btns button').forEach((btn) => {
             const a = Number(btn.dataset.action);
+            const revealed = data.flagRoundDone || over;
+            const mine = flagMyKey === key && flagMyPick === a;
             btn.disabled = !running || flagMyKey === key;
-            btn.classList.toggle('right', (data.flagRoundDone || over) && a === seq[idx]);
+            btn.classList.toggle('picked', mine && !revealed);
+            btn.classList.toggle('right', revealed && a === seq[idx]);
+            btn.classList.toggle('wrong', revealed && mine && a !== seq[idx]);
         });
     }
 
@@ -10277,7 +10371,8 @@
         if (flagSeenKey !== key) {
             flagSeenKey = key;
             flagMyKey = null;
-            flagSetFlags(false, false);
+            flagMyPick = null;
+            flagRefPose(null, null, flagIsSwapped(data, idx));
             hideBoomOverlay();
             document.getElementById('flag-progress').textContent = `${idx + 1} / ${FLAG_ROUNDS} 판`;
         }
