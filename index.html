@@ -250,6 +250,26 @@
             100% { transform: scale(1) rotate(0deg); }
         }
 
+        .rpsd-die {
+            width: 110px; height: 110px; margin: 14px auto;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 62px; line-height: 1;
+            background: linear-gradient(150deg, #ffffff 0%, #dfe3ea 100%);
+            border-radius: 24px;
+            box-shadow: 0 10px 22px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(0,0,0,0.10), inset 0 3px 5px rgba(255,255,255,0.95);
+        }
+        .rpsd-die.spinning { animation: diceSpinCube 0.16s linear infinite; box-shadow: 0 4px 14px rgba(255,210,92,0.5), inset 0 -4px 8px rgba(0,0,0,0.10); }
+        .rpsd-die.landed { animation: diceLandCube 0.45s cubic-bezier(.34,1.56,.64,1); }
+        .rpsd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 10px 0; }
+        .rpsd-card { background: #1a1a1e; border: 2px solid #3A3A42; border-radius: 12px; padding: 10px 4px; text-align: center; }
+        .rpsd-card.done { border-color: var(--success-color); }
+        .rpsd-card.safe { border-color: var(--success-color); background: rgba(76, 175, 80, 0.15); }
+        .rpsd-card.loser { border-color: var(--danger-color); background: rgba(239, 68, 68, 0.22); }
+        .rpsd-card.me { box-shadow: 0 0 0 2px var(--accent-color); }
+        .rpsd-emoji { font-size: 34px; line-height: 1.2; }
+        .rpsd-name { font-size: 12px; color: #cfd3da; word-break: break-all; margin-top: 4px; }
+        .rpsd-tag { font-size: 12px; font-weight: 700; margin-top: 2px; }
+
         #explosion-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; overflow: hidden; border-radius: 16px; }
         .particle { position: absolute; width: 10px; height: 10px; background-color: var(--danger-color); border-radius: 50%; opacity: 0; }
 
@@ -806,6 +826,7 @@
             <button class="tab-btn" id="tab-rule" onclick="selectGameMode('rule')">🧩 규칙찾기</button>
             <button class="tab-btn" id="tab-flag" onclick="selectGameMode('flag')">🚩 청기백기</button>
             <button class="tab-btn" id="tab-vanish" onclick="selectGameMode('vanish')">🕵️ 사라진 그림</button>
+            <button class="tab-btn" id="tab-rpsdice" onclick="selectGameMode('rpsdice')">🎲✌️ 가위바위보 주사위</button>
         </div>
         <h3 ontouchstart="startOnlineCheatPress()" ontouchend="cancelOnlineCheatPress()" onmousedown="startOnlineCheatPress()" onmouseup="cancelOnlineCheatPress()" onmouseleave="cancelOnlineCheatPress()">참여자 목록 (<span id="player-count">0</span>명)</h3>
         <div id="onlineCheatPanel" style="display:none; margin:0 0 12px; padding:12px; border-radius:10px; background:#151518; border:1px dashed #3A3A42; text-align:left;">
@@ -1170,6 +1191,23 @@
             <div id="dice-score-list">대기 중...</div>
         </div>
         <button id="btn-back-lobby-dice" class="secondary btn-back-lobby" style="margin-top: 15px;">대기실로 돌아가기</button>
+    </div>
+
+    <!-- 🎲✌️ 가위바위보 주사위 스크린 -->
+    <div id="game-rpsdice-screen" class="screen">
+        <h2>🎲✌️ 가위바위보 주사위</h2>
+        <div class="quiz-container" style="border-color: var(--accent-color); background: var(--success-bg); padding: 12px; margin-bottom: 10px;">
+            <div style="font-size: 13px; color: #8E9AA8; line-height: 1.6;">각자 주사위를 굴리고, 전원이 굴리면 결과 공개!<br>💀꽝은 무조건 패배 + 가위바위보에서 진 모양도 함께 패배 · 🛡️면제는 열외<br>비기면 자동으로 다시 굴려요.</div>
+            <div id="rpsd-round-text" style="font-size: 15px; font-weight: 800; color: var(--accent-color); margin-top: 6px;">1회차</div>
+        </div>
+        <div id="rpsd-die" class="rpsd-die">❓</div>
+        <button id="btn-roll-rpsd" style="background-color: var(--accent-color); color: #121214; font-size: 20px; padding: 16px; margin-bottom: 12px;" onclick="window.rollRpsDice()">🎲 굴리기!</button>
+        <div id="rpsd-status-box" class="role-box liar" style="display: none; font-size: 16px; margin-bottom: 10px;"></div>
+        <div class="score-board">
+            <div style="font-size: 13px; color: #8E9AA8; margin-bottom: 6px; font-weight: bold;">📊 굴림 현황</div>
+            <div id="rpsd-grid" class="rpsd-grid"></div>
+        </div>
+        <button id="btn-back-lobby-rpsdice" class="secondary btn-back-lobby" style="margin-top: 15px;">대기실로 돌아가기</button>
     </div>
 
     <!-- ✌️ 가위바위보 마스터 스크린 -->
@@ -4055,6 +4093,223 @@
         });
     }
 
+    // ===== 🎲✌️ 가위바위보 주사위 =====
+    // 6면: 가위·바위·보 각 1면 + 💀꽝 2면 + 🛡️면제 1면 (면 구성을 바꾸려면 이 배열만 수정)
+    const RPSD_FACES = ['scissors', 'rock', 'paper', 'skull', 'skull', 'shield'];
+    const RPSD_INFO = {
+        scissors: { emoji: '✌️', label: '가위' },
+        rock: { emoji: '✊', label: '바위' },
+        paper: { emoji: '✋', label: '보' },
+        skull: { emoji: '💀', label: '꽝' },
+        shield: { emoji: '🛡️', label: '면제' }
+    };
+    const RPSD_TIE_DELAY_MS = 3500;
+    const rpsdBotHandled = new Set();
+    let rpsdActiveKey = null, rpsdLastData = null, rpsdResultKey = null, rpsdTieKey = null;
+    let rpsdTieTimer = null, rpsdSpinTimer = null, rpsdRolling = false;
+
+    // 판정: 꽝 낸 사람은 무조건 패배 + (꽝·면제 제외) 가위바위보에서 진 모양도 패배 / 패배자가 없으면 tie
+    function rpsdJudge(rolls, ids) {
+        const skulls = ids.filter(id => rolls[id]?.face === 'skull');
+        const kinds = [...new Set(ids.map(id => rolls[id]?.face).filter(f => RPS_BEATS[f]))];
+        let rpsLosers = [];
+        if (kinds.length === 2) {
+            const [a, b] = kinds;
+            const loseFace = RPS_BEATS[a] === b ? b : a;
+            rpsLosers = ids.filter(id => rolls[id]?.face === loseFace);
+        }
+        const losers = [...skulls, ...rpsLosers];
+        if (losers.length > 0) {
+            const reason = skulls.length && rpsLosers.length ? 'both' : (skulls.length ? 'skull' : 'rps');
+            return { losers, tie: false, reason };
+        }
+        return { losers: [], tie: true, reason: kinds.length === 0 ? 'allShield' : (kinds.length === 1 ? 'same' : 'all3') };
+    }
+
+    function rpsdShowFace(face) {
+        const die = document.getElementById('rpsd-die');
+        if (die) die.innerText = RPSD_INFO[face] ? RPSD_INFO[face].emoji : '❓';
+    }
+
+    function rpsdStopLocal() {
+        if (rpsdTieTimer) { clearTimeout(rpsdTieTimer); rpsdTieTimer = null; }
+        if (rpsdSpinTimer) { clearInterval(rpsdSpinTimer); rpsdSpinTimer = null; }
+        rpsdActiveKey = null; rpsdLastData = null; rpsdResultKey = null; rpsdTieKey = null; rpsdRolling = false;
+    }
+
+    window.rollRpsDice = function() {
+        const d = rpsdLastData;
+        if (!d || !d.roundKey || d.myRoll || rpsdRolling || !currentRoomCode) return;
+        rpsdRolling = true;
+        const btn = document.getElementById('btn-roll-rpsd');
+        const die = document.getElementById('rpsd-die');
+        if (btn) { btn.disabled = true; btn.innerText = '🎲 굴리는 중...'; }
+        die?.classList.remove('landed'); die?.classList.add('spinning');
+        const finalFace = RPSD_FACES[Math.floor(Math.random() * RPSD_FACES.length)];
+        const roundKeyAtRoll = d.roundKey;
+        let ticks = 0;
+        if (rpsdSpinTimer) clearInterval(rpsdSpinTimer);
+        rpsdSpinTimer = setInterval(() => {
+            ticks++;
+            rpsdShowFace(RPSD_FACES[Math.floor(Math.random() * RPSD_FACES.length)]);
+            if (ticks < 14) return;
+            clearInterval(rpsdSpinTimer); rpsdSpinTimer = null;
+            rpsdRolling = false;
+            die?.classList.remove('spinning');
+            rpsdShowFace(finalFace);
+            die?.classList.add('landed');
+            if (navigator.vibrate) navigator.vibrate(180);
+            if (btn) btn.innerText = '✅ 굴렸어요!';
+            if (!currentRoomCode || !rpsdLastData || rpsdLastData.roundKey !== roundKeyAtRoll) return;
+            runTransaction(ref(db, `rooms/${currentRoomCode}/rpsdRolls/${myId}`), (existing) => {
+                if (existing) return undefined;
+                return { face: finalFace, rolledAt: getServerNow() };
+            }, { applyLocally: false });
+        }, 70);
+        if (navigator.vibrate) navigator.vibrate(40);
+    };
+
+    function autoRollRpsDiceForBot(botId, expectedRoundKey) {
+        if (!currentRoomCode) return;
+        get(ref(db, `rooms/${currentRoomCode}`)).then((snap) => {
+            const d = snap.val();
+            if (!d || d.selectedGame !== 'rpsdice' || `${d.rpsdRoundKey || ''}` !== `${expectedRoundKey}`) return;
+            if (!d.players?.[botId]?.isBot) return;
+            if ((d.rpsdRolls || {})[botId]) return;
+            const face = RPSD_FACES[Math.floor(Math.random() * RPSD_FACES.length)];
+            runTransaction(ref(db, `rooms/${currentRoomCode}/rpsdRolls/${botId}`), (existing) => {
+                if (existing) return undefined;
+                return { face, rolledAt: getServerNow() };
+            }, { applyLocally: false });
+        });
+    }
+
+    // 비겼을 때: 잠깐 결과를 보여준 뒤 전원 다시 굴림 (호스트만 실행)
+    function rpsdNextRound(expectedKey) {
+        if (!currentRoomCode) return;
+        get(ref(db, `rooms/${currentRoomCode}`)).then((snap) => {
+            const d = snap.val();
+            if (!d || d.status !== 'playing' || d.selectedGame !== 'rpsdice') return;
+            if (`${d.rpsdRoundKey || ''}` !== `${expectedKey}` || (d.rpsdLoserIds && d.rpsdLoserIds.length > 0)) return;
+            update(ref(db, `rooms/${currentRoomCode}`), {
+                rpsdRolls: null,
+                rpsdRoundKey: getServerNow(),
+                rpsdRound: (d.rpsdRound || 1) + 1
+            });
+        });
+    }
+
+    function renderRpsdScreen(data, players, playerIds) {
+        const roundKey = `${data.rpsdRoundKey || ''}`;
+        const rolls = data.rpsdRolls || {};
+        const myRoll = rolls[myId];
+        const btn = document.getElementById('btn-roll-rpsd');
+        const die = document.getElementById('rpsd-die');
+        rpsdLastData = { roundKey, myRoll };
+
+        if (rpsdActiveKey !== roundKey) {
+            rpsdActiveKey = roundKey;
+            if (rpsdSpinTimer) { clearInterval(rpsdSpinTimer); rpsdSpinTimer = null; }
+            rpsdRolling = false;
+            die?.classList.remove('spinning', 'landed');
+            rpsdShowFace(null);
+            if (btn) { btn.disabled = false; btn.innerText = '🎲 굴리기!'; }
+        }
+        document.getElementById('rpsd-round-text').innerText = `${data.rpsdRound || 1}회차`;
+        if (myRoll && !rpsdRolling) {
+            rpsdShowFace(myRoll.face);
+            if (btn) { btn.disabled = true; btn.innerText = '✅ 굴렸어요!'; }
+        }
+
+        if (isHost) {
+            playerIds.filter((id) => players[id]?.isBot && rolls[id] === undefined).forEach((botId) => {
+                const key = `${currentRoomCode}_${roundKey}_${botId}`;
+                if (rpsdBotHandled.has(key)) return;
+                rpsdBotHandled.add(key);
+                setTimeout(() => autoRollRpsDiceForBot(botId, roundKey), botDelay(800, 2600));
+            });
+        }
+
+        const allRolled = playerIds.length > 0 && playerIds.every(id => rolls[id] !== undefined);
+        const verdict = allRolled ? rpsdJudge(rolls, playerIds) : null;
+        const finalLoserIds = (data.rpsdLoserIds && data.rpsdLoserIds.length > 0) ? data.rpsdLoserIds : (verdict && !verdict.tie ? verdict.losers : []);
+
+        // 현황 카드 (전원이 굴리기 전에는 누가 뭘 냈는지 숨김)
+        const grid = document.getElementById('rpsd-grid');
+        grid.innerHTML = '';
+        playerIds.forEach((id) => {
+            const card = document.createElement('div'); card.className = 'rpsd-card';
+            if (id === myId) card.classList.add('me');
+            const emoji = document.createElement('div'); emoji.className = 'rpsd-emoji';
+            const name = document.createElement('div'); name.className = 'rpsd-name';
+            name.textContent = players[id]?.nickname || '참가자';
+            const tag = document.createElement('div'); tag.className = 'rpsd-tag';
+            const rolled = rolls[id] !== undefined;
+            if (allRolled) {
+                const info = RPSD_INFO[rolls[id].face] || { emoji: '❓', label: '' };
+                emoji.textContent = info.emoji; tag.textContent = info.label;
+                if (!verdict.tie) {
+                    const isLoser = finalLoserIds.includes(id);
+                    card.classList.add(isLoser ? 'loser' : 'safe');
+                    if (isLoser) tag.textContent = `🍺 ${info.label}`;
+                }
+            } else {
+                emoji.textContent = rolled ? '✅' : '⏳';
+                tag.textContent = rolled ? '굴림 완료' : '대기중';
+                if (rolled) card.classList.add('done');
+            }
+            card.append(emoji, name, tag);
+            grid.appendChild(card);
+        });
+
+        const statusBox = document.getElementById('rpsd-status-box');
+        if (allRolled && verdict.tie) {
+            const why = verdict.reason === 'same' ? '모두 같은 모양!' : verdict.reason === 'all3' ? '가위·바위·보가 다 나옴!' : '전원 면제!';
+            statusBox.style.display = 'block';
+            statusBox.innerText = `🔁 ${why} 비겼어요 — 잠시 후 전원 다시 굴려요`;
+        } else {
+            statusBox.style.display = 'none';
+        }
+
+        // 결과 처리 (호스트만): 비김 → 자동 재굴림 / 패배자 확정 → 다음 게임 선택권 지정
+        if (allRolled && isHost) {
+            if (verdict.tie) {
+                if (rpsdTieKey !== roundKey) {
+                    rpsdTieKey = roundKey;
+                    if (rpsdTieTimer) clearTimeout(rpsdTieTimer);
+                    rpsdTieTimer = setTimeout(() => { rpsdTieTimer = null; rpsdNextRound(roundKey); }, RPSD_TIE_DELAY_MS);
+                }
+            } else if (rpsdResultKey !== roundKey && !(data.rpsdLoserIds && data.rpsdLoserIds.length > 0)) {
+                rpsdResultKey = roundKey;
+                const chosenLoserId = verdict.losers[Math.floor(Math.random() * verdict.losers.length)];
+                update(ref(db, `rooms/${currentRoomCode}`), {
+                    rpsdLoserIds: verdict.losers,
+                    rpsdReason: verdict.reason,
+                    roomLastLoserId: chosenLoserId,
+                    roomLoserPendingChoice: true
+                });
+            }
+        }
+
+        // 전체 화면 연출 먼저 → 터치로 닫으면 그 뒤에 "다음 게임 고르기"가 보이도록 함
+        if (data.rpsdLoserIds && data.rpsdLoserIds.length > 0) {
+            const names = data.rpsdLoserIds.map(id => players[id]?.nickname || '참가자').join(', ');
+            const rpsLoseId = data.rpsdLoserIds.find(id => rolls[id]?.face !== 'skull');
+            const faceLabel = RPSD_INFO[rolls[rpsLoseId]?.face]?.label || '';
+            const message = data.rpsdReason === 'skull'
+                ? `💀 꽝! ${names}님 벌칙!`
+                : data.rpsdReason === 'both'
+                    ? `💀 꽝 + ${faceLabel}을(를) 낸 ${names}님 벌칙!`
+                    : `${faceLabel}을(를) 낸 ${names}님 벌칙!`;
+            triggerExplosionEffect({
+                key: `rpsdice_${data.rpsdRoundKey || ''}`,
+                title: '🎲✌️ 결과 발표! 💥',
+                message,
+                duration: 0
+            });
+        }
+    }
+
     window.chooseRps = function(hand) {
         if (!currentRoomCode || !RPS_BEATS[hand]) return;
         const path = `rooms/${currentRoomCode}/rpsChoices/${myId}`;
@@ -6931,6 +7186,10 @@
                         });
                     }
                 }
+                else if (data.selectedGame === 'rpsdice') {
+                    showScreen('game-rpsdice-screen');
+                    renderRpsdScreen(data, players, playerIds);
+                }
                 else if (data.selectedGame === 'cham') {
                     showScreen('game-cham-screen');
                     const masterDir = data.chamMasterDir || null;
@@ -7931,6 +8190,7 @@
                 ruleStopLocal();
                 flagStopLocal();
                 vanishStopLocal();
+                rpsdStopLocal();
                 if (isHost && sketchLiveDirty) { sketchLiveDirty = false; remove(ref(db, `sketchLive/${currentRoomCode}`)).catch(() => {}); } // 지난 판 그림/답 정리
                 clearTimeout(speedFingerSignalTimer); speedFingerRoundKey = null;
                 document.getElementById('dutch-user-board').style.display = 'none';
@@ -9493,6 +9753,12 @@
                     status: 'playing', rpsMasterHand: masterHand, rpsRoundKey: getServerNow(),
                     rpsChoices: null, rpsLoserIds: null, rpsResultRevealed: false
                 });
+            } else if (gameId === 'rpsdice') {
+                rpsdResultKey = null; rpsdTieKey = null;
+                update(rRef, {
+                    status: 'playing', rpsdRoundKey: getServerNow(), rpsdRound: 1,
+                    rpsdRolls: null, rpsdLoserIds: null, rpsdReason: null
+                });
             } else if (gameId === 'cham') {
                 chamResultTriggeredKey = null;
                 update(rRef, {
@@ -9770,6 +10036,7 @@
                 timingTarget: null, timingStartTime: null, timingResults: null,
                 diceTarget: null, diceRoundKey: null, diceResults: null, diceLoserIds: null,
                 rpsMasterHand: null, rpsRoundKey: null, rpsChoices: null, rpsLoserIds: null, rpsResultRevealed: false,
+                rpsdRoundKey: null, rpsdRound: null, rpsdRolls: null, rpsdLoserIds: null, rpsdReason: null,
                 chamMasterDir: null, chamRoundKey: null, chamChoices: null, chamLoserIds: null, chamResultRevealed: false,
                 rouletteSlotCount: null, rouletteTurnOrder: null, rouletteTurnIdx: null, rouletteChamberPos: null, rouletteBulletChamber: null, rouletteLastHitId: null, rouletteConsecutiveHits: null, rouletteResultText: null, rouletteHitKey: null,
                 speedSignalTime: null, speedTargetSpot: null, speedFingerResults: null, speedFalseStarts: null,
