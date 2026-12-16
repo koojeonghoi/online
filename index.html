@@ -116,6 +116,55 @@
         }
 
         .tab-btn.active { background-color: var(--primary-color); color: #121214; }
+
+        /* ===== 게임 선택 (카테고리/검색/카드) + 규칙 카드 ===== */
+        .game-picker { margin-bottom: 15px; text-align: left; }
+        .gc-toolbar { display: flex; gap: 8px; margin-bottom: 8px; }
+        .gc-toolbar input { flex: 1; min-width: 0; margin: 0; padding: 10px 12px; font-size: 14px; }
+        .gc-random { margin: 0; padding: 0 14px; font-size: 13px; width: auto; white-space: nowrap; }
+        .gc-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px; -webkit-overflow-scrolling: touch; }
+        .gc-chip { flex: 0 0 auto; width: auto; margin: 0; padding: 7px 12px; font-size: 12px; font-weight: 700; border-radius: 999px; border: 1px solid #2D2D34; background: #151518; color: #8E9AA8; cursor: pointer; }
+        .gc-chip.active { background: var(--primary-color); border-color: var(--primary-color); color: #121214; }
+        .gc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 330px; overflow-y: auto; padding: 6px; background: #151518; border: 1px solid #2D2D34; border-radius: 10px; -webkit-overflow-scrolling: touch; }
+        .game-card { position: relative; display: flex; align-items: center; gap: 8px; width: auto; margin: 0; padding: 10px 28px 10px 8px; text-align: left; background: #1c1c20; border: 1px solid #2D2D34; border-radius: 10px; color: var(--text-color); font-size: 13px; }
+        .game-card.active { background: rgba(92,158,255,0.16); border-color: var(--primary-color); color: var(--text-color); }
+        .gc-emoji { font-size: 22px; flex: 0 0 auto; }
+        .gc-body { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+        .gc-name { font-size: 13px; font-weight: 700; line-height: 1.2; }
+        .gc-desc { font-size: 10.5px; color: #8E9AA8; font-weight: 400; line-height: 1.3; word-break: keep-all; }
+        .gc-meta { font-size: 10px; color: var(--accent-color); font-weight: 400; }
+        .gc-info { position: absolute; top: 5px; right: 5px; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; background: #2D2D34; color: #cfd6df; font-size: 11px; font-weight: 700; }
+        .gc-empty { grid-column: 1 / -1; padding: 16px; text-align: center; color: #8E9AA8; font-size: 13px; }
+        .gc-panel { margin-top: 8px; padding: 10px 12px; background: #151518; border: 1px solid #2D2D34; border-radius: 10px; }
+        .gc-panel-head { display: flex; align-items: center; gap: 8px; }
+        .gc-panel-title { flex: 1; font-size: 14px; font-weight: 700; color: var(--accent-color); }
+        .gc-panel-sub { font-size: 12px; color: #8E9AA8; margin-top: 4px; }
+        .gc-panel button { width: auto; margin: 0; padding: 8px 12px; font-size: 12px; }
+        .gc-new { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--danger-color); color: #fff; font-size: 10px; font-weight: 700; vertical-align: middle; }
+        #rule-fab { display: none; position: fixed; right: 14px; bottom: 18px; width: 44px; height: 44px; padding: 0; margin: 0; border-radius: 50%; background: var(--primary-color); color: #121214; font-size: 20px; font-weight: 800; border: none; box-shadow: 0 4px 14px rgba(0,0,0,0.5); z-index: 900; }
+        #rule-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 2000; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+        .rule-card { width: 100%; max-width: 400px; max-height: 86vh; overflow-y: auto; background: var(--card-color); border: 1px solid #2D2D34; border-radius: 16px; padding: 20px 18px; text-align: left; box-sizing: border-box; }
+        .rule-title { font-size: 19px; font-weight: 800; color: var(--primary-color); margin: 0 0 4px; }
+        .rule-sub { font-size: 13px; color: #8E9AA8; margin-bottom: 10px; }
+        .rule-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+        .rule-tag { padding: 3px 9px; border-radius: 999px; background: #252529; color: #cfd6df; font-size: 11px; font-weight: 700; }
+        .rule-steps { margin: 0 0 12px; padding-left: 20px; font-size: 14px; line-height: 1.6; word-break: keep-all; }
+        .rule-steps li { margin-bottom: 4px; }
+        .rule-loser { padding: 10px 12px; border-radius: 10px; background: rgba(255,107,107,0.12); border: 1px solid rgba(255,107,107,0.4); font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
+        .rule-loser b { color: var(--danger-color); }
+        .rule-note { font-size: 11px; color: #8E9AA8; margin-bottom: 10px; }
+                .demo-box { margin: 0 0 12px; padding: 10px 12px; background: #151518; border: 1px solid #2D2D34; border-radius: 10px; }
+        .demo-cap { font-size: 12px; font-weight: 700; color: var(--accent-color); margin-bottom: 8px; }
+        .demo-label { font-size: 11px; color: #8E9AA8; margin: 8px 0 4px; word-break: keep-all; }
+        .demo-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+        .demo-tile { min-width: 28px; padding: 5px 6px; border-radius: 6px; background: #f1ead8; color: #222; font-size: 14px; font-weight: 800; text-align: center; box-sizing: border-box; }
+        .demo-tile.r { color: #d33; } .demo-tile.b { color: #2a6fdb; } .demo-tile.k { color: #111; } .demo-tile.o { color: #e08a00; }
+        .demo-tile.dark { background: #252529; color: #EAEAEA; font-weight: 600; }
+        .demo-tile.hit { background: rgba(56,229,166,0.2); color: var(--success-color); outline: 1px solid var(--success-color); }
+        .demo-tile.bad { background: rgba(255,107,107,0.18); color: var(--danger-color); outline: 1px solid var(--danger-color); }
+        .demo-tile.emo { background: #252529; font-size: 18px; padding: 3px 6px; }
+        .demo-note { font-size: 12px; color: #cfd6df; margin-top: 6px; line-height: 1.5; word-break: keep-all; }
+        .rule-card img { width: 100%; border-radius: 10px; margin-bottom: 12px; }
         .screen { display: none; }
         .screen.active { display: block; }
 
@@ -789,44 +838,194 @@
         </div>
     </div>
 
+    <button type="button" id="rule-fab" aria-label="게임 규칙 보기" onclick="openGameRules()">?</button>
+    <div id="rule-modal" onclick="if(event.target===this) closeGameRules()">
+        <div class="rule-card" id="rule-card"></div>
+    </div>
+
     <div id="lobby-screen" class="screen">
         <div class="room-info">방 코드: <span id="display-room-code">----</span></div>
         <p style="text-align: left; margin: 5px; font-weight: bold; color: var(--primary-color); font-size: 14px;">🎲 다음 게임 선택</p>
-        <div class="game-tabs" style="grid-template-columns: 1fr 1fr 1fr; font-size: 11px; margin-bottom: 15px;">
-            <button class="tab-btn active" id="tab-liar" onclick="selectGameMode('liar')">🤫 라이어</button>
-            <button class="tab-btn" id="tab-draw" onclick="selectGameMode('draw')">📐 도형그리기</button>
-            <button class="tab-btn" id="tab-bomb" onclick="selectGameMode('bomb')">💣 폭탄돌리기</button>
-            <button class="tab-btn" id="tab-speed" onclick="selectGameMode('speed')">⚡ 초성대결</button>
-            <button class="tab-btn" id="tab-balance" onclick="selectGameMode('balance')">⚖️ 밸런스</button>
-            <button class="tab-btn" id="tab-timing" onclick="selectGameMode('timing')">⏱️ 타이밍</button>
-            <button class="tab-btn" id="tab-roulette" onclick="selectGameMode('roulette')">🔫 러시안룰렛</button>
-            <button class="tab-btn" id="tab-speedfinger" onclick="selectGameMode('speedfinger')">👆 빠른손가락</button>
-            <button class="tab-btn" id="tab-dutch" onclick="selectGameMode('dutch')">🍺 몰아주기</button>
-            <button class="tab-btn" id="tab-boxfind" onclick="selectGameMode('boxfind')">📦 폭탄찾기</button>
-            <button class="tab-btn" id="tab-king" onclick="selectGameMode('king')">👑 왕게임</button>
-            <button class="tab-btn" id="tab-gameofdeath" onclick="selectGameMode('gameofdeath')">☠️ 게임오브데스</button>
-            <button class="tab-btn" id="tab-sonbyungho" onclick="selectGameMode('sonbyungho')">✋ 손병호게임</button>
-            <button class="tab-btn" id="tab-bingo" onclick="selectGameMode('bingo')">🎱 빙고</button>
-            <button class="tab-btn" id="tab-ladder" onclick="selectGameMode('ladder')">🪜 사다리타기</button>
-            <button class="tab-btn" id="tab-dice" onclick="selectGameMode('dice')">🎲 주사위게임</button>
-            <button class="tab-btn" id="tab-rps" onclick="selectGameMode('rps')">✌️ 가위바위보 마스터</button>
-            <button class="tab-btn" id="tab-cham" onclick="selectGameMode('cham')">👈 참참참</button>
-            <button class="tab-btn" id="tab-drink" onclick="selectGameMode('drink')">🍻 랜덤마시기</button>
-            <button class="tab-btn" id="tab-stopwatch" onclick="selectGameMode('stopwatch')">⏱️ 스톱워치 저격</button>
-            <button class="tab-btn" id="tab-pour" onclick="selectGameMode('pour')">🥤 물 따르기</button>
-            <button class="tab-btn" id="tab-halli" onclick="selectGameMode('halli')">🔔 할리갈리</button>
-            <button class="tab-btn" id="tab-yut" onclick="selectGameMode('yut')">🎲 윷놀이</button>
-            <button class="tab-btn" id="tab-thief" onclick="selectGameMode('thief')">🃏 도둑잡기</button>
-            <button class="tab-btn" id="tab-sketch" onclick="selectGameMode('sketch')">🎨 그림 맞추기</button>
-            <button class="tab-btn" id="tab-opbomb" onclick="selectGameMode('opbomb')">🧮 사칙연산</button>
-            <button class="tab-btn" id="tab-idiom" onclick="selectGameMode('idiom')">📜 사자성어·속담</button>
-            <button class="tab-btn" id="tab-nunchi" onclick="selectGameMode('nunchi')">👀 눈치게임</button>
-            <button class="tab-btn" id="tab-rummikub" onclick="selectGameMode('rummikub')">🀄 루미큐브</button>
-            <button class="tab-btn" id="tab-baseball" onclick="selectGameMode('baseball')">⚾ 숫자야구</button>
-            <button class="tab-btn" id="tab-rule" onclick="selectGameMode('rule')">🧩 규칙찾기</button>
-            <button class="tab-btn" id="tab-flag" onclick="selectGameMode('flag')">🚩 청기백기</button>
-            <button class="tab-btn" id="tab-vanish" onclick="selectGameMode('vanish')">🕵️ 사라진 그림</button>
-            <button class="tab-btn" id="tab-rpsdice" onclick="selectGameMode('rpsdice')">🎲✌️ 가위바위보 주사위</button>
+        <div class="game-picker">
+            <div class="gc-toolbar">
+                <input type="search" id="game-search" placeholder="🔍 게임 검색" oninput="filterGames()" autocomplete="off">
+                <button type="button" class="secondary gc-random" onclick="pickRandomGame()">🎲 랜덤</button>
+            </div>
+            <div class="gc-chips"><button type="button" class="gc-chip active" data-cat="all" onclick="setGameCat('all')">전체</button><button type="button" class="gc-chip" data-cat="recent" onclick="setGameCat('recent')">🕘 최근</button><button type="button" class="gc-chip" data-cat="react" onclick="setGameCat('react')">⚡ 반응</button><button type="button" class="gc-chip" data-cat="brain" onclick="setGameCat('brain')">🧠 두뇌</button><button type="button" class="gc-chip" data-cat="luck" onclick="setGameCat('luck')">🍀 운·복불복</button><button type="button" class="gc-chip" data-cat="talk" onclick="setGameCat('talk')">🗣️ 토크·그리기</button><button type="button" class="gc-chip" data-cat="card" onclick="setGameCat('card')">🃏 카드·보드</button></div>
+            <div class="gc-list" id="game-card-list">
+            <button class="tab-btn game-card active" id="tab-liar" data-cat="talk" data-search="라이어 나만 제시어를 몰라요!" onclick="selectGameMode('liar')">
+                <span class="gc-emoji">🤫</span>
+                <span class="gc-body"><span class="gc-name">라이어</span><span class="gc-desc">나만 제시어를 몰라요!</span><span class="gc-meta">3명+ · 5분+</span></span>
+                <span class="gc-info" role="button" aria-label="라이어 규칙 보기" onclick="event.stopPropagation(); openGameRules('liar')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-draw" data-cat="talk" data-search="도형그리기 제시된 도형을 똑같이 그리기" onclick="selectGameMode('draw')">
+                <span class="gc-emoji">📐</span>
+                <span class="gc-body"><span class="gc-name">도형그리기</span><span class="gc-desc">제시된 도형을 똑같이 그리기</span><span class="gc-meta">2명+ · 3분</span></span>
+                <span class="gc-info" role="button" aria-label="도형그리기 규칙 보기" onclick="event.stopPropagation(); openGameRules('draw')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-bomb" data-cat="brain" data-search="폭탄돌리기 퀴즈 풀고 폭탄 넘기기" onclick="selectGameMode('bomb')">
+                <span class="gc-emoji">💣</span>
+                <span class="gc-body"><span class="gc-name">폭탄돌리기</span><span class="gc-desc">퀴즈 풀고 폭탄 넘기기</span><span class="gc-meta">3명+ · 3분</span></span>
+                <span class="gc-info" role="button" aria-label="폭탄돌리기 규칙 보기" onclick="event.stopPropagation(); openGameRules('bomb')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-speed" data-cat="brain" data-search="초성대결 초성 보고 단어 먼저 입력" onclick="selectGameMode('speed')">
+                <span class="gc-emoji">⚡</span>
+                <span class="gc-body"><span class="gc-name">초성대결</span><span class="gc-desc">초성 보고 단어 먼저 입력</span><span class="gc-meta">2명+ · 3분</span></span>
+                <span class="gc-info" role="button" aria-label="초성대결 규칙 보기" onclick="event.stopPropagation(); openGameRules('speed')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-balance" data-cat="talk" data-search="밸런스 A/B 중 하나 고르기 (소수결)" onclick="selectGameMode('balance')">
+                <span class="gc-emoji">⚖️</span>
+                <span class="gc-body"><span class="gc-name">밸런스</span><span class="gc-desc">A/B 중 하나 고르기 (소수결)</span><span class="gc-meta">3명+ · 3분</span></span>
+                <span class="gc-info" role="button" aria-label="밸런스 규칙 보기" onclick="event.stopPropagation(); openGameRules('balance')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-timing" data-cat="react" data-search="타이밍 목표 숫자 근처에서 STOP!" onclick="selectGameMode('timing')">
+                <span class="gc-emoji">⏱️</span>
+                <span class="gc-body"><span class="gc-name">타이밍</span><span class="gc-desc">목표 숫자 근처에서 STOP!</span><span class="gc-meta">2명+ · 2분</span></span>
+                <span class="gc-info" role="button" aria-label="타이밍 규칙 보기" onclick="event.stopPropagation(); openGameRules('timing')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-roulette" data-cat="luck" data-search="러시안룰렛 순서대로 방아쇠 당기기" onclick="selectGameMode('roulette')">
+                <span class="gc-emoji">🔫</span>
+                <span class="gc-body"><span class="gc-name">러시안룰렛</span><span class="gc-desc">순서대로 방아쇠 당기기</span><span class="gc-meta">2명+ · 2분</span></span>
+                <span class="gc-info" role="button" aria-label="러시안룰렛 규칙 보기" onclick="event.stopPropagation(); openGameRules('roulette')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-speedfinger" data-cat="react" data-search="빠른손가락 불 켜진 버튼을 가장 빨리 터치" onclick="selectGameMode('speedfinger')">
+                <span class="gc-emoji">👆</span>
+                <span class="gc-body"><span class="gc-name">빠른손가락</span><span class="gc-desc">불 켜진 버튼을 가장 빨리 터치</span><span class="gc-meta">2명+ · 1분</span></span>
+                <span class="gc-info" role="button" aria-label="빠른손가락 규칙 보기" onclick="event.stopPropagation(); openGameRules('speedfinger')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-dutch" data-cat="luck" data-search="몰아주기 술값을 복불복으로 몰아주기" onclick="selectGameMode('dutch')">
+                <span class="gc-emoji">🍺</span>
+                <span class="gc-body"><span class="gc-name">몰아주기</span><span class="gc-desc">술값을 복불복으로 몰아주기</span><span class="gc-meta">3명+ · 2분</span></span>
+                <span class="gc-info" role="button" aria-label="몰아주기 규칙 보기" onclick="event.stopPropagation(); openGameRules('dutch')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-boxfind" data-cat="luck" data-search="폭탄찾기 상자 속 폭탄 피하기" onclick="selectGameMode('boxfind')">
+                <span class="gc-emoji">📦</span>
+                <span class="gc-body"><span class="gc-name">폭탄찾기</span><span class="gc-desc">상자 속 폭탄 피하기</span><span class="gc-meta">2명+ · 3분</span></span>
+                <span class="gc-info" role="button" aria-label="폭탄찾기 규칙 보기" onclick="event.stopPropagation(); openGameRules('boxfind')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-king" data-cat="talk" data-search="왕게임 왕이 번호에게 미션을!" onclick="selectGameMode('king')">
+                <span class="gc-emoji">👑</span>
+                <span class="gc-body"><span class="gc-name">왕게임</span><span class="gc-desc">왕이 번호에게 미션을!</span><span class="gc-meta">3명+ · 5분+</span></span>
+                <span class="gc-info" role="button" aria-label="왕게임 규칙 보기" onclick="event.stopPropagation(); openGameRules('king')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-gameofdeath" data-cat="luck" data-search="게임오브데스 몰래 지목하고 운명의 칸 이동" onclick="selectGameMode('gameofdeath')">
+                <span class="gc-emoji">☠️</span>
+                <span class="gc-body"><span class="gc-name">게임오브데스</span><span class="gc-desc">몰래 지목하고 운명의 칸 이동</span><span class="gc-meta">3명+ · 3분</span></span>
+                <span class="gc-info" role="button" aria-label="게임오브데스 규칙 보기" onclick="event.stopPropagation(); openGameRules('gameofdeath')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-sonbyungho" data-cat="talk" data-search="손병호게임 해당되면 손가락 접기" onclick="selectGameMode('sonbyungho')">
+                <span class="gc-emoji">✋</span>
+                <span class="gc-body"><span class="gc-name">손병호게임</span><span class="gc-desc">해당되면 손가락 접기</span><span class="gc-meta">3명+ · 5분</span></span>
+                <span class="gc-info" role="button" aria-label="손병호게임 규칙 보기" onclick="event.stopPropagation(); openGameRules('sonbyungho')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-bingo" data-cat="card" data-search="빙고 번호를 불러 먼저 줄 채우기" onclick="selectGameMode('bingo')">
+                <span class="gc-emoji">🎱</span>
+                <span class="gc-body"><span class="gc-name">빙고</span><span class="gc-desc">번호를 불러 먼저 줄 채우기</span><span class="gc-meta">2명+ · 5분</span></span>
+                <span class="gc-info" role="button" aria-label="빙고 규칙 보기" onclick="event.stopPropagation(); openGameRules('bingo')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-ladder" data-cat="luck" data-search="사다리타기 사다리 타고 벌칙 칸 찾기" onclick="selectGameMode('ladder')">
+                <span class="gc-emoji">🪜</span>
+                <span class="gc-body"><span class="gc-name">사다리타기</span><span class="gc-desc">사다리 타고 벌칙 칸 찾기</span><span class="gc-meta">2명+ · 2분</span></span>
+                <span class="gc-info" role="button" aria-label="사다리타기 규칙 보기" onclick="event.stopPropagation(); openGameRules('ladder')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-dice" data-cat="luck" data-search="주사위게임 목표 숫자에 가까운 주사위" onclick="selectGameMode('dice')">
+                <span class="gc-emoji">🎲</span>
+                <span class="gc-body"><span class="gc-name">주사위게임</span><span class="gc-desc">목표 숫자에 가까운 주사위</span><span class="gc-meta">2명+ · 2분</span></span>
+                <span class="gc-info" role="button" aria-label="주사위게임 규칙 보기" onclick="event.stopPropagation(); openGameRules('dice')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-rps" data-cat="luck" data-search="가위바위보 마스터 시스템 마스터를 이겨라" onclick="selectGameMode('rps')">
+                <span class="gc-emoji">✌️</span>
+                <span class="gc-body"><span class="gc-name">가위바위보 마스터</span><span class="gc-desc">시스템 마스터를 이겨라</span><span class="gc-meta">2명+ · 1분</span></span>
+                <span class="gc-info" role="button" aria-label="가위바위보 마스터 규칙 보기" onclick="event.stopPropagation(); openGameRules('rps')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-cham" data-cat="luck" data-search="참참참 마스터와 같은 방향이면 패배" onclick="selectGameMode('cham')">
+                <span class="gc-emoji">👈</span>
+                <span class="gc-body"><span class="gc-name">참참참</span><span class="gc-desc">마스터와 같은 방향이면 패배</span><span class="gc-meta">2명+ · 1분</span></span>
+                <span class="gc-info" role="button" aria-label="참참참 규칙 보기" onclick="event.stopPropagation(); openGameRules('cham')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-drink" data-cat="luck" data-search="랜덤마시기 타이머 끝나면 랜덤으로 한 명!" onclick="selectGameMode('drink')">
+                <span class="gc-emoji">🍻</span>
+                <span class="gc-body"><span class="gc-name">랜덤마시기</span><span class="gc-desc">타이머 끝나면 랜덤으로 한 명!</span><span class="gc-meta">2명+ · 계속</span></span>
+                <span class="gc-info" role="button" aria-label="랜덤마시기 규칙 보기" onclick="event.stopPropagation(); openGameRules('drink')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-stopwatch" data-cat="react" data-search="스톱워치 저격 목표 시간에 스톱워치 멈추기" onclick="selectGameMode('stopwatch')">
+                <span class="gc-emoji">⏱️</span>
+                <span class="gc-body"><span class="gc-name">스톱워치 저격</span><span class="gc-desc">목표 시간에 스톱워치 멈추기</span><span class="gc-meta">2명+ · 2분</span></span>
+                <span class="gc-info" role="button" aria-label="스톱워치 저격 규칙 보기" onclick="event.stopPropagation(); openGameRules('stopwatch')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-pour" data-cat="react" data-search="물 따르기 넘치지 않게 물 따르기" onclick="selectGameMode('pour')">
+                <span class="gc-emoji">🥤</span>
+                <span class="gc-body"><span class="gc-name">물 따르기</span><span class="gc-desc">넘치지 않게 물 따르기</span><span class="gc-meta">2명+ · 3분</span></span>
+                <span class="gc-info" role="button" aria-label="물 따르기 규칙 보기" onclick="event.stopPropagation(); openGameRules('pour')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-halli" data-cat="card" data-search="할리갈리 같은 과일 5개면 종을 쳐라!" onclick="selectGameMode('halli')">
+                <span class="gc-emoji">🔔</span>
+                <span class="gc-body"><span class="gc-name">할리갈리</span><span class="gc-desc">같은 과일 5개면 종을 쳐라!</span><span class="gc-meta">3명+ · 3분</span></span>
+                <span class="gc-info" role="button" aria-label="할리갈리 규칙 보기" onclick="event.stopPropagation(); openGameRules('halli')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-yut" data-cat="card" data-search="윷놀이 짧게 즐기는 윷놀이" onclick="selectGameMode('yut')">
+                <span class="gc-emoji">🎲</span>
+                <span class="gc-body"><span class="gc-name">윷놀이</span><span class="gc-desc">짧게 즐기는 윷놀이</span><span class="gc-meta">2명+ · 5분</span></span>
+                <span class="gc-info" role="button" aria-label="윷놀이 규칙 보기" onclick="event.stopPropagation(); openGameRules('yut')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-thief" data-cat="card" data-search="도둑잡기 조커를 피해라 (도둑잡기)" onclick="selectGameMode('thief')">
+                <span class="gc-emoji">🃏</span>
+                <span class="gc-body"><span class="gc-name">도둑잡기</span><span class="gc-desc">조커를 피해라 (도둑잡기)</span><span class="gc-meta">3명+ · 3분</span></span>
+                <span class="gc-info" role="button" aria-label="도둑잡기 규칙 보기" onclick="event.stopPropagation(); openGameRules('thief')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-sketch" data-cat="talk" data-search="그림 맞추기 그림 보고 정답 맞히기" onclick="selectGameMode('sketch')">
+                <span class="gc-emoji">🎨</span>
+                <span class="gc-body"><span class="gc-name">그림 맞추기</span><span class="gc-desc">그림 보고 정답 맞히기</span><span class="gc-meta">3명+ · 5분</span></span>
+                <span class="gc-info" role="button" aria-label="그림 맞추기 규칙 보기" onclick="event.stopPropagation(); openGameRules('sketch')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-opbomb" data-cat="brain" data-search="사칙연산 빈칸에 연산 기호 채우기" onclick="selectGameMode('opbomb')">
+                <span class="gc-emoji">🧮</span>
+                <span class="gc-body"><span class="gc-name">사칙연산</span><span class="gc-desc">빈칸에 연산 기호 채우기</span><span class="gc-meta">2명+ · 2분</span></span>
+                <span class="gc-info" role="button" aria-label="사칙연산 규칙 보기" onclick="event.stopPropagation(); openGameRules('opbomb')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-idiom" data-cat="brain" data-search="사자성어·속담 사자성어·속담 빈칸 맞히기" onclick="selectGameMode('idiom')">
+                <span class="gc-emoji">📜</span>
+                <span class="gc-body"><span class="gc-name">사자성어·속담</span><span class="gc-desc">사자성어·속담 빈칸 맞히기</span><span class="gc-meta">2명+ · 2분</span></span>
+                <span class="gc-info" role="button" aria-label="사자성어·속담 규칙 보기" onclick="event.stopPropagation(); openGameRules('idiom')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-nunchi" data-cat="react" data-search="눈치게임 1부터 눈치껏 숫자 외치기" onclick="selectGameMode('nunchi')">
+                <span class="gc-emoji">👀</span>
+                <span class="gc-body"><span class="gc-name">눈치게임</span><span class="gc-desc">1부터 눈치껏 숫자 외치기</span><span class="gc-meta">3명+ · 2분</span></span>
+                <span class="gc-info" role="button" aria-label="눈치게임 규칙 보기" onclick="event.stopPropagation(); openGameRules('nunchi')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-rummikub" data-cat="card" data-search="루미큐브 타일을 조합해 먼저 털기" onclick="selectGameMode('rummikub')">
+                <span class="gc-emoji">🀄</span>
+                <span class="gc-body"><span class="gc-name">루미큐브</span><span class="gc-desc">타일을 조합해 먼저 털기</span><span class="gc-meta">2명+ · 10분+</span></span>
+                <span class="gc-info" role="button" aria-label="루미큐브 규칙 보기" onclick="event.stopPropagation(); openGameRules('rummikub')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-baseball" data-cat="brain" data-search="숫자야구 숨긴 숫자를 추리해 맞히기" onclick="selectGameMode('baseball')">
+                <span class="gc-emoji">⚾</span>
+                <span class="gc-body"><span class="gc-name">숫자야구</span><span class="gc-desc">숨긴 숫자를 추리해 맞히기</span><span class="gc-meta">3명+ · 5분</span></span>
+                <span class="gc-info" role="button" aria-label="숫자야구 규칙 보기" onclick="event.stopPropagation(); openGameRules('baseball')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-rule" data-cat="brain" data-search="규칙찾기 숫자·단어의 규칙 찾기" onclick="selectGameMode('rule')">
+                <span class="gc-emoji">🧩</span>
+                <span class="gc-body"><span class="gc-name">규칙찾기</span><span class="gc-desc">숫자·단어의 규칙 찾기</span><span class="gc-meta">2명+ · 3분</span></span>
+                <span class="gc-info" role="button" aria-label="규칙찾기 규칙 보기" onclick="event.stopPropagation(); openGameRules('rule')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-flag" data-cat="react" data-search="청기백기 깃발 동작을 보고 따라 누르기" onclick="selectGameMode('flag')">
+                <span class="gc-emoji">🚩</span>
+                <span class="gc-body"><span class="gc-name">청기백기</span><span class="gc-desc">깃발 동작을 보고 따라 누르기</span><span class="gc-meta">2명+ · 3분</span></span>
+                <span class="gc-info" role="button" aria-label="청기백기 규칙 보기" onclick="event.stopPropagation(); openGameRules('flag')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-vanish" data-cat="brain" data-search="사라진 그림 사라진 그림 찾기" onclick="selectGameMode('vanish')">
+                <span class="gc-emoji">🕵️</span>
+                <span class="gc-body"><span class="gc-name">사라진 그림</span><span class="gc-desc">사라진 그림 찾기</span><span class="gc-meta">2명+ · 3분</span></span>
+                <span class="gc-info" role="button" aria-label="사라진 그림 규칙 보기" onclick="event.stopPropagation(); openGameRules('vanish')">?</span>
+            </button>
+            <button class="tab-btn game-card" id="tab-rpsdice" data-cat="luck" data-search="가위바위보 주사위 가위바위보가 그려진 주사위" onclick="selectGameMode('rpsdice')">
+                <span class="gc-emoji">🎲✌️</span>
+                <span class="gc-body"><span class="gc-name">가위바위보 주사위</span><span class="gc-desc">가위바위보가 그려진 주사위</span><span class="gc-meta">2명+ · 1분</span></span>
+                <span class="gc-info" role="button" aria-label="가위바위보 주사위 규칙 보기" onclick="event.stopPropagation(); openGameRules('rpsdice')">?</span>
+            </button>
+                <div class="gc-empty" id="game-card-empty" style="display:none;">표시할 게임이 없어요</div>
+            </div>
+            <div class="gc-panel" id="game-info-panel"></div>
         </div>
         <h3 ontouchstart="startOnlineCheatPress()" ontouchend="cancelOnlineCheatPress()" onmousedown="startOnlineCheatPress()" onmouseup="cancelOnlineCheatPress()" onmouseleave="cancelOnlineCheatPress()">참여자 목록 (<span id="player-count">0</span>명)</h3>
         <div id="onlineCheatPanel" style="display:none; margin:0 0 12px; padding:12px; border-radius:10px; background:#151518; border:1px dashed #3A3A42; text-align:left;">
@@ -6404,6 +6603,7 @@
         // 다른 화면으로 바뀔 때만 맨 위로 올림 (같은 화면의 실시간 갱신 중에는 건드리지 않음)
         if (lastShownScreenId !== screenId) {
             lastShownScreenId = screenId;
+            if (window.__onScreenShown) window.__onScreenShown(screenId);
             scrollPageToTop();
             requestAnimationFrame(scrollPageToTop);
         }
@@ -6415,6 +6615,872 @@
         if (mc && !wide) mc.classList.remove('sketch-compact'); // 그림 맞추기를 벗어나면 앱 제목 다시 표시
     }
 
+    // ===== 📖 게임 선택 UI / 규칙 카드 =====
+    const GAME_INFO = {
+ "liar": {
+  "cat": "talk",
+  "desc": "나만 제시어를 몰라요!",
+  "players": "3명+",
+  "time": "5분+",
+  "rules": [
+   "방장이 시작하면 화면에 내 역할이 나와요.",
+   "시민은 카테고리와 정답 단어를, 라이어는 카테고리만 알려줘요.",
+   "돌아가며 정답 단어를 들키지 않게 힌트를 말해요. (단어를 직접 말하면 안 돼요)",
+   "다 같이 라이어를 추리해서 지목해요. 지목 방식과 벌칙은 모여서 정해요."
+  ],
+  "loser": "라이어로 지목당한 사람 (라이어가 단어를 맞히면 라이어 승리!)",
+  "name": "라이어",
+  "emoji": "🤫"
+ },
+ "draw": {
+  "cat": "talk",
+  "desc": "제시된 도형을 똑같이 그리기",
+  "players": "2명+",
+  "time": "3분",
+  "rules": [
+   "화면에 목표 도형이 나와요.",
+   "손가락으로 최대한 똑같이 그려요.",
+   "'제출하고 채점받기'를 누르면 점수가 매겨져요.",
+   "모두 제출하면 점수와 그림이 공개돼요. 그림을 누르면 크게 볼 수 있어요."
+  ],
+  "loser": "점수가 가장 낮은 사람",
+  "name": "도형그리기",
+  "emoji": "📐"
+ },
+ "bomb": {
+  "cat": "brain",
+  "desc": "퀴즈 풀고 폭탄 넘기기",
+  "players": "3명+",
+  "time": "3분",
+  "rules": [
+   "폭탄을 가진 사람 화면에 퀴즈가 나와요.",
+   "정답을 맞히면 다음 사람에게 폭탄이 넘어가요.",
+   "폭탄이 터질 때까지 돌고 돌아요. 사람이 많을수록 도화선이 길어져요."
+  ],
+  "loser": "폭탄이 터질 때 들고 있던 사람",
+  "name": "폭탄돌리기",
+  "emoji": "💣"
+ },
+ "speed": {
+  "cat": "brain",
+  "desc": "초성 보고 단어 먼저 입력",
+  "players": "2명+",
+  "time": "3분",
+  "rules": [
+   "방장이 2글자/3글자를 고르고 시작해요.",
+   "화면에 초성이 나오면 맞는 단어를 입력하고 전송해요.",
+   "정답은 미리 정해둔 단어 목록 안에서만 인정돼요.",
+   "이미 나온 단어는 다시 쓸 수 없어요. 맞히면 탈출!"
+  ],
+  "loser": "마지막까지 남은 사람",
+  "name": "초성대결",
+  "emoji": "⚡"
+ },
+ "balance": {
+  "cat": "talk",
+  "desc": "A/B 중 하나 고르기 (소수결)",
+  "players": "3명+",
+  "time": "3분",
+  "rules": [
+   "두 가지 선택지 중 하나를 터치해요.",
+   "모두 고르면 방장이 '결과 공개'를 눌러요.",
+   "각 선택지를 누르면 누가 골랐는지 볼 수 있어요."
+  ],
+  "loser": "앱은 결과만 보여줘요. 소수 쪽 벌칙 등은 모여서 정해요",
+  "name": "밸런스",
+  "emoji": "⚖️"
+ },
+ "timing": {
+  "cat": "react",
+  "desc": "목표 숫자 근처에서 STOP!",
+  "players": "2명+",
+  "time": "2분",
+  "rules": [
+   "화면에 목표 숫자가 나와요.",
+   "숫자가 올라갔다 내려가며 움직여요.",
+   "목표에 가장 가깝다고 생각될 때 STOP을 눌러요.",
+   "모두 멈추면 오차 순위가 공개돼요."
+  ],
+  "loser": "목표와 오차가 가장 큰 사람",
+  "name": "타이밍",
+  "emoji": "⏱️"
+ },
+ "roulette": {
+  "cat": "luck",
+  "desc": "순서대로 방아쇠 당기기",
+  "players": "2명+",
+  "time": "2분",
+  "rules": [
+   "내 차례에 '방아쇠 당기기'를 눌러요.",
+   "슬롯이 돌아가고 결과가 나와요.",
+   "걸린 사람이 나올 때까지 차례대로 진행돼요."
+  ],
+  "loser": "총알(당첨)에 걸린 사람",
+  "name": "러시안룰렛",
+  "emoji": "🔫"
+ },
+ "speedfinger": {
+  "cat": "react",
+  "desc": "불 켜진 버튼을 가장 빨리 터치",
+  "players": "2명+",
+  "time": "1분",
+  "rules": [
+   "'곧 하나가 불이 켜집니다' 문구가 나오면 준비해요.",
+   "불이 켜지는 순간 바로 터치해요. 너무 일찍 누르면 안 돼요.",
+   "반응속도 랭킹이 실시간으로 나와요."
+  ],
+  "loser": "반응이 가장 느린 사람",
+  "name": "빠른손가락",
+  "emoji": "👆"
+ },
+ "dutch": {
+  "cat": "luck",
+  "desc": "술값을 복불복으로 몰아주기",
+  "players": "3명+",
+  "time": "2분",
+  "rules": [
+   "방장(총무)이 총 술값을 입력해요.",
+   "'복불복 랜덤' 또는 '순위별 직접 지정' 중에서 분배 방식을 골라요.",
+   "각자 '금액 열기'를 눌러 내 정산 금액을 확인해요."
+  ],
+  "loser": "가장 많이 내는 사람 (금액은 방장이 정한 방식대로)",
+  "name": "몰아주기",
+  "emoji": "🍺"
+ },
+ "boxfind": {
+  "cat": "luck",
+  "desc": "상자 속 폭탄 피하기",
+  "players": "2명+",
+  "time": "3분",
+  "rules": [
+   "방장이 폭탄 개수(1~5개)를 정해요.",
+   "차례대로 상자를 하나씩 열어요.",
+   "폭탄이 든 상자를 열면 끝나요."
+  ],
+  "loser": "폭탄 상자를 연 사람",
+  "name": "폭탄찾기",
+  "emoji": "📦"
+ },
+ "king": {
+  "cat": "talk",
+  "desc": "왕이 번호에게 미션을!",
+  "players": "3명+",
+  "time": "5분+",
+  "rules": [
+   "각자 화면에 내 번호가 나와요. 번호는 다른 사람에게 비밀이에요.",
+   "방장이 '다음 카드 뽑기'를 누르면 왕의 명령이 나와요.",
+   "왕(뽑힌 사람)이 명령을 읽으면 해당 번호를 가진 사람이 수행해요.",
+   "19금 모드를 켜면 19금 명령만 나와요."
+  ],
+  "loser": "명령에 걸린 번호",
+  "name": "왕게임",
+  "emoji": "👑"
+ },
+ "gameofdeath": {
+  "cat": "luck",
+  "desc": "몰래 지목하고 운명의 칸 이동",
+  "players": "3명+",
+  "time": "3분",
+  "rules": [
+   "각자 다른 참가자 한 명을 몰래 지목해요.",
+   "전원 지목이 끝나면 마스터가 10 이상의 숫자를 정해요.",
+   "시작 사람부터 '지목한 사람'을 따라 숫자만큼 이동해요.",
+   "마지막에 도착한 사람이 지목돼요."
+  ],
+  "loser": "마지막에 지목된 사람",
+  "name": "게임오브데스",
+  "emoji": "☠️"
+ },
+ "sonbyungho": {
+  "cat": "talk",
+  "desc": "해당되면 손가락 접기",
+  "players": "3명+",
+  "time": "5분",
+  "rules": [
+   "방장이 '다음 조건 뽑기'를 눌러요.",
+   "조건이 나오면 나에게 해당되는 사람은 '나도 해당돼요'를 눌러요.",
+   "누를 때마다 손가락이 접혀요."
+  ],
+  "loser": "손가락을 가장 먼저 다 접은 사람",
+  "name": "손병호게임",
+  "emoji": "✋"
+ },
+ "bingo": {
+  "cat": "card",
+  "desc": "번호를 불러 먼저 줄 채우기",
+  "players": "2명+",
+  "time": "5분",
+  "rules": [
+   "방장이 몇 줄이면 패배인지 정해요. (1~5줄)",
+   "각자 1~25가 섞인 5×5 보드를 받아요.",
+   "내 차례에 숫자를 눌러 번호를 불러요. 모두의 보드에 반영돼요.",
+   "정해진 줄 수를 먼저 완성하면 끝나요."
+  ],
+  "loser": "줄을 먼저 완성한 사람",
+  "name": "빙고",
+  "emoji": "🎱"
+ },
+ "ladder": {
+  "cat": "luck",
+  "desc": "사다리 타고 벌칙 칸 찾기",
+  "players": "2명+",
+  "time": "2분",
+  "rules": [
+   "방장이 벌칙 인원 수를 정해요. (참여자 수보다 적게)",
+   "각자 자기 줄을 골라요.",
+   "방장이 '결과 공개'를 누르면 사다리가 내려가요.",
+   "'내 결과 보기'로 내 칸을 확인해요."
+  ],
+  "loser": "벌칙 칸에 도착한 사람",
+  "name": "사다리타기",
+  "emoji": "🪜"
+ },
+ "dice": {
+  "cat": "luck",
+  "desc": "목표 숫자에 가까운 주사위",
+  "players": "2명+",
+  "time": "2분",
+  "rules": [
+   "화면에 목표 숫자가 나와요.",
+   "'굴리기!'를 눌러요. 폰을 흔들어 굴리는 옵션도 있어요.",
+   "모두 굴리면 목표와 가까운 순으로 결과가 공개돼요."
+  ],
+  "loser": "목표 숫자에서 가장 먼 사람",
+  "name": "주사위게임",
+  "emoji": "🎲"
+ },
+ "rps": {
+  "cat": "luck",
+  "desc": "시스템 마스터를 이겨라",
+  "players": "2명+",
+  "time": "1분",
+  "rules": [
+   "가위/바위/보 중 하나를 골라요.",
+   "마스터(시스템)의 손과 비교해요.",
+   "이기거나 비기면 통과! 지면 탈락이에요.",
+   "단, 진 사람이 아무도 없으면 비긴 사람이 탈락해요."
+  ],
+  "loser": "마스터에게 진 사람",
+  "name": "가위바위보 마스터",
+  "emoji": "✌️"
+ },
+ "cham": {
+  "cat": "luck",
+  "desc": "마스터와 같은 방향이면 패배",
+  "players": "2명+",
+  "time": "1분",
+  "rules": [
+   "왼쪽/오른쪽/위/아래 중 하나를 골라요.",
+   "마스터(시스템)가 방향을 정해요.",
+   "마스터와 같은 방향을 고른 사람이 걸려요.",
+   "아무도 안 걸리면 다시 진행해요."
+  ],
+  "loser": "마스터와 같은 방향을 고른 사람",
+  "name": "참참참",
+  "emoji": "👈"
+ },
+ "drink": {
+  "cat": "luck",
+  "desc": "타이머 끝나면 랜덤으로 한 명!",
+  "players": "2명+",
+  "time": "계속",
+  "rules": [
+   "방장이 첫 타이머 시간을 정하고 시작해요.",
+   "타이머가 0이 되면 참여자 중 한 명이 랜덤으로 뽑혀요.",
+   "벌칙 강도는 매번 랜덤이에요.",
+   "걸린 사람이 다음 타이머 시간(최소 1분)을 정해요."
+  ],
+  "loser": "랜덤으로 뽑힌 사람 (계속 이어져요)",
+  "name": "랜덤마시기",
+  "emoji": "🍻"
+ },
+ "stopwatch": {
+  "cat": "react",
+  "desc": "목표 시간에 스톱워치 멈추기",
+  "players": "2명+",
+  "time": "2분",
+  "rules": [
+   "방장이 목표 시간과 '숫자 보이기/숨기기'를 정해요.",
+   "각자 자기 폰에서 '시작'을 눌러요.",
+   "목표 시간에 가깝다고 느낄 때 멈춰요.",
+   "모두 멈추면 기록이 공개돼요."
+  ],
+  "loser": "목표에서 가장 먼 사람",
+  "name": "스톱워치 저격",
+  "emoji": "⏱️"
+ },
+ "pour": {
+  "cat": "react",
+  "desc": "넘치지 않게 물 따르기",
+  "players": "2명+",
+  "time": "3분",
+  "rules": [
+   "컵 크기는 비밀이에요.",
+   "내 차례에 버튼을 꾹 눌러 물을 따라요.",
+   "최소 0.8초는 따라야 해요. 그전에 떼면 다시 눌러야 해요.",
+   "80%가 넘으면 물이 뿌옇게 흐려져 양이 잘 안 보여요."
+  ],
+  "loser": "물을 넘치게 따른 사람",
+  "name": "물 따르기",
+  "emoji": "🥤"
+ },
+ "halli": {
+  "cat": "card",
+  "desc": "같은 과일 5개면 종을 쳐라!",
+  "players": "3명+",
+  "time": "3분",
+  "rules": [
+   "순서대로 카드를 한 장씩 뒤집어요.",
+   "펼쳐진 카드에서 같은 과일이 딱 5개가 되면 🔔을 눌러요.",
+   "가장 빨리 치면 카드를 획득! 그 뒤 3초 안에 못 누른 사람은 🍺 한 모금.",
+   "잘못 치면 -3점 + 🍺. 5개가 떴는데 아무도 못 치면 전원 🍺.",
+   "각자 6장씩만 사용해요. 카드가 다 떨어지면 끝!"
+  ],
+  "loser": "카드를 가장 적게 모은 사람",
+  "name": "할리갈리",
+  "emoji": "🔔"
+ },
+ "yut": {
+  "cat": "card",
+  "desc": "짧게 즐기는 윷놀이",
+  "players": "2명+",
+  "time": "5분",
+  "rules": [
+   "한 명당 말 1개로 순서대로 윷을 던져요.",
+   "윷·모가 나오거나 상대 말을 잡으면 한 번 더!",
+   "모서리에 딱 멈추면 다음 이동에서 지름길을 타요.",
+   "🍺 칸에 멈추면 즉시 벌칙! (스쳐 지나가는 건 괜찮아요)",
+   "먼저 도착하거나 각자 8턴이 끝나면 종료돼요."
+  ],
+  "loser": "도착점까지 가장 먼 사람",
+  "name": "윷놀이",
+  "emoji": "🎲"
+ },
+ "thief": {
+  "cat": "card",
+  "desc": "조커를 피해라 (도둑잡기)",
+  "players": "3명+",
+  "time": "3분",
+  "rules": [
+   "순서대로 한 명을 골라 그 사람의 카드를 뒤집힌 채로 한 장 뽑아요.",
+   "같은 그림이 2장이면 자동으로 버려져요.",
+   "10초 안에 안 뽑으면 자동으로 뽑혀요.",
+   "카드를 다 버리면 탈출!"
+  ],
+  "loser": "마지막까지 🃏 조커를 든 사람",
+  "name": "도둑잡기",
+  "emoji": "🃏"
+ },
+ "sketch": {
+  "cat": "talk",
+  "desc": "그림 보고 정답 맞히기",
+  "players": "3명+",
+  "time": "5분",
+  "rules": [
+   "랜덤으로 뽑힌 출제자가 1분 동안 제시어를 그려요. (글자·숫자 금지)",
+   "나머지는 그림을 보며 정답을 입력해요. 다른 사람 답은 안 보여요.",
+   "못 맞힌 사람은 🍺, 아무도 못 맞히면 출제자만 🍺.",
+   "전원이 맞히면 가장 늦게 맞힌 사람만 🍺."
+  ],
+  "loser": "정답을 못 맞힌 사람 (경우에 따라 출제자/꼴찌)",
+  "name": "그림 맞추기",
+  "emoji": "🎨"
+ },
+ "opbomb": {
+  "cat": "brain",
+  "desc": "빈칸에 연산 기호 채우기",
+  "players": "2명+",
+  "time": "2분",
+  "rules": [
+   "식과 결과가 나와요. 앞에서부터 순서대로 계산해요.",
+   "빈칸 2개에 +, −, ×, ÷ 를 차례로 눌러요.",
+   "틀리면 '선택 초기화'로 다시 해요.",
+   "풀면 탈출!"
+  ],
+  "loser": "가장 늦게 푼 1명",
+  "name": "사칙연산",
+  "emoji": "🧮"
+ },
+ "idiom": {
+  "cat": "brain",
+  "desc": "사자성어·속담 빈칸 맞히기",
+  "players": "2명+",
+  "time": "2분",
+  "rules": [
+   "방장이 사자성어/속담/혼합 중에 고르고 시작해요.",
+   "빈칸에 알맞은 보기를 골라요.",
+   "오답을 누르면 3초 동안 선택할 수 없어요.",
+   "맞히면 탈출!"
+  ],
+  "loser": "가장 늦게 남은 1명",
+  "name": "사자성어·속담",
+  "emoji": "📜"
+ },
+ "nunchi": {
+  "cat": "react",
+  "desc": "1부터 눈치껏 숫자 외치기",
+  "players": "3명+",
+  "time": "2분",
+  "rules": [
+   "전원이 1부터 순서대로 숫자를 외쳐요.",
+   "내 차례를 정해놓지 않아요. 눈치껏 '외치기!'를 눌러요.",
+   "같은 숫자에 동시에 겹치면 걸려요. (방장이 판정 시간을 정해요)"
+  ],
+  "loser": "겹쳤거나 마지막까지 남은 사람",
+  "name": "눈치게임",
+  "emoji": "👀"
+ },
+ "rummikub": {
+  "cat": "card",
+  "desc": "타일을 조합해 먼저 털기",
+  "players": "2명+",
+  "time": "10분+",
+  "rules": [
+   "방장이 최초 등록 기준(20/30점)과 판 수를 정해요.",
+   "최초 등록은 기준 점수 이상 조합을 내려놔야 해요.",
+   "그 뒤로는 테이블의 타일(남의 조합 포함)을 가져와 재배치할 수 있어요.",
+   "턴을 끝낼 때 모든 조합이 유효해야 하고, 내 타일을 1장 이상 내려놔야 해요.",
+   "못 내려놓으면 '타일 뽑기(패스)'를 해요."
+  ],
+  "loser": "남은 타일 점수 합이 가장 높은 사람",
+  "name": "루미큐브",
+  "emoji": "🀄"
+ },
+ "baseball": {
+  "cat": "brain",
+  "desc": "숨긴 숫자를 추리해 맞히기",
+  "players": "3명+",
+  "time": "5분",
+  "rules": [
+   "술래 1명이 비밀 숫자를 정해요. (방장이 3/4자리, 횟수를 선택)",
+   "나머지가 돌아가며 숫자를 추리해 제출해요.",
+   "숫자와 위치가 모두 맞으면 스트라이크, 숫자만 맞으면 볼, 둘 다 틀리면 아웃이에요.",
+   "정해진 횟수 안에 맞히면 술래 패배, 못 맞히면 술래 빼고 전원 패배!"
+  ],
+  "loser": "맞힘 → 술래 / 못 맞힘 → 술래 빼고 전원",
+  "name": "숫자야구",
+  "emoji": "⚾"
+ },
+ "rule": {
+  "cat": "brain",
+  "desc": "숫자·단어의 규칙 찾기",
+  "players": "2명+",
+  "time": "3분",
+  "rules": [
+   "숫자 규칙, 다른 하나 찾기 등 여러 유형이 섞여 나와요.",
+   "빈칸이나 다른 하나를 골라요.",
+   "오답을 누르면 3초 동안 선택할 수 없어요.",
+   "누적 시간이 짧을수록 유리해요."
+  ],
+  "loser": "누적 시간이 가장 긴 사람",
+  "name": "규칙찾기",
+  "emoji": "🧩"
+ },
+ "flag": {
+  "cat": "react",
+  "desc": "깃발 동작을 보고 따라 누르기",
+  "players": "2명+",
+  "time": "3분",
+  "rules": [
+   "화면의 깃발 동작을 눈으로 보고 맞는 버튼을 눌러요. (올려/내려)",
+   "빠른 순서대로 점수를 받아요.",
+   "총 5판을 하고 점수를 합산해요."
+  ],
+  "loser": "합계 점수가 가장 낮은 사람",
+  "name": "청기백기",
+  "emoji": "🚩"
+ },
+ "vanish": {
+  "cat": "brain",
+  "desc": "사라진 그림 찾기",
+  "players": "2명+",
+  "time": "3분",
+  "rules": [
+   "과일·동물·사물·채소 그림 5개가 나와요. 외울 시간이 주어져요.",
+   "그림 1개가 사라져요.",
+   "무엇이 사라졌는지 골라요. 오답이면 3초 동안 선택할 수 없어요."
+  ],
+  "loser": "가장 늦게 맞힌 사람",
+  "name": "사라진 그림",
+  "emoji": "🕵️"
+ },
+ "rpsdice": {
+  "cat": "luck",
+  "desc": "가위바위보가 그려진 주사위",
+  "players": "2명+",
+  "time": "1분",
+  "rules": [
+   "각자 '굴리기!'를 눌러요.",
+   "전원이 굴리면 결과가 공개돼요.",
+   "가위/바위/보의 승부로 진 사람이 정해져요. 비기면 자동으로 다시 굴려요.",
+   "💀꽝은 무조건 패배, 🛡️면제는 열외예요."
+  ],
+  "loser": "진 모양을 낸 사람 + 꽝을 낸 사람 모두",
+  "name": "가위바위보 주사위",
+  "emoji": "🎲✌️"
+ }
+};
+    const GAME_DEMO = {
+ "rummikub": {
+  "cap": "조합 예시",
+  "rows": [
+   {
+    "label": "런 — 같은 색, 숫자가 이어져요",
+    "tiles": [
+     {
+      "t": "5",
+      "c": "r"
+     },
+     {
+      "t": "6",
+      "c": "r"
+     },
+     {
+      "t": "7",
+      "c": "r"
+     }
+    ]
+   },
+   {
+    "label": "그룹 — 같은 숫자, 색은 서로 달라요",
+    "tiles": [
+     {
+      "t": "8",
+      "c": "r"
+     },
+     {
+      "t": "8",
+      "c": "b"
+     },
+     {
+      "t": "8",
+      "c": "k"
+     }
+    ]
+   },
+   {
+    "label": "최초 등록 20점 예시",
+    "tiles": [
+     {
+      "t": "7",
+      "c": "b"
+     },
+     {
+      "t": "8",
+      "c": "b"
+     },
+     {
+      "t": "9",
+      "c": "b"
+     },
+     {
+      "t": "= 24점 ✅",
+      "c": "hit"
+     }
+    ]
+   }
+  ],
+  "note": "런/그룹은 3장 이상이어야 유효해요. 최초 등록 기준 점수 이상이어야 내려놓을 수 있어요."
+ },
+ "yut": {
+  "cap": "말판 & 이동 칸수",
+  "rows": [
+   {
+    "label": "말판 (실제 모양과 달라요, 개념만 간단히)",
+    "tiles": [
+     {
+      "t": "🏁",
+      "c": "emo"
+     },
+     {
+      "t": "·",
+      "c": "dark"
+     },
+     {
+      "t": "·",
+      "c": "dark"
+     },
+     {
+      "t": "⚡",
+      "c": "emo"
+     },
+     {
+      "t": "·",
+      "c": "dark"
+     },
+     {
+      "t": "🍺",
+      "c": "emo"
+     },
+     {
+      "t": "·",
+      "c": "dark"
+     },
+     {
+      "t": "⚡",
+      "c": "emo"
+     },
+     {
+      "t": "·",
+      "c": "dark"
+     },
+     {
+      "t": "🏁",
+      "c": "emo"
+     }
+    ]
+   },
+   {
+    "label": "윷 결과 → 이동",
+    "tiles": [
+     {
+      "t": "도 1",
+      "c": "dark"
+     },
+     {
+      "t": "개 2",
+      "c": "dark"
+     },
+     {
+      "t": "걸 3",
+      "c": "dark"
+     },
+     {
+      "t": "윷 4 +한번 더",
+      "c": "hit"
+     },
+     {
+      "t": "모 5 +한번 더",
+      "c": "hit"
+     }
+    ]
+   }
+  ],
+  "note": "⚡에 딱 멈추면 다음 이동에서 지름길! 🍺에 멈추면 바로 벌칙, 스쳐 지나가면 괜찮아요."
+ },
+ "halli": {
+  "cap": "종 치는 타이밍 예시",
+  "rows": [
+   {
+    "label": "🍓가 딱 5개 → 지금 종을 쳐요!",
+    "tiles": [
+     {
+      "t": "🍓",
+      "c": "emo"
+     },
+     {
+      "t": "🍌",
+      "c": "emo"
+     },
+     {
+      "t": "🍓",
+      "c": "emo"
+     },
+     {
+      "t": "🍓",
+      "c": "emo"
+     },
+     {
+      "t": "🍋",
+      "c": "emo"
+     },
+     {
+      "t": "🍓",
+      "c": "emo"
+     },
+     {
+      "t": "🍓",
+      "c": "emo"
+     },
+     {
+      "t": "🔔 치기!",
+      "c": "hit"
+     }
+    ]
+   },
+   {
+    "label": "🍓가 4개뿐 → 아직 치면 안 돼요 (-3점 + 🍺)",
+    "tiles": [
+     {
+      "t": "🍓",
+      "c": "emo"
+     },
+     {
+      "t": "🍌",
+      "c": "emo"
+     },
+     {
+      "t": "🍓",
+      "c": "emo"
+     },
+     {
+      "t": "🍋",
+      "c": "emo"
+     },
+     {
+      "t": "🍓",
+      "c": "emo"
+     },
+     {
+      "t": "🍓",
+      "c": "emo"
+     },
+     {
+      "t": "🔔 참기",
+      "c": "bad"
+     }
+    ]
+   }
+  ],
+  "note": "과일 종류별로 따로 세요. 5개가 되는 그 순간이 기회예요."
+ },
+ "baseball": {
+  "cap": "판정 예시 (정답 3 1 7)",
+  "rows": [
+   {
+    "label": "내가 낸 추리",
+    "tiles": [
+     {
+      "t": "3",
+      "c": "k"
+     },
+     {
+      "t": "7",
+      "c": "k"
+     },
+     {
+      "t": "2",
+      "c": "k"
+     }
+    ]
+   },
+   {
+    "label": "결과",
+    "tiles": [
+     {
+      "t": "3 → 숫자·위치 맞음 = 스트라이크",
+      "c": "hit"
+     },
+     {
+      "t": "7 → 숫자만 맞음 = 볼",
+      "c": "dark"
+     },
+     {
+      "t": "2 → 없음 = 아웃",
+      "c": "bad"
+     }
+    ]
+   }
+  ],
+  "note": "이 추리의 결과는 1스트라이크 1볼 1아웃이에요."
+ }
+};
+    const GAME_CAT_NAMES = {"react": "⚡ 반응", "brain": "🧠 두뇌", "luck": "🍀 운·복불복", "talk": "🗣️ 토크·그리기", "card": "🃏 카드·보드"};
+    let gameCatFilter = 'all';
+    let ruleModalGame = null;
+    function readRuleSeen() { try { return JSON.parse(localStorage.getItem('partyRuleSeen') || '{}') || {}; } catch (e) { return {}; } }
+    function markRuleSeen(g) { try { const o = readRuleSeen(); o[g] = 1; localStorage.setItem('partyRuleSeen', JSON.stringify(o)); } catch (e) {} }
+    function ruleEl(tag, cls, text) { const el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; }
+
+    function readRecentGames() { try { const a = JSON.parse(localStorage.getItem('partyRecentGames') || '[]'); return Array.isArray(a) ? a.filter(g => GAME_INFO[g]) : []; } catch (e) { return []; } }
+    function pushRecentGame(g) { try { const a = readRecentGames().filter(x => x !== g); a.unshift(g); localStorage.setItem('partyRecentGames', JSON.stringify(a.slice(0, 6))); } catch (e) {} }
+    window.filterGames = function() {
+        const recent = readRecentGames();
+        const q = (document.getElementById('game-search')?.value || '').trim().toLowerCase();
+        let shown = 0;
+        document.querySelectorAll('#game-card-list .game-card').forEach(card => {
+            const gid = card.id.replace('tab-', '');
+            const okCat = gameCatFilter === 'all' || (gameCatFilter === 'recent' ? recent.includes(gid) : card.dataset.cat === gameCatFilter);
+            card.style.order = gameCatFilter === 'recent' ? String(recent.indexOf(gid)) : '';
+            const okQ = !q || (card.dataset.search || '').toLowerCase().includes(q);
+            card.style.display = (okCat && okQ) ? '' : 'none';
+            if (okCat && okQ) shown++;
+        });
+        const empty = document.getElementById('game-card-empty');
+        if (empty) empty.style.display = shown ? 'none' : 'block';
+    };
+    window.setGameCat = function(cat) {
+        gameCatFilter = cat;
+        document.querySelectorAll('.gc-chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+        window.filterGames();
+    };
+    window.pickRandomGame = function() {
+        if (!canControlLobby) return alert("지금은 게임을 고를 수 없습니다!");
+        const pool = Array.from(document.querySelectorAll('#game-card-list .game-card')).filter(c => c.style.display !== 'none');
+        if (!pool.length) return;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        window.selectGameMode(pick.id.replace('tab-', ''));
+        pick.scrollIntoView({ block: 'nearest' });
+    };
+    window.renderGameInfoPanel = function(g) {
+        const panel = document.getElementById('game-info-panel');
+        const info = GAME_INFO[g];
+        if (!panel || !info) return;
+        panel.textContent = '';
+        const head = ruleEl('div', 'gc-panel-head');
+        const title = ruleEl('div', 'gc-panel-title', `${info.emoji} ${info.name}`);
+        if (!readRuleSeen()[g]) title.appendChild(ruleEl('span', 'gc-new', '처음이라면 규칙 확인!'));
+        head.appendChild(title);
+        const btn = ruleEl('button', 'secondary', '📖 규칙 보기');
+        btn.type = 'button';
+        btn.onclick = () => window.openGameRules(g);
+        head.appendChild(btn);
+        panel.appendChild(head);
+        panel.appendChild(ruleEl('div', 'gc-panel-sub', `${info.desc} · ${info.players} · ${info.time}`));
+    };
+    window.openGameRules = function(g) {
+        g = g || ruleModalGame;
+        const info = GAME_INFO[g];
+        if (!info) return;
+        ruleModalGame = g;
+        markRuleSeen(g);
+        const card = document.getElementById('rule-card');
+        card.textContent = '';
+        card.appendChild(ruleEl('h3', 'rule-title', `${info.emoji} ${info.name}`));
+        card.appendChild(ruleEl('div', 'rule-sub', info.desc));
+        const tags = ruleEl('div', 'rule-tags');
+        [GAME_CAT_NAMES[info.cat], `👥 ${info.players}`, `⏳ ${info.time}`].forEach(t => { if (t) tags.appendChild(ruleEl('span', 'rule-tag', t)); });
+        card.appendChild(tags);
+        if (info.img) { const im = document.createElement('img'); im.src = info.img; im.alt = `${info.name} 화면`; im.loading = 'lazy'; card.appendChild(im); }
+        const demo = GAME_DEMO[g];
+        if (demo) {
+            const box = ruleEl('div', 'demo-box');
+            box.appendChild(ruleEl('div', 'demo-cap', `👀 ${demo.cap}`));
+            demo.rows.forEach(r => {
+                box.appendChild(ruleEl('div', 'demo-label', r.label));
+                const row = ruleEl('div', 'demo-row');
+                r.tiles.forEach(t => row.appendChild(ruleEl('span', `demo-tile ${t.c}`.trim(), t.t)));
+                box.appendChild(row);
+            });
+            if (demo.note) box.appendChild(ruleEl('div', 'demo-note', demo.note));
+            card.appendChild(box);
+        }
+        const ol = ruleEl('ol', 'rule-steps');
+        info.rules.forEach(r => ol.appendChild(ruleEl('li', null, r)));
+        card.appendChild(ol);
+        const loser = ruleEl('div', 'rule-loser');
+        loser.appendChild(ruleEl('b', null, '😈 패배: '));
+        loser.appendChild(document.createTextNode(info.loser));
+        card.appendChild(loser);
+        card.appendChild(ruleEl('div', 'rule-note', '게임 도중에도 오른쪽 아래 ? 버튼으로 다시 볼 수 있어요. 규칙을 보는 동안에도 게임은 계속 진행돼요.'));
+        const close = ruleEl('button', null, '확인');
+        close.type = 'button';
+        close.onclick = window.closeGameRules;
+        card.appendChild(close);
+        document.getElementById('rule-modal').style.display = 'flex';
+    };
+    window.closeGameRules = function() {
+        const m = document.getElementById('rule-modal');
+        if (m) m.style.display = 'none';
+        if (selectedGame && document.getElementById('lobby-screen')?.classList.contains('active')) window.renderGameInfoPanel(selectedGame);
+    };
+    window.__onScreenShown = function(screenId) {
+        const fab = document.getElementById('rule-fab');
+        const m = /^game-(\w+)-screen$/.exec(screenId || '');
+        if (m && GAME_INFO[m[1]]) { ruleModalGame = m[1]; pushRecentGame(m[1]); if (fab) fab.style.display = 'block'; }
+        else if (fab) fab.style.display = 'none';
+    };
+
     window.selectGameMode = function(gameMode) {
         if (!canControlLobby) return alert("지금은 게임을 고를 수 없습니다!");
         update(ref(db, `rooms/${currentRoomCode}`), { selectedGame: gameMode });
@@ -6424,6 +7490,7 @@
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
         if(document.getElementById(`tab-${gameMode}`)) document.getElementById(`tab-${gameMode}`).classList.add('active');
         selectedGame = gameMode;
+        if (window.renderGameInfoPanel) window.renderGameInfoPanel(gameMode);
         const boxfindSettings = document.getElementById('boxfind-settings');
         if (boxfindSettings) boxfindSettings.style.display = (canControlLobby && gameMode === 'boxfind') ? 'block' : 'none';
         const kingSettings = document.getElementById('king-settings');
